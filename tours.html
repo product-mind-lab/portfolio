@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайт по продаже авторских туров – Юлия Матовкина</title>
+<meta name="description" content="Сайт тур-оператора «Огонёк» с авторскими турами по России под ключ: поиск и каталог туров, карта путешествий, страница тура и заявка.">
+<script>
+/* Язык выбирается до отрисовки, чтобы не было мигания */
+(function(){var l=new URLSearchParams(location.search).get('lang');
+if(!l){try{l=localStorage.getItem('lang')}catch(e){}}
+document.documentElement.lang=l==='en'?'en':'ru';document.documentElement.classList.add('js');})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--case-accent:#F5A524;--case-accent-2:#C2410C}
+/* ТОКЕНЫ: те же, что на главной */
+:root{
+  --navy-950:#070d1f;--navy-900:#0b1530;--navy-800:#121f42;--navy-700:#1b2b57;--navy-600:#2a3d72;
+  --text-primary:#f3f5fb;--text-secondary:#a9b3cf;--text-muted:#7380a3;
+  --accent:#7aa2ff;--border:rgba(169,179,207,.14);--surface:rgba(255,255,255,.03);
+  --font:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+  --container:1120px;--radius-m:16px;--radius-l:24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-size:16px;line-height:1.6;color:var(--text-primary);background:var(--navy-950);-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* Языки */
+html[lang=en] .l-ru,html[lang=ru] .l-en{display:none!important}
+
+/* Шапка */
+.header{position:sticky;top:0;z-index:50;background:rgba(7,13,31,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.header__inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{font-weight:700;font-size:18px;white-space:nowrap;line-height:1.2}
+.logo small{display:block;font-size:13px;font-weight:400;color:var(--text-secondary);margin-top:2px}
+.brand{display:flex;align-items:center;gap:12px}
+.avatar{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--navy-600),#4f7dff);border:1px solid var(--border)}
+.header__actions{display:flex;align-items:center;gap:10px}
+.back{display:inline-flex;align-items:center;height:44px;font-size:15px;color:var(--text-secondary);padding:0 16px;border-radius:999px;border:1px solid var(--border);white-space:nowrap}
+.back:hover{color:var(--text-primary);border-color:var(--text-secondary)}
+.lang{font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-width:44px;height:44px;padding:0 12px;border-radius:999px;background:transparent;color:var(--text-secondary);border:1px solid transparent;transition:.2s}
+.lang:hover{background:var(--navy-800);border-color:var(--border);color:var(--text-primary)}
+
+/* Обложка */
+.cover{position:relative;padding:clamp(44px,5.5vw,80px) 0 28px;overflow:hidden}
+.cover::before{content:"";position:absolute;top:-30%;right:-15%;width:760px;height:760px;background:radial-gradient(circle,color-mix(in srgb,var(--case-accent) 22%,transparent),transparent 65%);pointer-events:none}
+.eyebrow{display:inline-block;font-size:14px;font-weight:500;color:var(--case-accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.cover h1{font-size:clamp(30px,3.8vw,50px);font-weight:700;max-width:860px;margin-bottom:16px;position:relative}
+.cover__desc{font-size:clamp(16px,1.25vw,18px);color:var(--text-secondary);max-width:680px;margin-bottom:32px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:28px}
+.meta dt{font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.meta dd{font-size:15px;line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:32px}
+.fact b{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:700;letter-spacing:-.02em;color:var(--case-accent)}
+.fact>span{font-size:14px;color:var(--text-muted)}
+
+/* Изображения. Положите файл по пути из подписи, заглушка исчезнет сама */
+.shot{position:relative;border-radius:var(--radius-l);overflow:hidden;background:linear-gradient(135deg,var(--navy-800),color-mix(in srgb,var(--case-accent-2) 45%,var(--navy-900)));border:1px solid var(--border);margin:8px 0 28px}
+.shot img{width:100%;height:auto}
+.shot img+.ph{display:none}
+.ph{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text-secondary);font-size:15px;text-align:center;padding:24px}
+.ph code{font-size:12px;color:var(--text-muted);font-family:ui-monospace,Menlo,monospace}
+.shot--hero .ph{aspect-ratio:24/9}
+.shot--phones .ph{aspect-ratio:16/10}
+
+/* Разделы */
+.sec{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:52px 0;border-top:1px solid var(--border)}
+.sec__head{position:sticky;top:96px;align-self:start}
+.sec__num{display:block;font-size:14px;color:var(--case-accent);margin-bottom:10px}
+.sec__head h2{font-size:clamp(22px,2vw,26px);font-weight:700}
+.sec__body{max-width:720px}
+.txt{color:var(--text-secondary);margin-bottom:18px}
+.list{list-style:none;display:grid;gap:12px;margin:4px 0 24px}
+.list li{position:relative;padding-left:28px;color:var(--text-secondary)}
+.list li::before{content:"";position:absolute;left:0;top:13px;width:14px;height:2px;background:var(--case-accent)}
+.result{margin-top:8px;padding:18px 22px;border-radius:var(--radius-m);background:color-mix(in srgb,var(--case-accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--case-accent) 35%,transparent);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 24px}
+.card{padding:24px;border-radius:var(--radius-m);background:var(--navy-900);border:1px solid var(--border)}
+.card small{display:block;font-size:13px;color:var(--case-accent);margin-bottom:10px}
+.card h3{font-size:18px;font-weight:600;margin-bottom:14px}
+.card p{font-size:14px;color:var(--text-secondary);margin-bottom:10px}
+.card p b{color:var(--text-primary);font-weight:600}
+.flow{list-style:none;display:grid;gap:10px;margin:4px 0 24px}
+.flow li{display:flex;gap:16px;align-items:baseline;padding:14px 18px;border-radius:12px;background:var(--navy-900);border:1px solid var(--border);color:var(--text-secondary);font-size:15px}
+.flow b{color:var(--case-accent);font-size:13px;font-weight:600}
+
+/* Следующий кейс и CTA */
+.next{padding:40px 0;border-top:1px solid var(--border)}
+.next__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.step{display:inline-flex;align-items:center;gap:10px;height:48px;font-size:15px;font-weight:600;color:var(--text-secondary);transition:color .2s}
+.step i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);color:var(--text-primary);transition:border-color .2s,transform .2s}
+.step:hover{color:var(--text-primary)}.step:hover i{border-color:var(--text-secondary)}
+.step--prev:hover i{transform:translateX(-3px)}.step--next:hover i{transform:translateX(3px)}
+.step--next{justify-self:end}
+.header__cta{display:inline-flex;align-items:center;height:44px;font-size:15px;font-weight:500;padding:0 20px;border-radius:999px;background:var(--text-primary);color:var(--navy-950);white-space:nowrap;transition:transform .2s}
+.header__cta:hover{transform:translateY(-1px)}
+@media (max-width:640px){.next__inner{grid-template-columns:1fr 1fr}.next__inner .nav-btn{grid-column:1/-1;grid-row:2;justify-self:center}.step{font-size:13px;gap:8px;white-space:nowrap}.step i{width:36px;height:36px}.next__inner{gap:12px 8px}.header__cta{padding:0 16px;font-size:14px}}
+.nav-btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--border);font-size:15px;font-weight:600;color:var(--text-primary);transition:border-color .2s,background .2s,color .2s}
+.nav-btn:hover{border-color:var(--text-secondary);color:var(--text-primary)}
+.cta{padding:72px 0;text-align:center;background:var(--navy-900);border-top:1px solid var(--border)}
+.cta h2{font-size:clamp(26px,3vw,38px);font-weight:700;max-width:720px;margin:0 auto 24px}
+.btn{display:inline-flex;font-weight:500;padding:14px 26px;border-radius:999px;background:#4d8bff}
+.btn:hover{background:var(--accent)}
+.footer{padding:32px 0;border-top:1px solid var(--border);font-size:14px;color:var(--text-muted)}
+.footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .meta{grid-template-columns:repeat(2,1fr)}
+  .sec{grid-template-columns:1fr;gap:16px;padding:44px 0}
+  .sec__head{position:static}
+  .cards{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .logo{font-size:16px}.logo small{font-size:12px}
+  .header__inner{justify-content:flex-end}
+  .header__actions{width:100%;justify-content:space-between}
+  .facts{grid-template-columns:1fr 1fr}
+  .meta{grid-template-columns:1fr}
+  .shot--hero .ph{aspect-ratio:4/3}
+}
+
+.chips,.tools{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.chips li{font-size:13px;line-height:1;padding:7px 11px;border-radius:999px;background:color-mix(in srgb,var(--case-accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--case-accent) 35%,transparent);color:var(--text-primary);white-space:nowrap}
+.tools li{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1;padding:6px 12px 6px 6px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);white-space:nowrap}
+.tools img,.tools .mono{width:20px;height:20px;flex:none;border-radius:5px}
+.tools .mono{display:inline-flex;align-items:center;justify-content:center;background:var(--navy-600,#22305a);font-size:12px;font-weight:700}
+html[lang=en] .chips.l-ru,html[lang=ru] .chips.l-en{display:none}
+/* ФОТО ВРЕМЕННО СКРЫТО. Чтобы вернуть, удалите эту строку */
+.avatar{display:none!important}
+
+</style>
+</head>
+<body data-title-ru="Сайт по продаже авторских туров – Юлия Матовкина" data-title-en="Website for Selling Signature Tours – Julia Matovkina">
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="../index.html" class="brand"><img class="avatar" src="../assets/avatar.jpg" alt="" width="48" height="48"><span class="logo"><span class="l-ru">Юлия Матовкина</span><span class="l-en">Julia Matovkina</span><small><span class="l-ru">UX/UI‑дизайнер</span><span class="l-en">UX/UI Designer</span></small></span></a>
+    <div class="header__actions">
+      <button class="lang" id="langBtn" type="button"><span class="l-ru">EN</span><span class="l-en">RU</span></button>
+      <a href="../index.html#contact" class="header__cta"><span class="l-ru">Связаться</span><span class="l-en">Contact me</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="cover">
+  <div class="container">
+    <span class="eyebrow"><span class="l-ru">«Огонёк» · Web, Mobile</span><span class="l-en">Ogonyok · Web, Mobile</span></span>
+    <h1><span class="l-ru">Сайт по продаже авторских туров</span><span class="l-en">Website for Selling Signature Tours</span></h1>
+    <p class="cover__desc"><span class="l-ru">Сайт тур-оператора «Огонёк» с авторскими турами по России под ключ: поиск и каталог туров, карта путешествий, страница тура и заявка.</span><span class="l-en">Website for Ogonyok, a tour operator selling all-inclusive signature tours across Russia: tour search and catalog, travel map, tour page, and booking request.</span></p>
+    <dl class="meta"><div class="meta__item meta__item--format"><dt><span class="l-ru">Формат</span><span class="l-en">Format</span></dt><dd><span class="l-ru">Web: desktop и mobile</span><span class="l-en">Web: desktop and mobile</span></dd></div><div class="meta__item meta__item--tags"><dt><span class="l-ru">Теги</span><span class="l-en">Tags</span></dt><dd><ul class="chips l-ru"><li>Travel Tech</li><li>Tourism</li><li>B2C</li><li>E‑commerce</li></ul><ul class="chips l-en"><li>Travel Tech</li><li>Tourism</li><li>B2C</li><li>E‑commerce</li></ul></dd></div><div class="meta__item meta__item--my-role"><dt><span class="l-ru">Моя роль</span><span class="l-en">My role</span></dt><dd><span class="l-ru">UX‑исследователь, UX/UI‑дизайнер</span><span class="l-en">UX Researcher, UX/UI Designer</span></dd></div><div class="meta__item meta__item--tools"><dt><span class="l-ru">Инструменты</span><span class="l-en">Tools</span></dt><dd><ul class="tools"><li><img src="../assets/tools/figma.svg" alt="" width="20" height="20">Figma</li><li><img src="../assets/tools/claude.svg" alt="" width="20" height="20">Claude</li><li><img src="../assets/tools/figma.svg" alt="" width="20" height="20">Figma MCP</li></ul></dd></div></dl>
+    <div class="facts"><div class="fact"><b><span class="l-ru">5</span><span class="l-en">5</span></b><span><span class="l-ru">конкурентов в анализе</span><span class="l-en">competitors analyzed</span></span></div><div class="fact"><b><span class="l-ru">3</span><span class="l-en">3</span></b><span><span class="l-ru">персоны с job stories</span><span class="l-en">personas with job stories</span></span></div><div class="fact"><b><span class="l-ru">6</span><span class="l-en">6</span></b><span><span class="l-ru">user flow</span><span class="l-en">user flows</span></span></div></div>
+    <figure class="shot shot--hero"><img src="../assets/cases/tours/cover.webp" alt="Обложка проекта" loading="lazy" onerror="this.remove()"><div class="ph"><span class="l-ru">Обложка проекта</span><span class="l-en">Project cover</span><code>assets/cases/tours/cover.webp</code></div></figure>
+  </div>
+</section>
+
+<div class="container">
+<section class="sec reveal"><div class="sec__head"><span class="sec__num">01</span><h2><span class="l-ru">Контекст</span><span class="l-en">Context</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">«Огонёк» продаёт авторские туры по России под ключ: билеты, отель, программа, питание и досуг. Ориентир: молодые люди, которых интересуют необычные места.</span><span class="l-en">Ogonyok sells all-inclusive signature tours across Russia: tickets, hotel, itinerary, meals, and activities. The focus is on young travelers looking for unusual places.</span></p><p class="txt"><span class="l-ru">Задача: сайт и мобильная версия, через которые путешественник находит тур, понимает формат поездки и оставляет заявку. Обязательные страницы: главная с поиском, каталог с фильтрами, страница тура, оформление заказа.</span><span class="l-en">The task: a website and mobile version where travelers find a tour, understand the trip format, and send a booking request. Required pages: home with search, catalog with filters, tour page, checkout.</span></p></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">02</span><h2><span class="l-ru">Исследование</span><span class="l-en">Research</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Цели: определить структуру сайта, разобрать решения конкурентов, описать аудиторию через персоны и job stories, понять мотивацию путешественников.</span><span class="l-en">Goals: define the site structure, analyze competitor solutions, describe the audience through personas and job stories, and understand traveler motivation.</span></p><p class="txt"><span class="l-ru">Изучила открытые источники. Главные барьеры путешествий по России: высокие цены, большие расстояния, сомнения в сервисе, отелях и инфраструктуре. Плюсы: не нужны визы, обмен валют и иностранный язык.</span><span class="l-en">Reviewed public sources. Main barriers to travel in Russia: high prices, long distances, doubts about service, hotels, and infrastructure. Advantages: no visas, no currency exchange, no language barrier.</span></p><div class="result"><span class="l-ru">Итог: сайт должен снимать сомнения: подробно показывать сервис, трансфер, отели и реальные фото с поездок.</span><span class="l-en">Outcome: the site has to remove doubts by showing service, transfers, hotels, and real trip photos in detail.</span></div></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">03</span><h2><span class="l-ru">Аудитория и персоны</span><span class="l-en">Audience and personas</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Мужчины и женщины 23–35 лет, доход от 100 000 ₽ в месяц, география вся Россия, приоритет продвижения Москва и Санкт-Петербург. Сегментировала аудиторию по возрасту, семейному положению и доходу, описала три персоны.</span><span class="l-en">Men and women aged 23–35, income from 100,000 RUB a month, all of Russia, with a promotion focus on Moscow and Saint Petersburg. Segmented the audience by age, family status, and income, then built three personas.</span></p><div class="cards"><div class="card"><small><span class="l-ru">31 год, Санкт-Петербург</span><span class="l-en">31, Saint Petersburg</span></small><h3><span class="l-ru">Анастасия, экономист</span><span class="l-en">Anastasia, economist</span></h3><p><b><span class="l-ru">Цель</span><span class="l-en">Goal</span>:</b> <span class="l-ru">Тур под ключ с комфортом и интересной программой, чтобы отключиться от проблем и вернуться вдохновлённой.</span><span class="l-en">An all-inclusive, comfortable tour with an interesting program, to switch off and come back inspired.</span></p><p><b><span class="l-ru">Барьеры</span><span class="l-en">Barriers</span>:</b> <span class="l-ru">Плохие отели, низкий комфорт, «автобусный тур», неприятные попутчики.</span><span class="l-en">Bad hotels, low comfort, a “bus tour” experience, unpleasant fellow travelers.</span></p></div><div class="card"><small><span class="l-ru">33 года, Тверь</span><span class="l-en">33, Tver</span></small><h3><span class="l-ru">Константин, владелец автосервиса</span><span class="l-en">Konstantin, auto shop owner</span></h3><p><b><span class="l-ru">Цель</span><span class="l-en">Goal</span>:</b> <span class="l-ru">Понятный и безопасный для детей тур с прозрачной ценой, без организационных хлопот.</span><span class="l-en">A clear, kid-safe family tour with transparent pricing and no planning hassle.</span></p><p><b><span class="l-ru">Барьеры</span><span class="l-en">Barriers</span>:</b> <span class="l-ru">Высокая цена на семью, скрытые расходы, небезопасные отели и транспорт.</span><span class="l-en">High family cost, hidden expenses, unsafe hotels and transport.</span></p></div><div class="card"><small><span class="l-ru">23 года, Москва</span><span class="l-en">23, Moscow</span></small><h3><span class="l-ru">Иван, маркетолог</span><span class="l-en">Ivan, marketer</span></h3><p><b><span class="l-ru">Цель</span><span class="l-en">Goal</span>:</b> <span class="l-ru">Увидеть как можно больше мест России: горы, сплавы, Байкал. Найти попутчиков и друзей.</span><span class="l-en">See as much of Russia as possible: mountains, rafting, Baikal. Find travel buddies and friends.</span></p><p><b><span class="l-ru">Барьеры</span><span class="l-en">Barriers</span>:</b> <span class="l-ru">Не знает, куда поехать и как организовать поездку. Боится упустить интересное.</span><span class="l-en">Doesn't know where to go or how to plan a trip. Afraid of missing out.</span></p></div></div></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">04</span><h2><span class="l-ru">Интервью</span><span class="l-en">Interviews</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Провела глубинные интервью с путешественниками, которые ездят по России и за границу.</span><span class="l-en">Ran in-depth interviews with people who travel both in Russia and abroad.</span></p><p class="txt"><span class="l-ru">Понравилось: красивые места, хороший сервис, современные отели, оплата российской картой, нет языкового барьера. Подтвердились боли: отель, неприветливые экскурсоводы, неясность с трансфером, неудобный перелёт.</span><span class="l-en">What travelers liked: beautiful places, good service, modern hotels, paying with Russian cards, no language barrier. Confirmed pains: hotels, unfriendly guides, unclear transfers, uncomfortable flights.</span></p><div class="result"><span class="l-ru">Итог: интервью подтвердили выводы кабинетного исследования. На странице тура нужны отель, трансфер и программа по дням.</span><span class="l-en">Outcome: the interviews confirmed the desk research. The tour page needs the hotel, transfers, and a day-by-day program.</span></div></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">05</span><h2><span class="l-ru">Анализ конкурентов</span><span class="l-en">Competitor analysis</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Разобрала пять сайтов: Большая страна, Mesta, Cheap Travell, S-club, Клуб авторских путешествий. Оценила дизайн, поиск, каталог, карточки и сценарий заказа. Что взяла в проект:</span><span class="l-en">Analyzed five websites: Bolshaya Strana, Mesta, Cheap Travell, S-club, and Club of Signature Travel. Evaluated design, search, catalog, cards, and the ordering flow. What I adopted:</span></p><ol class="flow"><li><b>01</b><span class="l-ru">Поиск на главной по направлению, датам и виду отдыха · Большая страна</span><span class="l-en">Home search by destination, dates, and trip type · Bolshaya Strana</span></li><li><b>02</b><span class="l-ru">Карта путешествий, крупные фото, стиль карточек · Mesta</span><span class="l-en">Travel map, large photos, card style · Mesta</span></li><li><b>03</b><span class="l-ru">Тур в подарок · Cheap Travell</span><span class="l-en">Gift tour · Cheap Travell</span></li><li><b>04</b><span class="l-ru">Ближайшие туры на главной · Cheap Travell, S-club</span><span class="l-en">Upcoming tours on the home page · Cheap Travell, S-club</span></li><li><b>05</b><span class="l-ru">Распроданные туры и число оставшихся мест · S-club</span><span class="l-en">Sold-out tours and seats left · S-club</span></li><li><b>06</b><span class="l-ru">Фильтры каталога и страница заказа · Клуб авторских путешествий</span><span class="l-en">Catalog filters and checkout page · Club of Signature Travel</span></li></ol><p class="txt"><span class="l-ru">Общие слабые места конкурентов: перегруженный дизайн, мелкий текст, нет поиска на главной, неясно, как купить тур.</span><span class="l-en">Common competitor weaknesses: cluttered design, small text, no search on the home page, unclear how to buy a tour.</span></p><div class="result"><span class="l-ru">Итог: шесть решений из анализа вошли в главную и каталог, слабые места конкурентов стали требованиями к дизайну.</span><span class="l-en">Outcome: six solutions from the analysis went into the home page and catalog, and competitor weaknesses became design requirements.</span></div></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">06</span><h2><span class="l-ru">Архитектура и сценарии</span><span class="l-en">Architecture and user flows</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Карта сайта: Главная, Каталог туров, Ближайшие туры, Карта России, О нас, Блог, Контакты. Каталог, ближайшие туры и карта ведут через фильтры на страницу тура.</span><span class="l-en">Sitemap: Home, Tour catalog, Upcoming tours, Map of Russia, About, Blog, Contacts. The catalog, upcoming tours, and the map all lead through filters to the tour page.</span></p><p class="txt"><span class="l-ru">Шесть user flow, все начинаются на главной:</span><span class="l-en">Six user flows, all starting on the home page:</span></p><ol class="flow"><li><b>01</b><span class="l-ru">Поиск → Результаты → Страница тура</span><span class="l-en">Search → Results → Tour page</span></li><li><b>02</b><span class="l-ru">Каталог → Фильтры → Страница тура</span><span class="l-en">Catalog → Filters → Tour page</span></li><li><b>03</b><span class="l-ru">Ближайшие туры → Страница тура</span><span class="l-en">Upcoming tours → Tour page</span></li><li><b>04</b><span class="l-ru">Блог → Статья → Страница тура</span><span class="l-en">Blog → Article → Tour page</span></li><li><b>05</b><span class="l-ru">Карта России → Фильтры → Страница тура</span><span class="l-en">Map of Russia → Filters → Tour page</span></li><li><b>06</b><span class="l-ru">О нас → Форма заявки</span><span class="l-en">About → Request form</span></li></ol><div class="result"><span class="l-ru">Итог: каждый сценарий заканчивается формой заявки.</span><span class="l-en">Outcome: every flow ends with the request form.</span></div></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">07</span><h2><span class="l-ru">Ключевые решения</span><span class="l-en">Key decisions</span></h2></div><div class="sec__body"><ul class="list l-ru"><li>Позиционирование: тур-оператор с собственными турами, а не агрегатор. Структура и тексты «О нас» построены от этого.</li><li>Цена без дороги до старта: тур начинается в точке сбора с гидом. На карточке указано «Старт: город», в форме есть необязательное поле «Из какого города».</li><li>Без выбора города при входе: путешественник сразу попадает в каталог.</li><li>Согласие на обработку данных никогда не отмечено заранее.</li></ul><ul class="list l-en"><li>Positioning: a tour operator with its own tours, not an aggregator. The structure and About copy follow from that.</li><li>Price without travel to the start point: the tour begins at the meeting place with a guide. Cards show “Start: city”, and the form has an optional “Traveling from” field.</li><li>No city selection on entry: travelers go straight to the catalog.</li><li>The data-processing consent checkbox is never pre-checked.</li></ul></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">08</span><h2><span class="l-ru">Моя роль</span><span class="l-en">My role</span></h2></div><div class="sec__body"><ul class="list l-ru"><li>Провела исследование: открытые источники, сегменты, три персоны с job stories, глубинные интервью, анализ пяти конкурентов.</li><li>Выстроила архитектуру: карта сайта, шесть user flow.</li><li>Определила состав главной: поиск по направлению, виду отдыха и датам, ближайшие туры, карта путешествий, о нас, тур в подарок, отзывы, FAQ, контакты.</li><li>Собрала мудборд и отрисовала wireframe.</li><li>Разработала визуальную концепцию: navy-палитра, тёплый жёлтый бренд, логотип с костром.</li></ul><ul class="list l-en"><li>Ran research: public sources, segments, three personas with job stories, in-depth interviews, analysis of five competitors.</li><li>Built the architecture: sitemap and six user flows.</li><li>Defined the home page sections: search by destination, trip type, and dates, upcoming tours, travel map, about, gift tour, reviews, FAQ, contacts.</li><li>Built the moodboard and drew the wireframes.</li><li>Created the visual concept: navy palette, warm yellow brand color, campfire logo.</li></ul><div class="result"><span class="l-ru">Итог: собрана полная информация о том, как должен выглядеть и работать сайт.</span><span class="l-en">Outcome: a complete picture of how the website should look and work.</span></div></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">09</span><h2><span class="l-ru">AI в дизайне</span><span class="l-en">AI in design</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Создала дизайн, работая в Claude + Figma MCP:</span><span class="l-en">Built the design in Claude + Figma MCP:</span></p><ul class="list l-ru"><li>десктоп и мобайл по заданной ранее структуре;</li><li>UI-кит и токены цветов, шрифтов, размеров.</li></ul><ul class="list l-en"><li>desktop and mobile layouts based on the structure defined earlier;</li><li>a UI kit and tokens for colors, fonts, and sizes.</li></ul><p class="txt"><span class="l-ru">Провела UX-аудит готовых макетов по рекомендациям NN Group и WCAG.</span><span class="l-en">Ran a UX audit of the final layouts against NN Group guidelines and WCAG.</span></p><div class="result"><span class="l-ru">Итог: быстрый чистый результат с помощью грамотной работы с AI-инструментами.</span><span class="l-en">Outcome: a fast, clean result through skilled use of AI tools.</span></div></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">10</span><h2><span class="l-ru">Десктоп</span><span class="l-en">Desktop</span></h2></div><div class="sec__body"><figure class="shot shot--wide"><img src="../assets/cases/tours/desktop.webp" alt="Десктопная версия" loading="lazy" onerror="this.remove()"><div class="ph"><span class="l-ru">Десктопная версия</span><span class="l-en">Desktop version</span><code>assets/cases/tours/desktop.webp</code></div></figure></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">11</span><h2><span class="l-ru">Мобайл</span><span class="l-en">Mobile</span></h2></div><div class="sec__body"><figure class="shot shot--phones"><img src="../assets/cases/tours/mobile.webp" alt="Мобильная версия" loading="lazy" onerror="this.remove()"><div class="ph"><span class="l-ru">Мобильная версия</span><span class="l-en">Mobile version</span><code>assets/cases/tours/mobile.webp</code></div></figure></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">12</span><h2><span class="l-ru">Результат</span><span class="l-en">Result</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Сайт спроектирован полностью: исследование, архитектура, шесть сценариев, десктопная и мобильная версии, UI-кит и токены.</span><span class="l-en">The website is fully designed: research, architecture, six user flows, desktop and mobile versions, UI kit, and tokens.</span></p></div></section>
+</div>
+
+<nav class="next" aria-label="Case navigation">
+  <div class="container next__inner">
+    <a class="step step--prev" href="smartcity.html"><i>←</i><span class="l-ru">Предыдущий кейс</span><span class="l-en">Previous case</span></a>
+    <a class="nav-btn" href="../index.html#cases"><span class="l-ru">Все кейсы</span><span class="l-en">All case studies</span></a>
+    <a class="step step--next" href="besmart.html"><span class="l-ru">Следующий кейс</span><span class="l-en">Next case</span><i>→</i></a>
+  </div>
+</nav>
+</main>
+
+<footer class="footer"><div class="container"><span>© 2026 <span class="l-ru">Юлия Матовкина</span><span class="l-en">Julia Matovkina</span></span><span>Remote</span></div></footer>
+
+<script>
+/* Типограф: неразрывный пробел после коротких слов */
+(function(){
+  const re=/(^|[\s(«])([а-яёА-ЯЁa-zA-Z]{1,3})\s(?=\S)/g;
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    acceptNode:n=>/^(SCRIPT|STYLE|CODE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n; while(n=w.nextNode()){ n.nodeValue=n.nodeValue.replace(re,'$1$2 ').replace(re,'$1$2 '); }
+})();
+
+/* Переключатель языка, общий с главной (localStorage 'lang') */
+function applyTitle(){ const l=document.documentElement.lang; document.title=document.body.dataset['title'+(l==='en'?'En':'Ru')]; }
+applyTitle();
+document.getElementById('langBtn').addEventListener('click',()=>{
+  const l=document.documentElement.lang==='en'?'ru':'en';
+  document.documentElement.lang=l;
+  try{localStorage.setItem('lang',l)}catch(e){}
+  applyTitle();
+});
+
+/* Появление разделов при скролле */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+</script>
+</body>
+</html>
