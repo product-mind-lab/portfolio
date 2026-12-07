@@ -1,1197 +1,309 @@
 <!DOCTYPE html>
 <html lang="ru">
-<script>document.documentElement.classList.add("js")</script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Юлия Матовкина – UX/UI-дизайнер</title>
-<meta name="description" content="Проектирую UX и интерфейсы для сложных B2B, SaaS, финтех-продуктов: от сбора требований до запуска в прод.">
-<meta property="og:title" content="Юлия Матовкина – UX/UI-дизайнер">
-<meta property="og:description" content="FinTech, Mortgage, B2B SaaS. Кейсы, опыт, контакты.">
-<meta property="og:type" content="website">
-<!-- <meta property="og:image" content="assets/og-cover.png"> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* =========================================================
-   ТОКЕНЫ
-   Все цвета и размеры меняются здесь, в одном месте.
-   ========================================================= */
-:root{
-  /* Цвета */
-  --navy-950:#070d1f;
-  --navy-900:#0b1530;
-  --navy-800:#121f42;
-  --navy-700:#1b2b57;
-  --navy-600:#2a3d72;
-  --text-primary:#f3f5fb;
-  --text-secondary:#a9b3cf;
-  --text-muted:#7380a3;
-  --accent:#4d8bff;
-  --accent-strong:#4f7dff;
-  --accent-soft:rgba(77,139,255,.12);
-  --border:rgba(169,179,207,.14);
-  --surface:rgba(255,255,255,.03);
+  :root{
+    --text:#1d1d1f;
+    --muted:#6e6e73;
+    --blue:#0071e3;
+    --blue-text:#0066cc;
+    --canvas:#f5f5f7;
+    --white:#fff;
+    --font:"Manrope",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#fff;color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 
-  /* Типографика */
-  --font:"SF Pro Display",-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
-  --fs-hero:clamp(32px,4vw,54px);
-  --fs-h2:clamp(26px,2.8vw,36px);
-  --fs-h3:clamp(19px,1.5vw,21px);
-  --fs-body:16px;
-  --fs-small:14px;
+  .nav{
+    position:sticky;top:0;z-index:20;
+    height:48px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 22px;
+    background:rgba(251,251,253,.86);
+    backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid rgba(0,0,0,.08);
+    font-size:12px;
+  }
+  .nav a,.nav button{color:rgba(0,0,0,.8)}
+  .nav__links{display:flex;gap:28px}
+  .nav a:hover,.nav button:hover{color:var(--blue-text)}
 
-  /* Отступы и скругления */
-  --container:1200px;
-  --gap:24px;
-  --section:clamp(64px,6.5vw,96px);
-  --radius-s:10px;
-  --radius-m:16px;
-  --radius-l:24px;
-}
+  .stage{display:grid;gap:12px;padding:12px;background:#fff}
 
-/* =========================================================
-   БАЗА
-   ========================================================= */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-body{
-  font-family:var(--font);
-  font-size:var(--fs-body);
-  line-height:1.6;
-  color:var(--text-primary);
-  background:var(--navy-950);
-  -webkit-font-smoothing:antialiased;
-}
-h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
-p,li{text-wrap:pretty}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px}
-.section{padding:var(--section) 0}
-.eyebrow{
-  display:inline-block;font-size:var(--fs-small);font-weight:500;
-  color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px
-}
-.section-title{font-size:var(--fs-h2);font-weight:700;margin-bottom:12px}
-.section-lead{color:var(--text-secondary);max-width:640px}
-.section-head{margin-bottom:36px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .tile{
+    background:var(--canvas);
+    border-radius:18px;
+    overflow:hidden;
+    text-align:center;
+    padding:64px 24px 0;
+  }
+  .tile h2,.hero h1{
+    margin:0;
+    font-weight:600;
+    letter-spacing:-.02em;
+    line-height:1.05;
+  }
+  .hero h1{font-size:clamp(48px,6vw,80px)}
+  .tile h2{font-size:clamp(40px,4.6vw,56px)}
+  .sub{
+    margin:10px auto 0;
+    max-width:none;
+    font-size:21px;
+    line-height:1.15;
+    font-weight:500;
+    letter-spacing:-.02em;
+    white-space:nowrap;
+  }
+  .actions{display:flex;justify-content:center;gap:14px;margin-top:22px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:28px;height:36px;padding:0 16px;
+    border-radius:980px;font-size:17px;
+  }
+  .btn--fill{background:var(--blue);color:#fff}
+  .btn--fill:hover{background:#0077ed}
+  .btn--line{color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+  .btn--line:hover{background:rgba(0,113,227,.06)}
+  .hero{padding:78px 24px 72px}
 
-/* =========================================================
-   ШАПКА
-   ========================================================= */
-.header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(7,13,31,.72);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);
-}
-.header__inner{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{font-weight:700;font-size:18px;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
-.brand{display:flex;align-items:center;gap:12px}
-.avatar{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--navy-600),var(--accent-strong));border:1px solid var(--border)}
-.logo small{display:block;font-size:13px;font-weight:400;letter-spacing:0;color:var(--text-secondary);margin-top:2px}
-.nav{display:flex;gap:32px;font-size:15px;color:var(--text-secondary)}
-.nav a:hover{color:var(--text-primary)}
-.header__cta{
-  display:inline-flex;align-items:center;height:44px;font-size:15px;font-weight:500;padding:0 20px;border-radius:999px;
-  background:var(--text-primary);color:var(--navy-950);transition:transform .2s
-}
-.header__actions{display:flex;align-items:center;gap:10px}
-.lang{
-  font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-width:44px;height:44px;padding:0 12px;
-  border-radius:999px;background:transparent;color:var(--text-secondary);border:1px solid transparent;transition:.2s
-}
-.lang:hover{background:var(--navy-800);border-color:var(--border);color:var(--text-primary)}
-.header__cta:hover{transform:translateY(-1px)}
+  .cases{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .case{
+    padding:32px 16px 0;
+    min-height:0;
+  }
+  .case h2{font-size:32px;font-weight:700}
+  .case .sub{font-size:16px;font-weight:500;margin-top:4px}
+  .case .btn{height:32px;margin-top:18px;padding:0 14px;font-size:14px;font-weight:600}
+  .devices{
+    display:flex;justify-content:center;align-items:flex-end;gap:18px;
+    margin-top:36px;
+  }
+  .devices img{width:168px;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.12))}
+  .tile .sub{white-space:nowrap;max-width:none}
+  .quiet .sub{white-space:normal;max-width:36em}
+  .phone{
+    width:128px;padding:7px;border-radius:28px;background:#1d1d1f;
+    box-shadow:0 18px 40px rgba(0,0,0,.16);
+    flex:none;
+  }
+  .phone img{
+    width:100%;height:240px;object-fit:cover;object-position:top center;
+    border-radius:21px;background:#fff;
+  }
+  .window{
+    width:min(520px,86%);
+    margin:40px auto 0;
+    border-radius:14px;overflow:hidden;background:#fff;
+    box-shadow:0 18px 40px rgba(0,0,0,.14);
+    border:1px solid rgba(0,0,0,.08);
+  }
+  .window img{width:100%;height:230px;object-fit:cover;object-position:top center}
+  .tile[hidden],.case[hidden]{display:none}
 
-/* =========================================================
-   HERO
-   ========================================================= */
-.hero{position:relative;padding:clamp(28px,3.5vw,48px) 0 clamp(24px,3vw,40px);overflow:hidden}
-.hero::before{
-  content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;
-  background:radial-gradient(circle,rgba(79,125,255,.28),transparent 65%);
-  pointer-events:none
-}
-.hero__role{font-size:15px;font-weight:500;color:var(--accent);letter-spacing:.02em;margin-bottom:16px}
-.hero__title{font-size:var(--fs-hero);font-weight:700;max-width:860px;margin-bottom:18px}
-.hero__title em{font-style:normal;color:var(--accent)}
-.hero__lead{font-size:clamp(16px,1.25vw,18px);color:var(--text-secondary);max-width:640px;margin-bottom:26px}
-.tags{display:flex;flex-wrap:wrap;gap:10px}
-.tag{
-  font-size:var(--fs-small);padding:7px 14px;border-radius:999px;
-  background:var(--accent-soft);color:var(--accent);border:1px solid rgba(77,139,255,.2)
-}
-.xp{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
-.xp li{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;background:linear-gradient(145deg,rgba(42,61,114,.45),rgba(11,21,48,.5));border:1px solid rgba(77,139,255,.16);font-size:15px;font-weight:500;line-height:1.35;color:#9db7f5}
-.xp svg{flex:none;width:36px;height:36px}
+  .filters{display:flex;justify-content:center;gap:22px;padding:8px 0 4px;font-size:14px}
+  .filters button{color:var(--muted)}
+  .filters button[aria-pressed="true"]{color:var(--text);font-weight:600}
+  .filters button:hover{color:var(--blue-text)}
 
-/* =========================================================
-   КЕЙСЫ
-   ========================================================= */
-.cases-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:28px}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.cases-nav{display:flex;gap:8px;flex:none}
-.cases-arrow{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:transparent;border:1px solid var(--border);color:var(--text-primary);transition:.2s}
-.cases-arrow:hover:not(:disabled){background:var(--navy-800);border-color:var(--navy-600)}
-.cases-arrow:disabled{opacity:.3;cursor:default}
-.cases-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.filter{
-  font:inherit;font-size:15px;cursor:pointer;padding:9px 18px;border-radius:999px;
-  background:transparent;color:var(--text-secondary);border:1px solid var(--border);transition:.2s
-}
-.filter:hover{color:var(--text-primary);border-color:var(--navy-600)}
-.filter.is-active{background:var(--text-primary);color:var(--navy-950);border-color:var(--text-primary)}
+  .quiet{background:#fff;border-radius:18px;padding:88px 24px;text-align:center}
+  .quiet h2{font-size:clamp(40px,5vw,64px);letter-spacing:-.025em;margin:0;font-weight:600}
+  .quiet .sub{color:var(--muted);max-width:28em}
+  .list{
+    width:min(860px,100%);
+    margin:48px auto 0;
+    text-align:left;
+  }
+  .list div{
+    display:grid;grid-template-columns:120px 1fr;
+    gap:16px;align-items:baseline;
+    padding:22px 0;
+    border-top:1px solid #d2d2d7;
+    font-size:21px;letter-spacing:-.015em;
+  }
+  .list small{color:var(--muted);font-size:14px}
+  .list span{display:block;margin-top:4px;color:var(--muted);font-size:17px}
 
-.cases{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;--bleed:max(24px,calc((100vw - var(--container))/2 + 24px));padding:8px var(--bleed) 28px;margin:-8px calc(-1*var(--bleed)) -28px;scroll-padding-inline:var(--bleed);outline:none}
-.cases::-webkit-scrollbar{display:none}
-.cases-wrap{--cw:calc(min(100vw,var(--container)) - 48px)}
-.cases>.case{flex:0 0 calc((var(--cw) - 2*var(--gap))/2.6);scroll-snap-align:start}
-.cases-dots{display:flex;justify-content:center;gap:6px;margin-top:36px}
-.cases-dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:var(--navy-600);cursor:pointer;transition:width .25s,background .25s}
-.cases-dots button.is-active{width:24px;background:var(--accent)}
-.case{
-  display:flex;flex-direction:column;border-radius:var(--radius-l);overflow:hidden;
-  background:var(--navy-900);border:1px solid var(--border);transition:transform .3s,border-color .3s
-}
-.case{position:relative}
-.case:has(.case__link[aria-disabled="true"]){cursor:default}
-.case:not(.case--soon){cursor:pointer}
-.case:not(.case--soon):hover{transform:translateY(-4px);border-color:rgba(77,139,255,.45);box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.case:not(.case--soon):hover .case__arrow{transform:translateX(6px)}
-.case__arrow{color:var(--accent);margin-left:6px;font-weight:500}
-.case--soon:hover{transform:none}
-.case--soon:has(.case__link:not([aria-disabled="true"])):hover{transform:translateY(-4px);border-color:rgba(77,139,255,.45);box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.case:has(.case__link:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
-.case.is-hidden{display:none}
-.case--wide{grid-column:span 2;display:grid;grid-template-columns:1.2fr 1fr}
-.case--wide .case__cover{aspect-ratio:auto;min-height:320px}
+  .split{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+    width:min(1100px,calc(100% - 48px));
+    margin:0 auto;padding:100px 0;
+    text-align:left;
+  }
+  .portrait{
+    height:420px;border-radius:18px;background:
+      radial-gradient(180px 140px at 50% 40%,#d6e6ff,transparent 70%),
+      var(--canvas);
+    display:grid;place-items:end start;padding:24px;color:var(--muted);font-size:14px;
+  }
+  .split h2{margin:0;font-size:clamp(40px,4vw,56px);letter-spacing:-.025em;font-weight:600;line-height:1.05}
+  .split p{font-size:21px;line-height:1.35;letter-spacing:-.015em;margin:16px 0 0}
+  .jobs{margin-top:28px}
+  .jobs div{padding:16px 0;border-top:1px solid #d2d2d7}
+  .jobs strong{display:block;font-size:19px}
+  .jobs span{color:var(--muted);font-size:15px}
 
-/* Обложка. Заменить .mock на <img src="assets/cases/имя.webp" alt="..."> */
-.case__cover{
-  position:relative;aspect-ratio:2/1;overflow:hidden;
-  background:linear-gradient(135deg,var(--c1,#1b2b57),var(--c2,#2a3d72));
-  display:flex;align-items:flex-end;justify-content:center;padding:26px 28px 0
-}
-.case__wip{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;padding:16px;
-  font-size:clamp(22px,2.2vw,30px);font-weight:700;letter-spacing:-.01em;color:rgba(255,255,255,.92);
-  background:rgba(7,13,31,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);text-shadow:0 2px 12px rgba(0,0,0,.35)}
-.case:has(.case__link:not([aria-disabled="true"])) .case__wip{display:none}
-.case__cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.mock{
-  width:82%;height:82%;background:rgba(255,255,255,.94);border-radius:12px 12px 0 0;
-  box-shadow:0 30px 60px rgba(0,0,0,.35);padding:14px;display:grid;
-  grid-template-columns:22% 1fr;gap:12px
-}
-.mock--phone{width:34%;border-radius:22px 22px 0 0;grid-template-columns:1fr;padding:16px 12px}
-.mock__side{background:#e8ecf6;border-radius:6px}
-.mock__main{display:grid;gap:8px;align-content:start}
-.mock__main i{display:block;height:12px;border-radius:4px;background:#e1e6f2}
-.mock__main i:nth-child(1){height:22px;width:60%;background:#cfd7ea}
-.mock__main i:nth-child(4){height:60px}
-.mock__main i:nth-child(5){width:80%}
+  .closer{padding:96px 24px 88px}
+  .closer h2{font-size:clamp(40px,5vw,64px);margin:0;letter-spacing:-.03em;font-weight:600;line-height:1.05}
+  .fine{margin-top:28px;color:var(--muted);font-size:14px}
+  .fine a{color:var(--blue-text)}
+  .fine a:hover{text-decoration:underline}
 
-.case__body{padding:22px 26px 24px;display:flex;flex-direction:column;flex:1}
-.case__meta{font-size:13px;color:var(--text-muted);margin-bottom:8px}
-.case__title{font-size:var(--fs-h3);font-weight:600;margin-bottom:8px}
-.case__desc{color:var(--text-secondary);font-size:15px;line-height:1.5;margin-bottom:18px}
-.case__foot{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.case__tags{display:flex;flex-wrap:wrap;gap:6px}
-.case__tags span{font-size:13px;color:var(--text-secondary);padding:4px 10px;border-radius:999px;border:1px solid var(--border)}
-.case__link{font-size:15px;font-weight:500;color:var(--accent);white-space:nowrap}
-.case__link::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:1}
-.case__link span,.case__arrow{display:inline-block;transition:transform .25s}
-.case__soon{font-size:14px;color:var(--text-muted);white-space:nowrap}
+  footer{
+    padding:18px 22px 28px;color:var(--muted);font-size:12px;
+    display:flex;justify-content:space-between;
+    border-top:1px solid #d2d2d7;margin:0 22px;
+  }
+  .note{margin:0;padding:18px 22px 0;color:var(--muted);font-size:12px;text-align:center}
 
-/* =========================================================
-   NDA
-   ========================================================= */
-.nda{background:var(--navy-900);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.nda__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
-.nda__item{display:flex;flex-direction:column;padding:22px;border-radius:var(--radius-m);background:var(--navy-800);border:1px solid var(--border);transition:transform .25s,border-color .25s,box-shadow .25s}
-.nda__item small{display:block;font-size:13px;color:var(--accent);margin-bottom:12px}
-.nda__item h3{font-size:19px;font-weight:600;margin-bottom:8px}
-.nda__item p{font-size:15px;color:var(--text-secondary);margin-bottom:14px}
-.nda__more{margin-top:auto;font-size:14px}
-.nda__go{color:var(--accent);font-weight:500}
-.nda__go::after{content:"→";display:inline-block;margin-left:6px;transition:transform .25s}
-.nda__item:hover .nda__go::after{transform:translateX(6px)}
-.nda__soon{color:var(--text-muted)}
-.nda__item:not([aria-disabled="true"]) .nda__soon,.nda__item[aria-disabled="true"] .nda__go{display:none}
-.nda__item:not([aria-disabled="true"]):hover{transform:translateY(-4px);border-color:rgba(77,139,255,.45);box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.nda__item[aria-disabled="true"]{pointer-events:none;cursor:default}
-/* сетка кейсов: NDA-карточка становится кликабельной, когда у ссылки нет aria-disabled */
-.case__link[aria-disabled="true"]{pointer-events:none}
-.case__link[aria-disabled="true"],.case__link[aria-disabled="true"]+.case__arrow{display:none}
-.case:has(.case__link:not([aria-disabled="true"])) .case__soon{display:none}
-.nda__note{
-  margin-top:28px;padding:20px 24px;border-radius:var(--radius-m);
-  border:1px dashed var(--navy-600);color:var(--text-secondary);font-size:16px
-}
-.nda__note b{color:var(--text-primary)}
-
-/* =========================================================
-   ПРОЦЕСС
-   ========================================================= */
-.process{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);counter-reset:step}
-.step{padding-top:28px;border-top:1px solid var(--navy-600)}
-.step::before{
-  counter-increment:step;content:"0" counter(step);
-  display:block;font-size:var(--fs-small);color:var(--accent);margin-bottom:16px
-}
-.step h3{font-size:19px;font-weight:600;margin-bottom:10px}
-.step p{font-size:15px;color:var(--text-secondary)}
-
-.ai{
-  margin-top:48px;display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start;
-  padding:36px;border-radius:var(--radius-l);
-  background:linear-gradient(135deg,var(--navy-800),var(--navy-900));border:1px solid var(--border)
-}
-.ai h3{font-size:var(--fs-h3);font-weight:600;margin-bottom:12px}
-.ai p{color:var(--text-secondary)}
-.ai__ill{display:block;width:150px;height:92px;margin-top:32px}
-.ai ul{list-style:none;display:grid;gap:14px}
-.ai li{padding-left:28px;position:relative;color:var(--text-secondary)}
-.ai li::before{content:"";position:absolute;left:0;top:10px;width:14px;height:2px;background:var(--accent)}
-.ai li b{color:var(--text-primary);font-weight:500}
-
-/* =========================================================
-   ОПЫТ
-   ========================================================= */
-.about{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:center}
-.about__text{max-width:640px}
-.about__text p{color:var(--text-secondary);margin-bottom:16px}
-.about__text p b{color:var(--text-primary);font-weight:600}
-.about__photo{
-  aspect-ratio:4/5;border-radius:var(--radius-l);width:100%;object-fit:cover;
-  background:linear-gradient(160deg,var(--navy-700),var(--navy-900));border:1px solid var(--border);
-  display:grid;place-items:center;color:var(--text-muted);font-size:var(--fs-small)
-}
-.timeline{list-style:none;max-width:860px}
-.job{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--border)}
-.job:first-child{padding-top:0}
-.job__period{font-size:var(--fs-small);color:var(--text-muted);padding-top:3px}
-.job__head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
-.job__type{font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-primary)}
-.job__geo{flex:none;font-size:12px;font-weight:600;letter-spacing:.04em;padding:4px 12px;border-radius:999px;border:1px solid}
-.job__geo--us{color:#a8c0ff;background:rgba(77,139,255,.14);border-color:rgba(77,139,255,.4)}
-.job__geo--ru{color:#ffa3b1;background:rgba(244,114,138,.14);border-color:rgba(244,114,138,.4)}
-.job h3{font-size:15px;font-weight:500;color:var(--accent);margin-bottom:2px}
-.job__role{font-size:15px;font-weight:400;color:var(--text-secondary);margin-bottom:10px}
-.job p{font-size:15px;color:var(--text-secondary)}
-
-.section--tight{padding-top:0}
-#cases{padding-top:clamp(40px,4.5vw,64px);overflow:hidden}
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.skill{padding:26px;border-radius:var(--radius-l);background:linear-gradient(180deg,rgba(var(--c),.14),rgba(var(--c),.03));border:1px solid rgba(var(--c),.18)}
-.skill svg{display:block;width:150px;height:92px;margin-bottom:24px}
-.skill h3{font-size:19px;font-weight:600;margin-bottom:6px}
-.skill p{font-size:14px;line-height:1.5;color:var(--text-secondary)}
-.tools__group{margin-bottom:28px}
-.tools__group:last-child{margin-bottom:0}
-.tools__label{font-size:15px;font-weight:500;color:var(--text-muted);margin-bottom:12px}
-.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.tool{display:flex;align-items:center;gap:14px;height:56px;padding:0 18px;border-radius:12px;background:var(--navy-900);border:1px solid var(--border);font-size:16px;font-weight:500;transition:border-color .2s}
-.tool:hover{border-color:var(--navy-600)}
-.tool__icon{flex:none;width:24px;height:24px;display:grid;place-items:center}
-.tool__icon img{width:22px;height:22px}
-.tool__icon b{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;background:var(--navy-700);color:var(--text-primary);font-size:9px;font-weight:700;letter-spacing:-.02em}
-.certs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.cert{display:flex;gap:20px;align-items:baseline;padding:20px 22px;border-radius:var(--radius-m);border:1px solid var(--border)}
-.cert__year{font-size:14px;font-weight:600;color:var(--accent);min-width:40px}
-.cert h3{font-size:16px;font-weight:500;line-height:1.4;flex:1}
-.cert__link{font-size:14px;color:var(--accent)}
-
-/* =========================================================
-   КОНТАКТЫ
-   ========================================================= */
-.contact{text-align:center}
-.contact .section-title{font-size:clamp(28px,3.4vw,46px);max-width:760px;margin:0 auto 16px}
-.contact .section-lead{margin:0 auto 32px}
-.contact__links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.btn{
-  display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:16px;
-  padding:14px 24px;border-radius:999px;border:1px solid var(--border);transition:.2s
-}
-.btn:hover{border-color:var(--text-secondary)}
-.btn--primary{background:var(--accent-strong);border-color:var(--accent-strong)}
-.btn--primary:hover{background:var(--accent);border-color:var(--accent)}
-
-.footer{padding:32px 0;border-top:1px solid var(--border);font-size:var(--fs-small);color:var(--text-muted)}
-.footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-/* Появление при скролле */
-.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.js .reveal.is-visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  .js .reveal{opacity:1;transform:none;transition:none}
-  html{scroll-behavior:auto}
-}
-
-/* =========================================================
-   АДАПТИВ
-   ========================================================= */
-@media (max-width:1024px){
-  .nda__grid,.skills{grid-template-columns:repeat(2,1fr)}
-  .cases>.case{flex-basis:calc((var(--cw) - var(--gap))/1.6)}
-  .xp{grid-template-columns:repeat(2,1fr)}
-  .tools{grid-template-columns:repeat(3,1fr)}
-  .process{grid-template-columns:repeat(2,1fr);row-gap:40px}
-  .about{grid-template-columns:1fr;gap:32px}
-  .about__photo{max-width:280px}
-  .ai{grid-template-columns:1fr;gap:28px}
-}
-@media (max-width:760px){
-  :root{--fs-body:16px;--fs-hero:clamp(28px,8.4vw,36px)}
-  .nav{display:none}
-  .logo{font-size:16px;white-space:nowrap}
-  .logo small{font-size:12px}
-  .avatar{width:40px;height:40px}
-  .header__cta{padding:0 16px;font-size:14px}
-  .brand{gap:10px}
-  .header__actions{gap:8px}
-  .xp{grid-template-columns:1fr}
-  .cases>.case{flex-basis:calc(var(--cw) * .86)}
-  .cases-nav{display:none}
-  .cases-bar{margin-bottom:20px}
-  .case--wide{grid-column:auto;display:flex}
-  .case--wide .case__cover{aspect-ratio:16/9;min-height:0}
-  .case__body{padding:24px}
-  .case__foot{flex-direction:column;align-items:flex-start}
-  .nda__grid,.process,.skills,.certs{grid-template-columns:1fr}
-  .tools{grid-template-columns:1fr 1fr}
-  .tool{font-size:15px;padding:0 14px;gap:10px}
-  .ai{padding:28px}
-  .job{grid-template-columns:1fr;gap:6px}
-  .mock{width:90%}
-  .mock--phone{width:46%}
-}
-
-/* ===== HERO ART: бизнес-процесс превращается в интерфейс ===== */
-:root{--c-blue:#2f6bff;--c-teal:#00e0c6;--c-purple:#8b5cff;--c-amber:#ffb800;--c-pink:#ff2d95;--c-green:#00d97e}
-.hero__grid{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:32px;align-items:center}
-.hero__title{max-width:680px;font-size:clamp(32px,3.7vw,50px)}
-.hero::before{background:radial-gradient(circle,rgba(79,125,255,.30),transparent 62%)!important}
-.art{position:relative;height:420px}
-.art__glow{position:absolute;border-radius:50%;filter:blur(60px);opacity:.7;pointer-events:none}
-.art__glow--a{width:260px;height:260px;right:10px;top:10px;background:var(--c-purple)}
-.art__glow--b{width:220px;height:220px;right:150px;bottom:0;background:var(--c-teal);opacity:.35}
-.art__glow--c{width:200px;height:200px;left:0;top:60px;background:var(--c-blue);opacity:.35}
-.art__process{position:absolute;left:-10px;top:40px;width:250px;height:330px;
-  -webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
-.art__process .ln{fill:none;stroke:rgba(169,179,207,.35);stroke-width:1.5;stroke-dasharray:4 5;animation:dash 6s linear infinite}
-.art__process .nd{fill:rgba(18,31,66,.9);stroke:rgba(169,179,207,.35);stroke-width:1.2}
-.art__process text{font:500 11px var(--font);fill:#a9b3cf}
-@keyframes dash{to{stroke-dashoffset:-90}}
-.art__flow{position:absolute;left:150px;top:96px;width:120px;height:60px}
-.art__flow path{fill:none;stroke:url(#flowGrad);stroke-width:3;stroke-linecap:round}
-.card{position:absolute;border-radius:18px;padding:16px;background:rgba(11,21,48,.92);border:1px solid rgba(255,255,255,.08);
-  box-shadow:0 24px 50px rgba(0,0,0,.45);backdrop-filter:blur(6px);animation:float 7s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-@keyframes floatA{50%{transform:translate(-6px,-14px)}}
-@keyframes floatB{50%{transform:translate(14px,10px)}}
-@keyframes floatC{50%{transform:translate(-12px,14px)}}
-.art__links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.art__links .ln{fill:none;stroke:rgba(169,179,207,.45);stroke-width:1.5;stroke-dasharray:4 5;animation:dash 6s linear infinite}
-.art__links .nd{fill:rgba(18,31,66,.95);stroke:rgba(169,179,207,.35);stroke-width:1.2}
-.art__links text{font:500 11px var(--font);fill:#a9b3cf}
-.spark{position:absolute;width:28px;height:28px;border-radius:14px;display:grid;place-items:center;font-size:12px;line-height:1;
-  color:#a9b3cf;background:rgba(18,31,66,.95);border:1.2px solid rgba(169,179,207,.35);z-index:2}
-.spark--corner{top:-12px;right:-12px}
-.spark--tl{bottom:-12px;right:-12px}
-.spark--line{left:150px;top:44px;width:22px;height:22px;border-radius:11px;font-size:11px;animation:float 5s ease-in-out infinite}
-
-@media (prefers-reduced-motion:reduce){.art__links path,.spark--line{animation:none}}
-.card__title{font-size:12px;color:#a9b3cf;margin-bottom:8px}
-/* заявка */
-.card--loan{left:212px;top:30px;width:245px;z-index:1;animation:floatA 7s ease-in-out infinite;--r:-2deg;border-color:rgba(79,125,255,.35)}
-.card--loan .amt{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
-.steps{display:flex;gap:6px;margin-bottom:14px}.steps i{flex:1;height:6px;border-radius:3px;background:var(--c-blue)}.steps i.off{background:rgba(255,255,255,.12)}
-.row{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#a9b3cf}
-.pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:600;line-height:1;background:rgba(0,217,126,.16);color:var(--c-green)}
-/* график */
-.card--chart{left:170px;top:262px;width:170px;z-index:3;animation:floatC 8s ease-in-out infinite;--r:3deg;animation-delay:-2s;border-color:rgba(20,217,192,.35)}
-.bars{display:flex;align-items:flex-end;gap:8px;height:70px}.bars i{flex:1;border-radius:6px 6px 0 0;background:var(--c-teal)}
-/* компоненты */
-.card--ui{left:262px;top:158px;width:200px;z-index:2;animation:floatB 6s ease-in-out infinite;--r:2deg;animation-delay:-4s;border-color:rgba(155,107,255,.4)}
-.btns{display:flex;gap:6px;margin-bottom:12px}.btn1,.btn2{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 12px;border-radius:14px;font-size:11px;font-weight:600;line-height:1}
-.btn1{background:var(--c-purple);color:#fff}
-.btn2{border:1px solid var(--c-purple);color:#c4b0ff}
-.sw{display:flex;gap:6px;align-items:center}.sw i{width:20px;height:20px;border-radius:6px}
-.tg{width:34px;height:20px;border-radius:10px;background:var(--c-amber);position:relative;margin-left:auto}.tg::after{content:"";position:absolute;right:3px;top:3px;width:14px;height:14px;border-radius:7px;background:#fff}
-/* AI */
-.card--ai{right:20px;top:360px;height:40px;padding:0 16px;border-radius:20px;--r:-1deg;animation-delay:-1s;display:flex;gap:8px;align-items:center;font-size:12px;color:#f3f5fb;border-color:rgba(255,79,163,.45)}
-.card--ai b{color:var(--c-pink);font-size:14px;line-height:1}
-@media (prefers-reduced-motion:reduce){.card,.art__process .ln{animation:none}}
-@media (max-width:1024px){.hero__grid{grid-template-columns:1fr}.art{display:none}}
-
-/* ФОТО ВРЕМЕННО СКРЫТЫ. Чтобы вернуть, удалите этот блок */
-.avatar,.about__photo{display:none!important}
-.about{grid-template-columns:1fr!important}
+  @media (max-width:800px){
+    .pair,.split,.list div{grid-template-columns:1fr}
+    .nav__links{gap:14px}
+    .pair .tile{min-height:0}
+    .split{width:min(100% - 32px,1100px);padding:64px 0}
+  }
 </style>
 </head>
-
 <body>
-
-<!-- ===================== ШАПКА ===================== -->
-<header class="header">
-  <div class="container header__inner">
-    <a href="#top" class="brand"><img class="avatar" src="assets/avatar.jpg" alt="" width="48" height="48"><span class="logo" data-i18n="logo">Юлия Матовкина<small>UX/UI&#8209;дизайнер</small></span></a>
-    <nav class="nav" aria-label="Основная навигация">
-      <a href="#cases" data-i18n="nav_cases">Кейсы</a>
-      <a href="#about" data-i18n="nav_about">Обо мне</a>
-      <a href="#experience" data-i18n="nav_exp">Опыт работы</a>
-      <a href="#skills" data-i18n="nav_skills">Навыки</a>
-      <a href="#certs" data-i18n="nav_certs">Образование</a>
-    </nav>
-    <div class="header__actions">
-      <button class="lang" id="langBtn" type="button" aria-label="Switch to English">EN</button>
-      <a href="#contact" class="header__cta" data-i18n="cta">Связаться</a>
-    </div>
+<nav class="nav">
+  <a href="#top">Юлия Матовкина</a>
+  <div class="nav__links">
+    <a href="#work">Кейсы</a>
+    <a href="#about">Обо мне</a>
+    <a href="#contact">Контакты</a>
   </div>
-</header>
+</nav>
 
 <main id="top">
-
-<!-- ===================== HERO ===================== -->
-<section class="hero">
-  <div class="container">
-    <div class="hero__grid">
-    <div class="hero__text">
-    <div class="hero__role reveal" data-i18n="role">Продуктовый дизайнер · UX/UI</div>
-    <h1 class="hero__title reveal" data-i18n="h1">Перевожу сложные бизнес&#8209;процессы в&nbsp;<em>удобные интерфейсы</em></h1>
-    <p class="hero__lead reveal" data-i18n="lead">Проектирую интерфейсы цифровых продуктов со&nbsp;сложной логикой: от&nbsp;сбора требований до&nbsp;запуска в&nbsp;прод. Беру на&nbsp;себя исследование, бизнес&#8209;анализ и&nbsp;управление проектом, когда команде это нужно.</p>
-    </div>
-
-    <div class="art" aria-hidden="true">
-      <span class="art__glow art__glow--a"></span><span class="art__glow art__glow--b"></span><span class="art__glow art__glow--c"></span>
-      
-
-      <svg class="art__links" viewBox="0 0 470 460">
-        <path class="ln" d="M50 72 C20 115 130 110 112 150"/>
-        <path class="ln" d="M112 182 C130 235 15 225 48 266"/>
-        <path class="ln" d="M48 298 C25 320 120 300 104 330"/>
-        <path class="ln" d="M100 54 C215 60 85 190 146 246"/>
-        <path class="ln" d="M94 282 C125 300 130 270 140 260"/>
-        <path class="ln" d="M100 52 C150 25 170 110 212 92"/>
-        <path class="ln" d="M168 252 C205 262 215 215 262 215"/>
-        <path class="ln" d="M146 348 C160 380 150 330 170 330"/>
-        <g transform="rotate(-4 54 56)"><rect class="nd" x="8" y="40" width="92" height="32" rx="8"/><text x="54" y="56" text-anchor="middle" dominant-baseline="central">Application</text></g><g transform="rotate(3 115 166)"><rect class="nd" x="78" y="150" width="74" height="32" rx="8"/><text x="115" y="166" text-anchor="middle" dominant-baseline="central">Review</text></g><g transform="rotate(-2 47 282)"><rect class="nd" x="0" y="266" width="94" height="32" rx="8"/><text x="47" y="282" text-anchor="middle" dominant-baseline="central">Documents</text></g><g transform="rotate(4 105 346)"><rect class="nd" x="64" y="330" width="82" height="32" rx="8"/><text x="105" y="346" text-anchor="middle" dominant-baseline="central">Decision</text></g>
-        <circle class="nd" cx="154" cy="252" r="14"/><text x="154" y="252" text-anchor="middle" dominant-baseline="central">?</text>
-      </svg>
-      <span class="spark spark--line" aria-hidden="true">✦</span>
-      <div class="card card--loan">
-        <div class="card__title">Mortgage application · #2048</div>
-        <div class="amt">$420,000</div>
-        <div class="steps"><i></i><i></i><i></i><i class="off"></i></div>
-        <div class="row"><span>Status</span><span class="pill">Approved</span></div>
+  <div class="stage">
+    <section class="tile hero">
+      <h1>Юлия Матовкина</h1>
+      <p class="sub">Продуктовый дизайнер. Сложные продукты — понятные интерфейсы.</p>
+      <div class="actions">
+        <a class="btn btn--fill" href="#work">Смотреть кейсы</a>
+        <a class="btn btn--line" href="#contact">Связаться</a>
       </div>
-      <div class="card card--chart">
-        <span class="spark spark--teal spark--tl">✦</span><div class="card__title">Application conversion</div>
-        <div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:50%"></i><i style="height:84%"></i><i style="height:100%"></i></div>
+    </section>
+
+    <section class="quiet">
+      <h2>Ипотека. США.</h2>
+      <p class="sub">Семь продуктов под NDA. Детали показываю на собеседовании.</p>
+      <div class="list">
+        <div><small>B2E</small><div><b>Docket</b><span>Веду продукт, 4 UX-исследования</span></div></div>
+        <div><small>B2E</small><div><b>Docs and Forms</b><span>Автозаполнение и eSign, с нуля</span></div></div>
+        <div><small>B2B</small><div><b>AI Mortgage Chat</b><span>Редизайн и новый UI-кит</span></div></div>
+        <div><small>B2E</small><div><b>Servicing Platform</b><span>Анализ и дизайн с нуля</span></div></div>
+        <div><small>B2C</small><div><b>Payment Platform</b><span>Упрощённый сценарий оплаты</span></div></div>
+        <div><small>B2B</small><div><b>AI Loan Platform</b><span>Новые функции и редизайн главной</span></div></div>
       </div>
-      <div class="card card--ui">
-        <span class="spark spark--corner">✦</span><div class="card__title">Design system</div>
-        <div class="btns"><span class="btn1">Primary</span><span class="btn2">Secondary</span></div>
-        <div class="sw"><i style="background:var(--c-blue)"></i><i style="background:var(--c-teal)"></i><i style="background:var(--c-pink)"></i><i style="background:var(--c-amber)"></i><span class="tg"></span></div>
+    </section>
+
+    <div class="filters" id="work" role="group" aria-label="Фильтр кейсов">
+      <button type="button" data-filter="all" aria-pressed="true">Все</button>
+      <button type="button" data-filter="fintech">FinTech</button>
+      <button type="button" data-filter="edtech">EdTech</button>
+      <button type="button" data-filter="landing">Лендинги</button>
+    </div>
+
+    <a class="tile feature" href="cases/pignus.html" data-cat="fintech">
+      <h2>Pignus</h2>
+      <p class="sub">470+ отделений, оценка за секунды.</p>
+      <span class="btn btn--line">Смотреть кейс</span>
+      <div class="devices">
+        <img src="assets/cases/pignus/ui/price.png" alt="Оценка нейросетью">
+        <img src="assets/cases/pignus/ui/list.png" alt="Список заявок">
+        <img src="assets/cases/pignus/ui/accepted.png" alt="Залог принят">
       </div>
-    </div>
+    </a>
+
+    <div class="pair">
+      <a class="tile" href="cases/mentorium.html" data-cat="edtech">
+        <h2>Mentorium</h2>
+        <p class="sub">MVP запущен в Telegram.</p>
+        <span class="more">Смотреть кейс ›</span>
+        <div class="shot"><img src="assets/cases/mentorium/cover.webp" alt="Mentorium"></div>
+      </a>
+      <a class="tile" href="cases/besmart.html" data-cat="edtech">
+        <h2>BeSmart</h2>
+        <p class="sub">Релиз за 2 месяца. 2000+ студентов за год.</p>
+        <span class="more">Смотреть кейс ›</span>
+        <div class="shot"><img src="assets/cases/besmart/cover.webp" alt="Личный кабинет студента"></div>
+      </a>
     </div>
 
-    <ul class="xp reveal" aria-label="Экспертиза">
-      <li><svg viewBox="0 0 48 48" aria-hidden="true" style="--g:#2f6bff"><path d="M24 5a13 13 0 0 0-7.5 23.6V33h15v-4.4A13 13 0 0 0 24 5Z" fill="#2f6bff"/><rect x="17" y="35" width="14" height="3.5" rx="1.75" fill="#2f6bff"/><rect x="19.5" y="40.5" width="9" height="3.5" rx="1.75" fill="#2f6bff"/><path d="M24 25V13m-5 5 5-5 5 5" stroke="#0b1530" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="xp1">Продукт от&nbsp;идеи до&nbsp;запуска</span></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true" style="--g:#00e0c6"><rect x="4" y="6" width="18" height="14" rx="4" fill="#00e0c6"/><rect x="26" y="28" width="18" height="14" rx="4" fill="#00e0c6"/><circle cx="36" cy="13" r="7" fill="#00e0c6"/><path d="M13 20v7a4 4 0 0 0 4 4h6" stroke="#00e0c6" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8.5 13h9M30.5 35h9" stroke="#0b1530" stroke-width="2.4" stroke-linecap="round"/></svg><span data-i18n="xp2">Оцифровка бизнес&#8209;процессов</span></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true" style="--g:#8b5cff"><circle cx="20" cy="20" r="15" fill="#8b5cff"/><path d="m31 31 11 11" stroke="#8b5cff" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="16.5" r="4.5" fill="#0b1530"/><path d="M12 28c1.8-4 4.6-6 8-6s6.2 2 8 6" fill="#0b1530"/></svg><span data-i18n="xp3">Исследование поведения пользователей</span></li>
-      <li><svg viewBox="0 0 48 48" aria-hidden="true" style="--g:#ff8a1f"><rect x="7" y="4" width="28" height="36" rx="5" fill="#ff8a1f"/><path d="M13 13h16M13 19.5h16M13 26h9" stroke="#0b1530" stroke-width="2.6" stroke-linecap="round"/><circle cx="35" cy="35" r="10.5" fill="#0b1530"/><circle cx="35" cy="35" r="9" fill="#ff8a1f"/><path d="m31 35 2.8 2.8L39 32" stroke="#0b1530" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="xp4">Анализ бизнес&#8209;процессов</span></li>
-    </ul>
+    <div class="pair">
+      <a class="tile" href="cases/tours.html" data-cat="landing">
+        <h2>Огонёк</h2>
+        <p class="sub">Сайт авторских туров. Десктоп и мобайл.</p>
+        <span class="more">Смотреть кейс ›</span>
+        <div class="shot"><img src="assets/cases/tours/cover.webp" alt="Огонёк"></div>
+      </a>
+      <a class="tile" href="cases/smartcity.html" data-cat="landing">
+        <h2>SmartCity</h2>
+        <p class="sub">Лендинг для инвесторов.</p>
+        <span class="more">Смотреть кейс ›</span>
+        <div class="shot"><img src="assets/cases/smartcity/cover-card.webp" alt="SmartCity"></div>
+      </a>
+    </div>
+
+    <a class="tile" href="cases/vivi.html" data-cat="landing">
+      <h2>Vivi</h2>
+      <p class="sub">Сервис доставки в Нью-Йорке. Лендинг и UI-кит.</p>
+      <span class="more">Смотреть кейс ›</span>
+      <div class="shot"><img src="assets/cases/vivi/cover-card.webp" alt="Vivi"></div>
+    </a>
+
   </div>
-</section>
 
-<!-- ===================== КЕЙСЫ ===================== -->
-<section class="section" id="cases">
-  <div class="container cases-wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="cases_eyebrow">Избранные кейсы</span>
-      <h2 class="section-title" data-i18n="cases_h2">Кейсы</h2>
-      <p class="section-lead" data-i18n="cases_lead">Продукты, которые я&nbsp;вела от&nbsp;брифа до&nbsp;передачи в&nbsp;разработку или запуска.</p>
-    </div>
-
-    <div class="cases-bar reveal">
-    <div class="filters" role="group" aria-label="Фильтр кейсов">
-      <button class="filter is-active" data-filter="all" data-i18n="flt_all">Все</button>
-      <button class="filter" data-filter="fintech">FinTech</button>
-      <button class="filter" data-filter="mortgage">Mortgage</button>
-      <button class="filter" data-filter="b2b">B2B</button>
-      <button class="filter" data-filter="edtech">EdTech</button>
-      <button class="filter" data-filter="landing" data-i18n="flt_land">Лендинги и&nbsp;сайты</button>
-    </div>
-    <div class="cases-nav">
-      <button class="cases-arrow" type="button" data-dir="-1" aria-label="Предыдущие кейсы"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
-      <button class="cases-arrow" type="button" data-dir="1" aria-label="Следующие кейсы"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-    </div>
-    </div>
-
-    <div class="cases" tabindex="0" aria-label="Кейсы, листаются горизонтально">
-
-      <!-- Pignus -->
-      <article class="case reveal" data-cat="fintech b2b">
-        <div class="case__cover" style="--c1:#1e3a8a;--c2:#3b5bdb">
-          <!-- <img src="assets/cases/pignus.webp" alt="Pignus: экран оценки залогового имущества"> -->
-          <div class="mock"><div class="mock__side"></div><div class="mock__main"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="case__body">
-          <div class="case__meta">GeekChain · 2023–2025 · Web, PWA</div>
-          <h3 class="case__title" data-i18n="pig_t">Pignus: AI-оценка залогового имущества</h3>
-          <p class="case__desc" data-i18n="pig_d">470+ отделений, оценка вещи за&nbsp;секунды</p>
-          <div class="case__foot">
-            <div class="case__tags"><span>FinTech</span><span>AI</span><span>B2B</span><span>UX Research</span></div>
-            <span><a class="case__link" href="#" data-i18n="view">Смотреть кейс</a><span class="case__arrow" aria-hidden="true">→</span></span><!-- ссылка на Behance или cases/pignus.html -->
-          </div>
-        </div>
-      </article>
-
-      <!-- Mentorium -->
-      <article class="case reveal" data-cat="edtech">
-        <div class="case__cover" style="--c1:#312e81;--c2:#6d28d9">
-          <div class="mock mock--phone"><div class="mock__main"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="case__body">
-          <div class="case__meta">GeekChain · Telegram MiniApp</div>
-          <h3 class="case__title" data-i18n="men_t">Mentorium: AI-платформа менторства</h3>
-          <p class="case__desc" data-i18n="men_d">MVP запущен в&nbsp;Telegram</p>
-          <div class="case__foot">
-            <div class="case__tags"><span>EdTech</span><span>AI</span><span>MVP</span></div>
-            <span><a class="case__link" href="#" data-i18n="view">Смотреть кейс</a><span class="case__arrow" aria-hidden="true">→</span></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- BeSmart -->
-      <article class="case reveal" data-cat="edtech b2b">
-        <div class="case__cover" style="--c1:#0f766e;--c2:#14b8a6">
-          <div class="mock"><div class="mock__side"></div><div class="mock__main"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="case__body">
-          <div class="case__meta">GeekChain · Web</div>
-          <h3 class="case__title" data-i18n="bs_t">Личный кабинет студента сети языковых школ</h3>
-          <p class="case__desc" data-i18n="bs_d">Релиз за&nbsp;3 месяца, 2000+ пользователей за&nbsp;год</p>
-          <div class="case__foot">
-            <div class="case__tags"><span>EdTech</span><span>B2B/B2C</span><span>PM</span></div>
-            <span><a class="case__link" href="cases/besmart.html" data-i18n="view">Смотреть кейс</a><span class="case__arrow" aria-hidden="true">→</span></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Аренда спецтехники -->
-      <article class="case reveal" data-cat="b2b">
-        <div class="case__cover" style="--c1:#9a3412;--c2:#f59e0b">
-          <div class="mock mock--phone"><div class="mock__main"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="case__body">
-          <div class="case__meta">GeekChain · Mobile</div>
-          <h3 class="case__title" data-i18n="rent_t">Приложение для&nbsp;аренды спецтехники</h3>
-          <p class="case__desc" data-i18n="rent_d">Дизайн MVP передан клиенту</p>
-          <div class="case__foot">
-            <div class="case__tags"><span>B2B</span><span>Marketplace</span><span>MVP</span></div>
-            <span><a class="case__link" href="#" data-i18n="view">Смотреть кейс</a><span class="case__arrow" aria-hidden="true">→</span></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Огонёк -->
-      <article class="case reveal" data-cat="landing">
-        <div class="case__cover" style="--c1:#0b1530;--c2:#c2410c">
-          <div class="mock"><div class="mock__side"></div><div class="mock__main"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="case__body">
-          <div class="case__meta">Web, Mobile</div>
-          <h3 class="case__title" data-i18n="og_t">«Огонёк»: сайт по&nbsp;продаже авторских туров</h3>
-          <p class="case__desc" data-i18n="og_d">Исследование, архитектура, десктоп и&nbsp;мобайл</p>
-          <div class="case__foot">
-            <div class="case__tags"><span>Travel Tech</span><span>B2C</span><span>E-commerce</span></div>
-            <span><a class="case__link" href="cases/tours.html" data-i18n="view">Смотреть кейс</a><span class="case__arrow" aria-hidden="true">→</span></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- SmartCity -->
-      <article class="case reveal" data-cat="landing b2b">
-        <div class="case__cover" style="--c1:#0b1530;--c2:#1d4ed8">
-          <div class="mock"><div class="mock__side"></div><div class="mock__main"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="case__body">
-          <div class="case__meta" data-i18n="wi_meta">We Invest, США · Landing</div>
-          <h3 class="case__title" data-i18n="sc_t">SmartCity: геоаналитика для&nbsp;бизнеса</h3>
-          <p class="case__desc" data-i18n="sc_d">Лендинг для&nbsp;инвесторов, десктоп и&nbsp;мобайл</p>
-          <div class="case__foot">
-            <div class="case__tags"><span>PropTech</span><span>B2B</span><span data-i18n="aidesign">AI-дизайн</span></div>
-            <span><a class="case__link" href="cases/smartcity.html" data-i18n="view">Смотреть кейс</a><span class="case__arrow" aria-hidden="true">→</span></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Vivi -->
-      <article class="case reveal" data-cat="landing">
-        <div class="case__cover" style="--c1:#be185d;--c2:#f9a8d4">
-          <div class="mock"><div class="mock__side"></div><div class="mock__main"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="case__body">
-          <div class="case__meta" data-i18n="wi_meta">We Invest, США · Landing</div>
-          <h3 class="case__title" data-i18n="vivi_t">Vivi: сервис доставки в&nbsp;Нью-Йорке</h3>
-          <p class="case__desc" data-i18n="vivi_d">Лендинг, UI&#8209;кит, десктоп и&nbsp;мобайл</p>
-          <div class="case__foot">
-            <div class="case__tags"><span>Delivery</span><span>B2C</span><span data-i18n="aidesign">AI-дизайн</span></div>
-            <span><a class="case__link" href="#" data-i18n="view">Смотреть кейс</a><span class="case__arrow" aria-hidden="true">→</span></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Docket (NDA): заменить обложку и ссылку, когда кейс будет готов -->
-      <article class="case case--soon reveal" data-cat="fintech mortgage b2b">
-        <div class="case__cover" style="--c1:#1e3a8a;--c2:#0ea5e9">
-          <span class="case__wip" data-i18n="wip">Кейс готовится</span>
-          <div class="mock"><div class="mock__side"></div><div class="mock__main"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="case__body">
-          <div class="case__meta" data-i18n="mg_meta">Ипотечный кредитор, США · 2025–2026 · Web</div>
-          <h3 class="case__title" data-i18n="mg_docket_t">Docket: платформа электронных документов</h3>
-          <p class="case__desc" data-i18n="mg_docket_d">Веду продукт, 4 UX&#8209;исследования</p>
-          <div class="case__foot">
-            <div class="case__tags"><span>Mortgage</span><span>B2E</span><span>Documents</span><span>UX Research</span></div>
-            <span><a class="case__link" href="cases/docket.html" aria-disabled="true" tabindex="-1" data-i18n="view">Смотреть кейс</a><span class="case__arrow" aria-hidden="true">→</span></span><span class="case__soon" data-i18n="soon">NDA · кейс скоро</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Docs and Forms (NDA): заменить обложку и ссылку, когда кейс будет готов -->
-      <article class="case case--soon reveal" data-cat="fintech mortgage b2b">
-        <div class="case__cover" style="--c1:#0f766e;--c2:#2563eb">
-          <span class="case__wip" data-i18n="wip">Кейс готовится</span>
-          <div class="mock"><div class="mock__side"></div><div class="mock__main"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="case__body">
-          <div class="case__meta" data-i18n="mg_meta">Ипотечный кредитор, США · 2025–2026 · Web</div>
-          <h3 class="case__title" data-i18n="mg_forms_t">Docs and Forms: автозаполнение и&nbsp;eSign ипотечных форм</h3>
-          <p class="case__desc" data-i18n="mg_forms_d">Спроектировала продукт с&nbsp;нуля</p>
-          <div class="case__foot">
-            <div class="case__tags"><span>Mortgage</span><span>B2E</span><span>eSign</span><span>Automation</span></div>
-            <span><a class="case__link" href="cases/docs-and-forms.html" aria-disabled="true" tabindex="-1" data-i18n="view">Смотреть кейс</a><span class="case__arrow" aria-hidden="true">→</span></span><span class="case__soon" data-i18n="soon">NDA · кейс скоро</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- AI Mortgage Chat (NDA): заменить обложку и ссылку, когда кейс будет готов -->
-      <article class="case case--soon reveal" data-cat="fintech mortgage b2b">
-        <div class="case__cover" style="--c1:#4338ca;--c2:#7c3aed">
-          <span class="case__wip" data-i18n="wip">Кейс готовится</span>
-          <div class="mock"><div class="mock__side"></div><div class="mock__main"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="case__body">
-          <div class="case__meta" data-i18n="mg_meta">Ипотечный кредитор, США · 2025–2026 · Web</div>
-          <h3 class="case__title" data-i18n="mg_chat_t">AI Mortgage Chat: AI-чат по&nbsp;ипотечным гайдлайнам</h3>
-          <p class="case__desc" data-i18n="mg_chat_d">Полный редизайн и&nbsp;новый UI&#8209;кит</p>
-          <div class="case__foot">
-            <div class="case__tags"><span>Mortgage</span><span>B2B</span><span>AI</span><span>Redesign</span></div>
-            <span><a class="case__link" href="cases/ai-mortgage-chat.html" aria-disabled="true" tabindex="-1" data-i18n="view">Смотреть кейс</a><span class="case__arrow" aria-hidden="true">→</span></span><span class="case__soon" data-i18n="soon">NDA · кейс скоро</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Servicing Platform (NDA): заменить обложку и ссылку, когда кейс будет готов -->
-      <article class="case case--soon reveal" data-cat="fintech mortgage b2b">
-        <div class="case__cover" style="--c1:#1e40af;--c2:#0891b2">
-          <span class="case__wip" data-i18n="wip">Кейс готовится</span>
-          <div class="mock"><div class="mock__side"></div><div class="mock__main"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="case__body">
-          <div class="case__meta" data-i18n="mg_meta">Ипотечный кредитор, США · 2025–2026 · Web</div>
-          <h3 class="case__title" data-i18n="mg_servicing_t">Servicing Platform: обслуживание ипотечных кредитов</h3>
-          <p class="case__desc" data-i18n="mg_servicing_d">Бизнес&#8209;анализ и&nbsp;дизайн с&nbsp;нуля</p>
-          <div class="case__foot">
-            <div class="case__tags"><span>Mortgage</span><span>B2E</span><span>Business Analysis</span><span>Servicing</span></div>
-            <span><a class="case__link" href="cases/servicing-platform.html" aria-disabled="true" tabindex="-1" data-i18n="view">Смотреть кейс</a><span class="case__arrow" aria-hidden="true">→</span></span><span class="case__soon" data-i18n="soon">NDA · кейс скоро</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Payment Platform (NDA): заменить обложку и ссылку, когда кейс будет готов -->
-      <article class="case case--soon reveal" data-cat="fintech mortgage b2b">
-        <div class="case__cover" style="--c1:#0f172a;--c2:#2563eb">
-          <span class="case__wip" data-i18n="wip">Кейс готовится</span>
-          <div class="mock"><div class="mock__side"></div><div class="mock__main"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="case__body">
-          <div class="case__meta" data-i18n="mg_meta">Ипотечный кредитор, США · 2025–2026 · Web</div>
-          <h3 class="case__title" data-i18n="mg_payment_t">Payment Platform: платёжная платформа заёмщика</h3>
-          <p class="case__desc" data-i18n="mg_payment_d">Design review и&nbsp;упрощённая оплата</p>
-          <div class="case__foot">
-            <div class="case__tags"><span>Mortgage</span><span>B2C</span><span>Payments</span><span>Design Review</span></div>
-            <span><a class="case__link" href="cases/payment-platform.html" aria-disabled="true" tabindex="-1" data-i18n="view">Смотреть кейс</a><span class="case__arrow" aria-hidden="true">→</span></span><span class="case__soon" data-i18n="soon">NDA · кейс скоро</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- AI Loan Platform (NDA): заменить обложку и ссылку, когда кейс будет готов -->
-      <article class="case case--soon reveal" data-cat="fintech mortgage b2b">
-        <div class="case__cover" style="--c1:#312e81;--c2:#2563eb">
-          <span class="case__wip" data-i18n="wip">Кейс готовится</span>
-          <div class="mock"><div class="mock__side"></div><div class="mock__main"><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-        <div class="case__body">
-          <div class="case__meta" data-i18n="mg_meta">Ипотечный кредитор, США · 2025–2026 · Web</div>
-          <h3 class="case__title" data-i18n="mg_loan_t">AI Loan Platform: оформление ипотечных кредитов</h3>
-          <p class="case__desc" data-i18n="mg_loan_d">Новые функции и&nbsp;редизайн главной</p>
-          <div class="case__foot">
-            <div class="case__tags"><span>Mortgage</span><span>B2B</span><span>AI</span><span>Redesign</span></div>
-            <span><a class="case__link" href="cases/ai-loan-platform.html" aria-disabled="true" tabindex="-1" data-i18n="view">Смотреть кейс</a><span class="case__arrow" aria-hidden="true">→</span></span><span class="case__soon" data-i18n="soon">NDA · кейс скоро</span>
-          </div>
-        </div>
-      </article>
-
-
-    </div>
-    <div class="cases-dots" aria-hidden="true"></div>
-  </div>
-</section>
-
-<!-- ===================== NDA: ИПОТЕЧНЫЕ ПРОДУКТЫ ===================== -->
-<section class="section nda" id="nda">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="nda_eb">Ипотечный кредитор из&nbsp;США · 2025–сейчас</span>
-      <h2 class="section-title" data-i18n="nda_h2">Ипотечные продукты для&nbsp;рынка США</h2>
-      <p class="section-lead" data-i18n="nda_lead">Проектирую внутренние B2B-продукты для&nbsp;ипотечных брокеров и&nbsp;специалистов по&nbsp;кредитам. Работа под&nbsp;NDA, детали показываю на&nbsp;собеседовании.</p>
-    </div>
-
-    <div class="nda__grid">
-      <!-- Карточки продуктов ведут на страницы кейсов cases/<slug>.html.
-           Пока кейса нет, у ссылки стоит aria-disabled="true": клик выключен, видна подпись «кейс скоро».
-           Когда страница готова, удалите aria-disabled="true" у нужной карточки (здесь и в сетке кейсов выше). -->
-      <a class="nda__item reveal" href="cases/docket.html" aria-disabled="true" tabindex="-1"><small>B2E</small><h3>Docket</h3><p data-i18n="nda1">Платформа электронных документов. Веду продукт, провела 4&nbsp;UX-исследования.</p><span class="nda__more"><span class="nda__go" data-i18n="view">Смотреть кейс</span><span class="nda__soon" data-i18n="soon">NDA · кейс скоро</span></span></a>
-      <a class="nda__item reveal" href="cases/docs-and-forms.html" aria-disabled="true" tabindex="-1"><small>B2E</small><h3>Docs and Forms</h3><p data-i18n="nda2">Сервис автозаполнения и&nbsp;eSign ипотечных форм. Спроектировала с&nbsp;нуля.</p><span class="nda__more"><span class="nda__go" data-i18n="view">Смотреть кейс</span><span class="nda__soon" data-i18n="soon">NDA · кейс скоро</span></span></a>
-      <a class="nda__item reveal" href="cases/ai-mortgage-chat.html" aria-disabled="true" tabindex="-1"><small>B2B</small><h3>AI Mortgage Chat</h3><p data-i18n="nda3">AI-чат по&nbsp;ипотечным гайдлайнам. Полный редизайн и&nbsp;новый UI-кит.</p><span class="nda__more"><span class="nda__go" data-i18n="view">Смотреть кейс</span><span class="nda__soon" data-i18n="soon">NDA · кейс скоро</span></span></a>
-      <a class="nda__item reveal" href="cases/servicing-platform.html" aria-disabled="true" tabindex="-1"><small>B2E</small><h3>Servicing Platform</h3><p data-i18n="nda4">Платформа обслуживания кредитов. Бизнес-анализ, wireframe, прототипы, дизайн.</p><span class="nda__more"><span class="nda__go" data-i18n="view">Смотреть кейс</span><span class="nda__soon" data-i18n="soon">NDA · кейс скоро</span></span></a>
-      <a class="nda__item reveal" href="cases/payment-platform.html" aria-disabled="true" tabindex="-1"><small>B2C</small><h3>Payment Platform</h3><p data-i18n="nda5">Платёжная платформа заёмщика. Design review, упрощённый сценарий оплаты.</p><span class="nda__more"><span class="nda__go" data-i18n="view">Смотреть кейс</span><span class="nda__soon" data-i18n="soon">NDA · кейс скоро</span></span></a>
-      <a class="nda__item reveal" href="cases/ai-loan-platform.html" aria-disabled="true" tabindex="-1"><small>B2B</small><h3>AI Loan Platform</h3><p data-i18n="nda6">Платформа оформления ипотечных кредитов. Новые функции и&nbsp;редизайн главной.</p><span class="nda__more"><span class="nda__go" data-i18n="view">Смотреть кейс</span><span class="nda__soon" data-i18n="soon">NDA · кейс скоро</span></span></a>
-    </div>
-
-    <div class="nda__note reveal" data-i18n="legacy"><b>Legacy Owner.</b> Веду старую дизайн-систему, на&nbsp;которой построено большинство продуктов компании: компоненты, аудит паттернов, масштабирование.</div>
-  </div>
-</section>
-
-<!-- ===================== ПОДХОД ===================== -->
-<section class="section" id="process">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="pr_eb">Подход</span>
-      <h2 class="section-title" data-i18n="pr_h2">Как я&nbsp;работаю</h2>
-    </div>
-
-    <div class="process">
-      <div class="step reveal"><h3 data-i18n="st1_t">Исследование</h3><p data-i18n="st1">Интервью, опросы, юзабилити-тесты, анализ конкурентов. Разбираю бизнес-процесс до&nbsp;того, как рисовать.</p></div>
-      <div class="step reveal"><h3 data-i18n="st2_t">Анализ и&nbsp;структура</h3><p data-i18n="st2">Требования, роли, user flow, информационная архитектура, приоритеты MVP.</p></div>
-      <div class="step reveal"><h3 data-i18n="st3_t">Дизайн</h3><p data-i18n="st3">Wireframe, прототипы, UI, дизайн-системы: auto layout, variants, токены.</p></div>
-      <div class="step reveal"><h3 data-i18n="st4_t">Запуск</h3><p data-i18n="st4">Передача в&nbsp;разработку, авторский надзор, работа с&nbsp;командой в&nbsp;Jira и&nbsp;Confluence.</p></div>
-    </div>
-
-    <div class="ai reveal">
-      <div>
-        <h3 data-i18n="ai_t">AI в&nbsp;дизайне</h3>
-        <p data-i18n="ai_p">Использую AI, чтобы быстрее получать чистый результат.</p>
-        <svg class="ai__ill" viewBox="0 0 150 92" aria-hidden="true"><defs><linearGradient id="aiGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9db7ff"/><stop offset="1" stop-color="#4f7dff"/></linearGradient></defs><path d="M44 4c4 22 12 30 34 34-22 4-30 12-34 34-4-22-12-30-34-34 22-4 30-12 34-34Z" fill="url(#aiGrad)"/><path d="M108 40c2 11 6 15 17 17-11 2-15 6-17 17-2-11-6-15-17-17 11-2 15-6 17-17Z" fill="url(#aiGrad)" opacity=".7"/><circle cx="130" cy="16" r="8" fill="#7aa2ff" opacity=".45"/></svg>
-      </div>
-      <ul>
-        <li data-i18n="ai1"><b>Figma Agents:</b> создаю агенты для&nbsp;ускорения работы.</li>
-        <li data-i18n="ai2"><b>Figma Make и&nbsp;Claude Design:</b> быстрое прототипирование.</li>
-        <li data-i18n="ai3"><b>Claude + Figma MCP:</b> макеты по&nbsp;готовой структуре, UI-компоненты, токены, UX-аудит по&nbsp;NN Group и&nbsp;WCAG.</li>
-        <li data-i18n="ai4"><b>Claude и&nbsp;Rovo:</b> документация.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== ОБО МНЕ ===================== -->
-<section class="section" id="about">
-  <div class="container">
-    <div class="about">
-      <div class="about__photo reveal" data-i18n="photo">Фото</div><!-- заменить на <img class="about__photo" src="assets/photo.jpg" alt="Юлия Матовкина"> -->
-      <div class="about__text reveal">
-        <span class="eyebrow" data-i18n="ab_eb">Обо мне</span>
-        <h2 class="section-title" data-i18n="ab_h2">Юлия Матовкина</h2>
-        <p data-i18n="ab_p1"><b>Продуктовый дизайнер сложных B2B&#8209;систем и&nbsp;финтеха.</b> Опыт на&nbsp;рынках России и&nbsp;США.</p>
-        <p data-i18n="ab_p2"><b>Проектирую ипотечные платформы для&nbsp;американского кредитора:</b> продукты для&nbsp;брокеров, сотрудников и&nbsp;заёмщиков. Выстраиваю UX&#8209;архитектуру, сценарии и&nbsp;интерфейсы вместе с&nbsp;аналитиками и&nbsp;разработчиками.</p>
-        <p data-i18n="ab_p3"><b>Ускоряю процессы за&nbsp;счёт AI.</b> Генерирую интерфейсы и&nbsp;прототипы в&nbsp;Claude, Figma Make и&nbsp;Figma Agents и&nbsp;быстро проверяю гипотезы: от&nbsp;идеи до&nbsp;протестированного интерфейса.</p>
-        <p data-i18n="ab_p4"><b>Есть опыт в&nbsp;бизнес&#8209;анализе и&nbsp;управлении проектами,</b> легко выстраиваю продукт с&nbsp;нуля.</p>
+  <section class="split" id="about">
+    <div class="portrait">Место для фото</div>
+    <div>
+      <h2>Сложные B2B-системы и финтех.</h2>
+      <p>Проектирую продукты для брокеров, сотрудников и заёмщиков. Исследование, анализ и запуск беру на себя, когда команде это нужно.</p>
+      <div class="jobs">
+        <div><strong>2025 — сейчас · Ипотечный финтех, США</strong><span>Продуктовый дизайнер. 7 продуктов под NDA.</span></div>
+        <div><strong>2023 — 2025 · GeekChain, РФ</strong><span>Дизайн, анализ и PM. 10+ продуктов.</span></div>
+        <div><strong>2023 · We Invest, США</strong><span>5 лендингов для pre-seed стартапов.</span></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===================== ОПЫТ РАБОТЫ ===================== -->
-<section class="section section--tight" id="experience">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="exp_eb">Опыт работы</span>
-      <h2 class="section-title" data-i18n="exp_h2">Для кого я&nbsp;делала проекты</h2>
+  <section class="tile closer" id="contact">
+    <h2>Ищу remote-команду в финтехе.</h2>
+    <div class="actions">
+      <a class="btn btn--fill" href="mailto:matovkina@yandex.ru">Написать</a>
+      <a class="btn btn--line" href="https://t.me/julia_teleg" target="_blank" rel="noopener">Telegram</a>
     </div>
-      <ol class="timeline">
-        <li class="job reveal">
-          <div class="job__period" data-i18n="now">2025 – сейчас</div>
-          <div>
-            <div class="job__head"><div class="job__type" data-i18n="e1_t">Ипотечный финтех</div><span class="job__geo job__geo--us" data-i18n="geo_us">США</span></div>
-            <h3 class="job__company">NDA</h3>
-            <div class="job__role" data-i18n="e1_r">Продуктовый дизайнер</div>
-            <p data-i18n="j1">Проектирую продукты для&nbsp;ипотечного кредитора из&nbsp;США: 7 B2B, B2E и&nbsp;B2C-продуктов.</p>
-          </div>
-        </li>
-        <li class="job reveal">
-          <div class="job__period">2023 – 2025</div>
-          <div>
-            <div class="job__head"><div class="job__type" data-i18n="e2_t">Стартап&#8209;студия</div><span class="job__geo job__geo--ru" data-i18n="geo_ru">РФ</span></div>
-            <h3 class="job__company">GeekChain</h3>
-            <div class="job__role" data-i18n="e2_r">UI/UX&#8209;дизайнер, бизнес&#8209;аналитик, проджект&#8209;менеджер</div>
-            <p data-i18n="j2">10+ продуктов: FinTech, EdTech, B2B, CRM, mobile. Начала дизайнером, за&nbsp;5 месяцев добавила роли аналитика и&nbsp;PM.</p>
-          </div>
-        </li>
-        <li class="job reveal">
-          <div class="job__period">2023</div>
-          <div>
-            <div class="job__head"><div class="job__type" data-i18n="e3_t">Стартап&#8209;акселератор</div><span class="job__geo job__geo--us" data-i18n="geo_us">США</span></div>
-            <h3 class="job__company">We Invest</h3>
-            <div class="job__role" data-i18n="e3_r">UI/UX&#8209;дизайнер</div>
-            <p data-i18n="j3">5 лендингов для&nbsp;pre-seed стартапов США: LinoBot, SmartCity, Vivi, DocNmed, Polyglot. Рекомендательное письмо от&nbsp;CEO и&nbsp;CMO.</p>
-          </div>
-        </li>
-      </ol>
-  </div>
-</section>
-
-<!-- ===================== НАВЫКИ ===================== -->
-<section class="section section--tight" id="skills">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="skl_eb">Навыки</span>
-      <h2 class="section-title" data-i18n="skl_h2">Что я&nbsp;даю команде</h2>
-    </div>
-    <div class="skills">
-      <div class="skill reveal" style="--c:122,162,255"><svg viewBox="0 0 150 92" aria-hidden="true"><rect x="0" y="10" width="44" height="44" rx="12" fill="rgb(122,162,255)" opacity=".9"/><rect x="52" y="10" width="44" height="44" rx="22" fill="rgb(122,162,255)" opacity=".55"/><rect x="104" y="10" width="44" height="44" rx="12" fill="rgb(122,162,255)" opacity=".3"/><rect x="0" y="62" width="96" height="26" rx="13" fill="rgb(122,162,255)" opacity=".75"/><rect x="104" y="62" width="44" height="26" rx="13" fill="rgb(122,162,255)" opacity=".4"/></svg><h3 data-i18n="skl1_t">Продуктовый дизайн</h3><p data-i18n="skl1">Лейауты, дизайн&#8209;системы, прототипы</p></div>
-      <div class="skill reveal" style="--c:45,212,191"><svg viewBox="0 0 150 92" aria-hidden="true"><rect x="0" y="48" width="22" height="40" rx="6" fill="rgb(45,212,191)" opacity=".55"/><rect x="30" y="18" width="22" height="70" rx="6" fill="rgb(45,212,191)" opacity=".85"/><rect x="60" y="38" width="22" height="50" rx="6" fill="rgb(45,212,191)" opacity=".65"/><rect x="90" y="4" width="22" height="84" rx="6" fill="rgb(45,212,191)"/><rect x="120" y="28" width="22" height="60" rx="6" fill="rgb(45,212,191)" opacity=".7"/></svg><h3 data-i18n="skl2_t">UX&#8209;исследования</h3><p data-i18n="skl2">Интервью, юзабилити&#8209;тесты, опросы</p></div>
-      <div class="skill reveal" style="--c:167,139,250"><svg viewBox="0 0 150 92" aria-hidden="true"><rect x="0" y="8" width="46" height="30" rx="9" fill="rgb(167,139,250)"/><rect x="60" y="8" width="46" height="30" rx="9" fill="rgb(167,139,250)" opacity=".6"/><rect x="60" y="58" width="46" height="30" rx="9" fill="rgb(167,139,250)" opacity=".85"/><rect x="120" y="58" width="30" height="30" rx="15" fill="rgb(167,139,250)" opacity=".45"/><path d="M46 23h14M83 38v20M106 73h14" stroke="rgb(167,139,250)" stroke-width="5" stroke-linecap="round"/></svg><h3 data-i18n="skl3_t">Анализ продукта и&nbsp;процессов</h3><p data-i18n="skl3">Сбор требований, user flow, CJM, архитектура</p></div>
-      <div class="skill reveal" style="--c:251,191,36"><svg viewBox="0 0 150 92" aria-hidden="true"><rect x="0" y="4" width="44" height="18" rx="6" fill="rgb(251,191,36)" opacity=".4"/><rect x="0" y="28" width="44" height="18" rx="6" fill="rgb(251,191,36)" opacity=".4"/><rect x="0" y="52" width="44" height="18" rx="6" fill="rgb(251,191,36)" opacity=".4"/><rect x="52" y="4" width="44" height="18" rx="6" fill="rgb(251,191,36)"/><rect x="52" y="28" width="44" height="18" rx="6" fill="rgb(251,191,36)" opacity=".7"/><rect x="104" y="4" width="44" height="18" rx="6" fill="rgb(251,191,36)" opacity=".85"/><rect x="104" y="28" width="44" height="18" rx="6" fill="rgb(251,191,36)" opacity=".85"/><rect x="104" y="52" width="44" height="18" rx="6" fill="rgb(251,191,36)" opacity=".85"/><rect x="104" y="76" width="44" height="12" rx="6" fill="rgb(251,191,36)" opacity=".85"/></svg><h3 data-i18n="skl4_t">Процессы и&nbsp;документация</h3><p data-i18n="skl4">Agile, Jira, Confluence</p></div>
-      <div class="skill reveal" style="--c:244,114,182"><svg viewBox="0 0 150 92" aria-hidden="true"><path d="M44 4c4 22 12 30 34 34-22 4-30 12-34 34-4-22-12-30-34-34 22-4 30-12 34-34Z" fill="rgb(244,114,182)"/><path d="M108 40c2 11 6 15 17 17-11 2-15 6-17 17-2-11-6-15-17-17 11-2 15-6 17-17Z" fill="rgb(244,114,182)" opacity=".6"/><circle cx="130" cy="16" r="8" fill="rgb(244,114,182)" opacity=".4"/></svg><h3 data-i18n="skl5_t">AI в работе</h3><p data-i18n="skl5">Прототипы, дизайн, документация, анализ, исследования</p></div>
-      <div class="skill reveal" style="--c:74,222,128"><svg viewBox="0 0 150 92" aria-hidden="true"><path d="M0 14a10 10 0 0 1 10-10h62a10 10 0 0 1 10 10v28a10 10 0 0 1-10 10H26l-14 12V52h-2A10 10 0 0 1 0 42Z" fill="rgb(74,222,128)" opacity=".85"/><path d="M66 46a10 10 0 0 1 10-10h62a10 10 0 0 1 10 10v28a10 10 0 0 1-10 10h-2v12l-14-12H76a10 10 0 0 1-10-10Z" fill="rgb(74,222,128)" opacity=".45"/><text x="26" y="34" font-size="15" font-weight="700" fill="#0b1530" font-family="Inter,sans-serif">RU</text><text x="94" y="66" font-size="15" font-weight="700" fill="#0b1530" font-family="Inter,sans-serif">EN</text></svg><h3 data-i18n="skl6_t">Языки</h3><p data-i18n="skl6">Русский: родной.<br>Английский: B2 (Professional Working Proficiency).</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== ИНСТРУМЕНТЫ =====================
-     Логотипы лежат в assets/tools/<имя>.svg. Где логотипа нет, стоят буквы <b>..</b>.
-     Чтобы поставить логотип: положите SVG в assets/tools и замените <b>..</b> на <img src="assets/tools/имя.svg" alt="">. -->
-<section class="section section--tight" id="tools">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="tools_eb">Инструменты</span>
-      <h2 class="section-title" data-i18n="tools_h2">Инструменты, которыми я&nbsp;владею</h2>
-    </div>
-    <div class="tools__group reveal">
-      <h3 class="tools__label" data-i18n="tg_design">Дизайн</h3>
-      <div class="tools">
-<div class="tool"><span class="tool__icon"><img src="assets/tools/figma.svg" alt=""></span>Figma</div>
-<div class="tool"><span class="tool__icon"><img src="assets/tools/photoshop.svg" alt=""></span>Adobe Photoshop</div>
-<div class="tool"><span class="tool__icon"><img src="assets/tools/firefly.svg" alt=""></span>Adobe Firefly</div>
-<div class="tool"><span class="tool__icon"><b>Ti</b></span><!-- логотип: assets/tools/tilda.svg -->Tilda</div>
-      </div>
-    </div>
-    <div class="tools__group reveal">
-      <h3 class="tools__label" data-i18n="tg_ai">AI-инструменты</h3>
-      <div class="tools">
-<div class="tool"><span class="tool__icon"><img src="assets/tools/claude.svg" alt=""></span>Claude</div>
-<div class="tool"><span class="tool__icon"><b>UX</b></span><!-- логотип: assets/tools/ux-pilot.svg -->UX Pilot</div>
-<div class="tool"><span class="tool__icon"><img src="assets/tools/lovable.svg" alt=""></span>Lovable</div>
-<div class="tool"><span class="tool__icon"><img src="assets/tools/recraft.svg" alt=""></span>Recraft</div>
-      </div>
-    </div>
-    <div class="tools__group reveal">
-      <h3 class="tools__label" data-i18n="tg_research">Аналитика и&nbsp;исследования</h3>
-      <div class="tools">
-<div class="tool"><span class="tool__icon"><img src="assets/tools/hotjar.svg" alt=""></span>Hotjar</div>
-<div class="tool"><span class="tool__icon"><img src="assets/tools/google-analytics.svg" alt=""></span>Google Analytics</div>
-      </div>
-    </div>
-    <div class="tools__group reveal">
-      <h3 class="tools__label" data-i18n="tg_team">Командная работа и документация</h3>
-      <div class="tools">
-<div class="tool"><span class="tool__icon"><img src="assets/tools/jira.svg" alt=""></span>Jira</div>
-<div class="tool"><span class="tool__icon"><img src="assets/tools/confluence.svg" alt=""></span>Confluence</div>
-<div class="tool"><span class="tool__icon"><img src="assets/tools/miro.svg" alt=""></span>Miro</div>
-<div class="tool"><span class="tool__icon"><img src="assets/tools/figma.svg" alt=""></span>FigJam</div>
-<div class="tool"><span class="tool__icon"><img src="assets/tools/notion.svg" alt=""></span>Notion</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== СЕРТИФИКАТЫ ===================== -->
-<section class="section section--tight" id="certs">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="cert_eb">Сертификаты и&nbsp;дипломы</span>
-      <h2 class="section-title" data-i18n="cert_h2">Образование</h2>
-    </div>
-    <div class="certs">
-      <div class="cert reveal"><span class="cert__year">2024</span><h3 data-i18n="cert1">Диплом о профессиональной переподготовке «UI/UX-дизайн»</h3><!-- <a class="cert__link" href="assets/certs/cert1.pdf">PDF</a> --></div>
-      <div class="cert reveal"><span class="cert__year">2022</span><h3 data-i18n="cert2">Нетология: «Основы Figma»</h3><!-- <a class="cert__link" href="assets/certs/cert2.pdf">PDF</a> --></div>
-      <div class="cert reveal"><span class="cert__year">2021</span><h3 data-i18n="cert3">HEC Montréal: Introduction to User Experience</h3><!-- <a class="cert__link" href="assets/certs/cert3.pdf">PDF</a> --></div>
-      <div class="cert reveal"><span class="cert__year">2020</span><h3 data-i18n="cert4">Digital Start: информационные технологии</h3><!-- <a class="cert__link" href="assets/certs/cert4.pdf">PDF</a> --></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== КОНТАКТЫ ===================== -->
-<section class="section contact" id="contact">
-  <div class="container reveal">
-    <span class="eyebrow" data-i18n="ct_eb">Контакты</span>
-    <h2 class="section-title" data-i18n="ct_h2">Ищу remote-команду в&nbsp;финтехе, B2B или&nbsp;SaaS</h2>
-    <p class="section-lead" data-i18n="ct_lead">Напишите, расскажу о&nbsp;продуктах под&nbsp;NDA на&nbsp;звонке.</p>
-    <div class="contact__links">
-      <a class="btn btn--primary" href="mailto:YOUR_EMAIL" data-i18n="ct_mail">Написать на&nbsp;почту</a><!-- вставить почту -->
-      <a class="btn" href="https://t.me/YOUR_TELEGRAM" target="_blank" rel="noopener">Telegram</a>
-      <a class="btn" href="https://www.behance.net/uxdesignmatovkina" target="_blank" rel="noopener">Behance</a>
-      <a class="btn" href="https://www.linkedin.com/in/YOUR_LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="assets/cv.pdf" data-href-ru="assets/cv.pdf" data-href-en="assets/cv-en.pdf" download data-i18n="ct_cv">Резюме, PDF</a>
-    </div>
-  </div>
-</section>
-
+    <p class="fine"><a href="assets/cv.pdf" download>Резюме, PDF</a> · <a href="https://www.linkedin.com/in/matovkina/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.behance.net/productmind" target="_blank" rel="noopener">Behance</a></p>
+  </section>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <span data-i18n="ft1">© 2026 Юлия Матовкина</span>
-    <span data-i18n="ft2">Remote</span>
-  </div>
+<footer>
+  <span>© 2026 Юлия Матовкина</span>
+  <span>Remote</span>
 </footer>
 
 <script>
-/* Карусель кейсов: фильтр, стрелки, точки */
-(function(){
-  const track=document.querySelector('.cases');
-  const dots=document.querySelector('.cases-dots');
-  const arrows=document.querySelectorAll('.cases-arrow');
-  const visible=()=>[...track.querySelectorAll('.case:not(.is-hidden)')];
-  const step=()=>{const c=visible()[0];return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||24):track.clientWidth};
-  const pages=()=>Math.max(1,Math.ceil((track.scrollWidth-track.clientWidth)/step()-0.01)+1);
-  function buildDots(){
-    dots.innerHTML='';
-    const n=pages(); if(n<2) return;
-    for(let i=0;i<n;i++){const d=document.createElement('button');d.type='button';d.tabIndex=-1;d.addEventListener('click',()=>track.scrollTo({left:i*step()}));dots.appendChild(d);}
-    update();
-  }
-  function update(){
-    const max=track.scrollWidth-track.clientWidth;
-    arrows[0].disabled=track.scrollLeft<=2;
-    arrows[1].disabled=track.scrollLeft>=max-2;
-    const i=track.scrollLeft>=max-2?pages()-1:Math.round(track.scrollLeft/step());
-    [...dots.children].forEach((d,k)=>d.classList.toggle('is-active',k===i));
-  }
-  arrows.forEach(a=>a.addEventListener('click',()=>track.scrollBy({left:step()*Number(a.dataset.dir)})));
-  track.addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});
-  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){track.scrollBy({left:step()});e.preventDefault()}if(e.key==='ArrowLeft'){track.scrollBy({left:-step()});e.preventDefault()}});
-  addEventListener('resize',buildDots);
-  document.querySelectorAll('.filter').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      document.querySelectorAll('.filter').forEach(b=>b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      const f=btn.dataset.filter;
-      track.querySelectorAll('.case').forEach(c=>c.classList.toggle('is-hidden',f!=='all'&&!c.dataset.cat.split(' ').includes(f)));
-      track.scrollTo({left:0,behavior:'auto'}); buildDots();
+  const buttons=[...document.querySelectorAll(".filters button")];
+  const tiles=[...document.querySelectorAll(".stage [data-cat]")];
+  buttons.forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      const filter=btn.dataset.filter;
+      buttons.forEach(b=>b.setAttribute("aria-pressed", String(b===btn)));
+      tiles.forEach(tile=>{ tile.hidden = filter!=="all" && tile.dataset.cat!==filter; });
+      document.querySelectorAll(".pair").forEach(pair=>{
+        pair.hidden = ![...pair.children].some(child=>!child.hidden);
+      });
     });
   });
-  buildDots();
-})();
-
-/* Появление блоков при скролле */
-const io=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
-},{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-/* Типограф: неразрывный пробел после коротких слов (в, и, на, the, a...) */
-function typograph(){
-  const re=/(^|[\s(«])([а-яёА-ЯЁa-zA-Z]{1,3})\s(?=\S)/g;
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
-    acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT
-  });
-  let n; while(n=walker.nextNode()){ n.nodeValue=n.nodeValue.replace(re,'$1$2 ').replace(re,'$1$2 '); }
-}
-
-/* Переключатель языка RU/EN. Английские тексты здесь, русские берутся из разметки */
-const EN={
- "logo": "Julia Matovkina<small>UX/UI Designer</small>",
- "nav_cases": "Cases",
- "nav_exp": "Experience",
- "cta": "Contact me",
- "h1": "I translate complex business processes into <em>easy‑to‑use interfaces</em>",
- "lead": "I design interfaces for digital products with complex logic, from requirements to production. I take on research, business analysis, and project management when the team needs it.",
- "aidesign": "AI Design",
- "cases_eyebrow": "Selected work",
- "cases_h2": "Case Studies",
- "cases_lead": "Products I led from brief to development handoff or launch.",
- "flt_all": "All",
- "flt_land": "Landing pages &amp; websites",
- "view": "View case study",
- "pig_t": "Pignus: AI Appraisal for Pawned Items",
- "pig_d": "470+ branches, item appraisal in seconds",
- "men_t": "Mentorium: AI Mentorship Platform",
- "men_d": "MVP launched in Telegram",
- "bs_t": "Student Account for a Language School Network",
- "bs_d": "Released in 3 months, 2,000+ users in year one",
- "rent_t": "Heavy Equipment Rental App",
- "rent_d": "MVP design handed off to the client",
- "og_t": "Ogonyok: Website for Selling Signature Tours",
- "og_d": "Research, architecture, desktop and mobile",
- "wi_meta": "We Invest, USA · Landing",
- "sc_t": "SmartCity: Geo-Analytics for Business",
- "sc_d": "Investor landing page, desktop and mobile",
- "vivi_t": "Vivi: Delivery Service in New York",
- "vivi_d": "Landing page, UI kit, desktop and mobile",
- "nda_eb": "U.S. mortgage lender · 2025–present",
- "nda_h2": "Mortgage Products for the U.S. Market",
- "nda_lead": "I design internal B2B products for mortgage brokers and loan officers. The work is under NDA, I walk through details in interviews.",
- "nda1": "Electronic documents platform. I own the product and ran 4 UX research studies.",
- "nda2": "Auto-fill and eSign service for mortgage forms. Designed from scratch.",
- "nda3": "AI chat for mortgage guidelines. Full redesign and a new UI kit.",
- "nda4": "Loan servicing platform. Business analysis, wireframes, prototypes, final design.",
- "nda5": "Borrower payment platform. Design review and a simplified payment flow.",
- "nda6": "Loan origination platform. New features and a homepage redesign.",
- "legacy": "<b>Legacy Owner.</b> I maintain the legacy design system most of the company's products are built on: components, pattern audits, scaling.",
- "pr_eb": "Approach",
- "pr_h2": "How I Work",
- "st1_t": "Research",
- "st1": "Interviews, surveys, usability tests, competitor analysis. I map the business process before I start drawing.",
- "st2_t": "Analysis &amp; Structure",
- "st2": "Requirements, roles, user flows, information architecture, MVP priorities.",
- "st3_t": "Design",
- "st3": "Wireframes, prototypes, UI, design systems: auto layout, variants, tokens.",
- "st4_t": "Launch",
- "st4": "Developer handoff, design QA, teamwork in Jira and Confluence.",
- "ai_t": "AI in Design",
- "ai_p": "I use AI to reach clean results faster.",
- "ai1": "<b>Figma Agents:</b> I build agents to speed up my work.",
- "ai2": "<b>Figma Make and Claude Design:</b> rapid prototyping.",
- "ai3": "<b>Claude + Figma MCP:</b> layouts from a defined structure, UI components, tokens, UX audits against NN Group and WCAG.",
- "ai4": "<b>Claude and Rovo:</b> documentation.",
- "ab_eb": "About me",
- "ab_h2": "Julia Matovkina",
- "ab_p1": "<b>Product designer for complex B2B systems and fintech.</b> Experience in the Russian and U.S. markets.",
- "ab_p2": "<b>I design mortgage platforms for a U.S. lender:</b> products for brokers, employees, and borrowers. I build UX architecture, user flows, and interfaces together with analysts and developers.",
- "photo": "Photo",
- "now": "2025 – present",
- "j1": "I design products for a U.S. mortgage lender: 7 B2B, B2E, and B2C products.",
- "j2": "10+ products: FinTech, EdTech, B2B, CRM, mobile. Started as a designer and added analyst and PM roles within 5 months.",
- "j3": "5 landing pages for U.S. pre-seed startups: LinoBot, SmartCity, Vivi, DocNmed, Polyglot. Letter of recommendation from the CEO and CMO.",
- "ct_eb": "Contact",
- "ct_h2": "Looking for a remote team in fintech, B2B, or SaaS",
- "ct_lead": "Get in touch. I'll walk you through my NDA products on a call.",
- "ct_mail": "Email me",
- "ct_cv": "Resume, PDF",
- "ft1": "© 2026 Julia Matovkina",
- "ft2": "Remote",
- "nav_skills": "Skills",
- "nav_certs": "Education",
- "skl_eb": "Skills",
- "skl_h2": "What I bring to the team",
- "cert_eb": "Certificates &amp; diplomas",
- "cert_h2": "Education",
- "skl1_t": "Product design",
- "skl1": "Layouts, design systems, prototypes",
- "skl2_t": "UX research",
- "skl2": "Interviews, usability tests, surveys",
- "skl3_t": "Product &amp; process analysis",
- "skl3": "Requirements, user flows, CJM, architecture",
- "skl4_t": "Process &amp; documentation",
- "skl4": "Agile, Jira, Confluence",
- "skl5_t": "AI in my workflow",
- "skl5": "Prototyping, design, documentation, analysis, research",
- "skl6_t": "Languages",
- "skl6": "Russian: native.<br>English: B2 (Professional Working Proficiency).",
- "cert1": "Professional Retraining Diploma in UI/UX Design",
- "cert2": "Netology: Figma Fundamentals",
- "cert3": "HEC Montréal: Introduction to User Experience",
- "cert4": "Digital Start: Information Technology",
- "nav_about": "About",
- "exp_eb": "Experience",
- "exp_h2": "Who I've designed for",
- "mg_docket_t": "Docket: Electronic Documents Platform",
- "mg_docket_d": "I own the product, 4 UX research studies",
- "mg_forms_t": "Docs and Forms: Mortgage Form Auto-Fill and eSign",
- "mg_forms_d": "Designed the product from scratch",
- "mg_chat_t": "AI Mortgage Chat: Guidelines Assistant",
- "mg_chat_d": "Full redesign and a new UI kit",
- "mg_servicing_t": "Servicing Platform: Loan Servicing",
- "mg_servicing_d": "Business analysis and design from scratch",
- "mg_payment_t": "Payment Platform: Borrower Payments",
- "mg_payment_d": "Design review and a simpler payment flow",
- "mg_loan_t": "AI Loan Platform: Loan Origination",
- "mg_loan_d": "New features and a homepage redesign",
- "mg_meta": "U.S. mortgage lender · 2025–2026 · Web",
- "soon": "NDA · case study soon",
- "tools_eb": "Tools",
- "tools_h2": "Tools I use",
- "tg_design": "Design",
- "tg_ai": "AI tools",
- "tg_team": "Collaboration and docs",
- "tg_research": "Analytics and research",
- "role": "Product Designer · UX/UI",
- "xp1": "Product from idea to launch",
- "xp2": "Business process digitization",
- "xp3": "User behavior research",
- "xp4": "Business process analysis",
- "e1_t": "Mortgage fintech",
- "e1_r": "Product Designer",
- "e2_t": "Startup studio",
- "e2_r": "UI/UX Designer, Business Analyst, Project Manager",
- "e3_t": "Startup accelerator",
- "e3_r": "UI/UX Designer",
- "geo_us": "USA",
- "geo_ru": "Russia",
- "wip": "Case study in progress",
- "ab_p3": "<b>I speed up processes with AI.</b> I generate interfaces and prototypes in Claude, Figma Make, and Figma Agents and validate hypotheses fast, from idea to tested interface.",
- "ab_p4": "<b>Background in business analysis and project management,</b> so building a product from scratch comes naturally."
-};
-const META={
-  ru:{title:document.title,desc:document.querySelector('meta[name=description]').content},
-  en:{title:"Julia Matovkina – UX/UI Designer",desc:"I design UX and interfaces for complex B2B, SaaS, and fintech products, from requirements to production."}
-};
-const i18nEls=document.querySelectorAll('[data-i18n]');
-i18nEls.forEach(el=>el.dataset.ru=el.innerHTML);
-const langBtn=document.getElementById('langBtn');
-
-function setLang(lang){
-  i18nEls.forEach(el=>{
-    const v=lang==='en'?EN[el.dataset.i18n]:el.dataset.ru;
-    if(v!==undefined) el.innerHTML=v;
-  });
-  document.querySelectorAll('[data-href-en]').forEach(a=>a.href=lang==='en'?a.dataset.hrefEn:a.dataset.hrefRu);
-  document.documentElement.lang=lang;
-  document.title=META[lang].title;
-  document.querySelector('meta[name=description]').content=META[lang].desc;
-  langBtn.textContent=lang==='en'?'RU':'EN';
-  langBtn.setAttribute('aria-label',lang==='en'?'Переключить на русский':'Switch to English');
-  try{localStorage.setItem('lang',lang)}catch(e){}
-  typograph();
-}
-
-langBtn.addEventListener('click',()=>setLang(document.documentElement.lang==='en'?'ru':'en'));
-
-/* Язык при открытии: ?lang=en в ссылке, затем сохранённый выбор, затем русский */
-let startLang=new URLSearchParams(location.search).get('lang');
-if(!startLang){ try{startLang=localStorage.getItem('lang')}catch(e){} }
-setLang(startLang==='en'?'en':'ru');
 </script>
 </body>
 </html>
