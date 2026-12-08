@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartCity: лендинг геоаналитического сервиса – Юлия Матовкина</title>
+<meta name="description" content="Лендинг B2B-сервиса, который помогает бизнесу выбрать прибыльную локацию. Стартапу он нужен, чтобы показать инвесторам интерес аудитории и собрать первых пользователей.">
+<script>
+/* Язык выбирается до отрисовки, чтобы не было мигания */
+(function(){var l=new URLSearchParams(location.search).get('lang');
+if(l){try{localStorage.setItem('lang',l==='en'?'en':'ru')}catch(e){}}
+if(!l){try{l=localStorage.getItem('lang')}catch(e){}}
+document.documentElement.lang=l==='en'?'en':'ru';document.documentElement.classList.add('js');})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--case-accent:#F08A3C;--case-accent-2:#1D4ED8}
+/* ТОКЕНЫ: те же, что на главной */
+:root{
+  --navy-950:#ffffff;--navy-900:#f5f5f7;--navy-800:#f5f5f7;--navy-700:#e8e8ed;--navy-600:#d2d2d7;
+  --text-primary:#1d1d1f;--text-secondary:#6e6e73;--text-muted:#86868b;
+  --accent:#0071e3;--border:rgba(0,0,0,.1);--surface:#ffffff;
+  --font:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --container:1120px;--radius-m:16px;--radius-l:24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-size:16px;line-height:1.6;color:var(--text-primary);background:var(--navy-950);-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* Языки */
+html[lang=en] .l-ru,html[lang=ru] .l-en{display:none!important}
+
+/* Шапка */
+.header{position:sticky;top:0;z-index:50;background:rgba(251,251,253,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border)}
+.header__inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{font-weight:700;font-size:18px;white-space:nowrap;line-height:1.2}
+.logo small{display:block;font-size:13px;font-weight:400;color:var(--text-secondary);margin-top:2px}
+.brand{display:flex;align-items:center;gap:12px}
+.avatar{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--navy-600),#4f7dff);border:1px solid var(--border)}
+.header__actions{display:flex;align-items:center;gap:10px}
+.back{display:inline-flex;align-items:center;height:44px;font-size:15px;color:var(--text-secondary);padding:0 16px;border-radius:999px;border:1px solid var(--border);white-space:nowrap}
+.back:hover{color:var(--text-primary);border-color:var(--text-secondary)}
+.lang{font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-width:44px;height:44px;padding:0 12px;border-radius:999px;background:transparent;color:var(--text-secondary);border:1px solid transparent;transition:.2s}
+.lang:hover{background:var(--navy-800);border-color:var(--border);color:var(--text-primary)}
+
+/* Обложка */
+.cover{position:relative;padding:clamp(44px,5.5vw,80px) 0 28px;overflow:hidden}
+.cover::before{content:"";position:absolute;top:-30%;right:-15%;width:760px;height:760px;background:radial-gradient(circle,color-mix(in srgb,var(--case-accent) 22%,transparent),transparent 65%);pointer-events:none}
+.eyebrow{display:inline-block;font-size:14px;font-weight:500;color:var(--case-accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.cover h1{font-size:clamp(30px,3.8vw,50px);font-weight:700;max-width:860px;margin-bottom:16px;position:relative}
+.cover__desc{font-size:clamp(16px,1.25vw,18px);color:var(--text-secondary);max-width:680px;margin-bottom:32px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:28px}
+.meta dt{font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.meta dd{font-size:15px;line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:32px}
+.fact b{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:700;letter-spacing:-.02em;color:var(--case-accent)}
+.fact>span{font-size:14px;color:var(--text-muted)}
+
+/* Изображения. Положите файл по пути из подписи, заглушка исчезнет сама */
+.shot{position:relative;border-radius:var(--radius-l);overflow:hidden;background:linear-gradient(135deg,var(--navy-800),color-mix(in srgb,var(--case-accent-2) 45%,var(--navy-900)));border:1px solid var(--border);margin:8px 0 28px}
+.shot img{width:100%;height:auto}
+.shot img+.ph{display:none}
+.ph{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text-secondary);font-size:15px;text-align:center;padding:24px}
+.ph code{font-size:12px;color:var(--text-muted);font-family:ui-monospace,Menlo,monospace}
+.shot--hero .ph{aspect-ratio:24/9}
+.shot--phones .ph{aspect-ratio:16/10}
+
+/* Разделы */
+.sec{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:52px 0;border-top:1px solid var(--border)}
+.sec__head{position:sticky;top:96px;align-self:start}
+.sec__num{display:block;font-size:14px;color:var(--case-accent);margin-bottom:10px}
+.sec__head h2{font-size:clamp(22px,2vw,26px);font-weight:700}
+.sec__body{max-width:720px}
+.txt{color:var(--text-secondary);margin-bottom:18px}
+.list{list-style:none;display:grid;gap:12px;margin:4px 0 24px}
+.list li{position:relative;padding-left:28px;color:var(--text-secondary)}
+.list li::before{content:"";position:absolute;left:0;top:13px;width:14px;height:2px;background:var(--case-accent)}
+.result{margin-top:8px;padding:18px 22px;border-radius:var(--radius-m);background:color-mix(in srgb,var(--case-accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--case-accent) 35%,transparent);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 24px}
+.card{padding:24px;border-radius:var(--radius-m);background:var(--navy-900);border:1px solid var(--border)}
+.card small{display:block;font-size:13px;color:var(--case-accent);margin-bottom:10px}
+.card h3{font-size:18px;font-weight:600;margin-bottom:14px}
+.card p{font-size:14px;color:var(--text-secondary);margin-bottom:10px}
+.card p b{color:var(--text-primary);font-weight:600}
+.flow{list-style:none;display:grid;gap:10px;margin:4px 0 24px}
+.flow li{display:flex;gap:16px;align-items:baseline;padding:14px 18px;border-radius:12px;background:var(--navy-900);border:1px solid var(--border);color:var(--text-secondary);font-size:15px}
+.flow b{color:var(--case-accent);font-size:13px;font-weight:600}
+
+/* Следующий кейс и CTA */
+.next{padding:40px 0;border-top:1px solid var(--border)}
+.next__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.step{display:inline-flex;align-items:center;gap:10px;height:48px;font-size:15px;font-weight:600;color:var(--text-secondary);transition:color .2s}
+.step i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);color:var(--text-primary);transition:border-color .2s,transform .2s}
+.step:hover{color:var(--text-primary)}.step:hover i{border-color:var(--text-secondary)}
+.step--prev:hover i{transform:translateX(-3px)}.step--next:hover i{transform:translateX(3px)}
+.step--next{justify-self:end}
+.header__cta{display:inline-flex;align-items:center;height:44px;font-size:15px;font-weight:500;padding:0 20px;border-radius:999px;background:var(--text-primary);color:var(--navy-950);white-space:nowrap;transition:transform .2s}
+.header__cta:hover{transform:translateY(-1px)}
+@media (max-width:640px){.next__inner{grid-template-columns:1fr 1fr}.next__inner .nav-btn{grid-column:1/-1;grid-row:2;justify-self:center}.step{font-size:13px;gap:8px;white-space:nowrap}.step i{width:36px;height:36px}.next__inner{gap:12px 8px}.header__cta{padding:0 16px;font-size:14px}}
+.nav-btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--border);font-size:15px;font-weight:600;color:var(--text-primary);transition:border-color .2s,background .2s,color .2s}
+.nav-btn:hover{border-color:var(--text-secondary);color:var(--text-primary)}
+.cta{padding:72px 0;text-align:center;background:var(--navy-900);border-top:1px solid var(--border)}
+.cta h2{font-size:clamp(26px,3vw,38px);font-weight:700;max-width:720px;margin:0 auto 24px}
+.btn{display:inline-flex;font-weight:500;padding:14px 26px;border-radius:999px;background:#0071e3;color:#fff}
+.btn:hover{background:#0077ed}
+.footer{padding:32px 0;border-top:1px solid var(--border);font-size:14px;color:var(--text-muted)}
+.footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .meta{grid-template-columns:repeat(2,1fr)}
+  .sec{grid-template-columns:1fr;gap:16px;padding:44px 0}
+  .sec__head{position:static}
+  .cards{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .logo{font-size:16px}.logo small{font-size:12px}
+  .header__inner{justify-content:flex-end}
+  .header__actions{width:100%;justify-content:space-between}
+  .facts{grid-template-columns:1fr 1fr}
+  .meta{grid-template-columns:1fr}
+  .shot--hero .ph{aspect-ratio:4/3}
+}
+
+.chips,.tools{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.chips li{font-size:13px;line-height:1;padding:7px 11px;border-radius:999px;background:color-mix(in srgb,var(--case-accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--case-accent) 35%,transparent);color:var(--text-primary);white-space:nowrap}
+.tools li{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1;padding:6px 12px 6px 6px;border-radius:10px;background:rgba(0,0,0,.04);border:1px solid var(--border);white-space:nowrap}
+.tools img,.tools .mono{width:20px;height:20px;flex:none;border-radius:5px}
+.tools .mono{display:inline-flex;align-items:center;justify-content:center;background:var(--navy-600,#22305a);font-size:12px;font-weight:700}
+html[lang=en] .chips.l-ru,html[lang=ru] .chips.l-en{display:none}
+/* ФОТО ВРЕМЕННО СКРЫТО. Чтобы вернуть, удалите эту строку */
+.avatar{display:none!important}
+
+/* Меню в шапке, как на главной */
+.nav{display:flex;gap:32px;font-size:15px;color:var(--text-secondary)}
+.nav a:hover{color:var(--text-primary)}
+@media (max-width:1000px){.nav{gap:18px;font-size:14px}}
+@media (max-width:760px){.nav{display:none}}
+/* Компактная панель навигации по кейсам под шапкой */
+html{scroll-padding-top:88px}
+.casebar{position:fixed;left:0;right:0;bottom:0;z-index:40;height:40px;background:rgba(251,251,253,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--border)}
+body{padding-bottom:40px}
+.casebar__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:100%;gap:12px}
+.casebar a{display:inline-flex;align-items:center;gap:6px;height:100%;font-size:13px;font-weight:500;color:var(--text-secondary);white-space:nowrap;transition:color .2s}
+.casebar a:hover{color:var(--text-primary)}
+.casebar a i{font-style:normal;font-size:15px;line-height:1}
+.casebar__all{justify-self:center;color:var(--text-primary)!important;font-weight:600!important}
+.casebar__next{justify-self:end}
+@media (max-width:420px){.casebar a{font-size:12px}}
+/* Кнопки панели кейсов: пилюли как «Связаться», светлая полупрозрачная заливка */
+.casebar{height:52px}body{padding-bottom:52px}
+.casebar a,.casebar__all{height:34px;padding:0 16px;border-radius:999px;border:0;background:rgba(0,0,0,.05)!important;color:var(--text-primary)!important;font-size:14px;font-weight:500;box-shadow:none;transition:background .2s,transform .2s}
+.casebar a:hover,.casebar__all:hover{background:rgba(0,0,0,.08)!important;transform:translateY(-1px)}
+.casebar a:active{transform:scale(.97)}
+.casebar__prev{justify-self:start}.casebar__all{justify-self:center}.casebar__next{justify-self:end}
+@media (max-width:640px){.casebar{height:72px;padding-bottom:env(safe-area-inset-bottom)}body{padding-bottom:72px}.casebar a,.casebar__all{height:46px;padding:0 12px;justify-content:center}}
+/* Панель кейсов липнет к низу окна и останавливается над футером */
+.casebar{position:sticky;top:auto;left:auto;right:auto;bottom:0;margin-top:40px}
+body{padding-bottom:0!important}
+@media (max-width:640px){
+.casebar__prev>span,.casebar__next>span{display:none!important}
+.casebar__prev,.casebar__next{width:56px;padding:0;justify-content:center}
+.casebar__prev i,.casebar__next i{font-size:22px}
+.casebar__inner{gap:10px}
+}
+/* Монитор с браузером */
+.mac{width:min(100%,980px);margin:8px auto 0}
+.mac__screen{display:flex;flex-direction:column;aspect-ratio:16/10;max-height:82vh;background:#000;border:10px solid #16181f;border-bottom-width:14px;border-radius:20px 20px 10px 10px;box-shadow:0 0 0 1.5px #343a4e,0 30px 60px -20px rgba(0,0,0,.7);overflow:hidden}
+.mac__menubar{flex:none;display:flex;align-items:center;gap:16px;height:26px;padding:0 14px;background:linear-gradient(#232632,#1b1d27);color:#e8eaf2;font-size:12px;white-space:nowrap;overflow:hidden}
+.mac__menubar b{font-weight:700}
+.mac__apple{width:11px;height:13px;border-radius:50% 50% 45% 45%;background:#e8eaf2;display:block;opacity:.9}
+.mac__sys{margin-left:auto;display:flex;align-items:center;gap:10px}
+.chrome{flex:none;background:#202124}
+.chrome__tabs{display:flex;align-items:flex-end;gap:7px;height:34px;padding:0 12px;background:#202124}
+.tl{width:11px;height:11px;border-radius:50%;margin-bottom:12px}.tl--r{background:#ff5f57}.tl--y{background:#febc2e}.tl--g{background:#28c840;margin-right:8px}
+.chrome__tab{display:flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:9px 9px 0 0;background:#35363a;color:#e8eaed;font-size:12px;min-width:150px}
+.chrome__tab em{margin-left:auto;font-style:normal;opacity:.6}
+.chrome__fav{width:12px;height:12px;border-radius:4px;background:#f08a3c}
+.chrome__plus{align-self:center;color:#9aa0a6;font-size:16px;padding:0 6px}
+.chrome__bar{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;background:#35363a;color:#9aa0a6;font-size:15px}
+.chrome__nav{width:26px;text-align:center}
+.chrome__url{flex:1;display:flex;align-items:center;gap:8px;height:26px;padding:0 14px;border-radius:999px;background:#202124;color:#e8eaed;font-size:12px}
+.mac__viewport{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#0b1c33;scrollbar-width:thin;scrollbar-color:#3a4a66 transparent;outline:none}
+.mac__viewport img,.phone__viewport img{display:block;width:100%;height:auto}
+.mac__viewport:focus-visible,.phone__viewport:focus-visible{box-shadow:inset 0 0 0 2px var(--case-accent)}
+.mac__neck{width:14%;height:clamp(28px,6vw,64px);margin:0 auto;background:linear-gradient(90deg,#2a2e3a,#454b5c 50%,#2a2e3a);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
+.mac__base{width:30%;height:10px;margin:0 auto;border-radius:0 0 14px 14px;background:linear-gradient(#4a5164,#2a2e3a);box-shadow:0 14px 24px -8px rgba(0,0,0,.6)}
+/* Телефон */
+.phone{width:min(360px,100%);margin:8px auto 0}
+.phone__screen{position:relative;display:flex;flex-direction:column;height:min(740px,82vh);background:#000;border:10px solid #16181f;border-radius:52px;box-shadow:0 0 0 1.5px #343a4e,0 30px 60px -20px rgba(0,0,0,.7);overflow:hidden}
+.phone__status{flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;height:48px;padding:6px 26px 0;background:#0b1c33;color:#fff;font-size:15px}
+.phone__status>div{display:flex;align-items:center;gap:6px}
+.phone__island{position:absolute;left:50%;top:10px;width:104px;height:30px;margin-left:-52px;border-radius:999px;background:#000}
+.phone__bar{flex:none;display:flex;justify-content:center;padding:2px 14px 8px;background:#0b1c33}
+.phone__url{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:34px;border-radius:12px;background:rgba(255,255,255,.1);color:#e8eaf2;font-size:13px}
+.phone__viewport{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#0b1c33;scrollbar-width:none;outline:none}
+.phone__viewport::-webkit-scrollbar{display:none}
+.phone__home{flex:none;display:flex;justify-content:center;align-items:center;height:26px;background:#0b1c33}
+.phone__home i{width:120px;height:5px;border-radius:999px;background:rgba(255,255,255,.85)}
+.scrollhint{margin-top:16px;font-size:13px;color:var(--text-muted)}.scrollhint--c{text-align:center}
+@media (max-width:640px){.mac__menubar span:not(.mac__sys span):nth-of-type(n+4){display:none}.chrome__tab{min-width:0;flex:1}.mac__screen{border-width:6px;border-radius:14px}}
+/* Кнопка и окно прототипа */
+.proto-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;height:40px;padding:0 18px;border-radius:999px;border:0;background:rgba(0,0,0,.06);color:var(--text-primary);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background .2s,transform .2s}
+.proto-btn:hover{background:rgba(0,0,0,.1);transform:translateY(-1px)}
+.proto-btn svg{color:var(--case-accent)}
+.proto[hidden]{display:none}
+.proto{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;background:#f5f5f7}
+.proto__top{flex:none;display:flex;align-items:center;gap:12px;height:60px;padding:0 max(16px,env(safe-area-inset-left));background:rgba(251,251,253,.94);border-bottom:1px solid var(--border)}
+.proto__title{flex:1;min-width:0;text-align:center;font-size:14px;font-weight:600;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proto__back,.proto__exit,.proto__ext{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:0;font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .2s}
+.proto__back{background:rgba(0,0,0,.06);color:var(--text-primary)}.proto__back:hover{background:rgba(0,0,0,.1)}
+.proto__exit{background:var(--text-primary);color:var(--navy-950)}.proto__exit:hover{background:#333}
+.proto__ext{color:var(--text-secondary)}.proto__ext:hover{color:var(--text-primary)}
+.proto__stage{position:relative;flex:1;min-height:0}
+.proto__stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}
+.proto__load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:14px}
+@media (max-width:640px){.proto__title,.proto__ext{display:none}.proto__top{justify-content:space-between}}
+
+.sec__num,.eyebrow,.fact b,.card small,.flow b,.stat b,.card h3.acc,.persona__head small,.persona__row b,.comp__row--take small,.steps__item.is-on b,.chain .sep,.diagram__arrow,.result small{color:color-mix(in srgb,var(--case-accent) 62%,#1d1d1f)}
+
+.cover::before,.cover::after,.hero2__visual::before{display:none!important}
+.light-screens{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin:40px 0 20px}
+.light-screens img{width:min(180px,28%);height:360px;object-fit:cover;object-position:top center;border-radius:20px;background:#fff;box-shadow:0 18px 36px rgba(0,0,0,.12)}
+.light-screens .desk{width:min(560px,62%);height:320px;border-radius:14px}
+</style>
+</head>
+<body data-title-ru="SmartCity: лендинг геоаналитического сервиса – Юлия Матовкина" data-title-en="SmartCity: Landing Page for a Geo-Analytics Service – Julia Matovkina">
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="../index.html" class="brand"><img class="avatar" src="../assets/avatar.jpg" alt="" width="48" height="48"><span class="logo"><span class="l-ru">Юлия Матовкина</span><span class="l-en">Julia Matovkina</span><small><span class="l-ru">UX/UI‑дизайнер</span><span class="l-en">UX/UI Designer</span></small></span></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="../index.html#work"><span class="l-ru">Кейсы</span><span class="l-en">Cases</span></a>
+      <a href="../index.html#about"><span class="l-ru">Обо мне</span><span class="l-en">About</span></a>
+      <a href="../index.html#contact"><span class="l-ru">Контакты</span><span class="l-en">Contact</span></a>
+    </nav>
+        <div class="header__actions">
+      <button class="lang" id="langBtn" type="button"><span class="l-ru">EN</span><span class="l-en">RU</span></button>
+      <a href="../index.html#contact" class="header__cta"><span class="l-ru">Связаться</span><span class="l-en">Contact me</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="cover">
+  <div class="container">
+    <h1><span class="l-ru">SmartCity: лендинг геоаналитического сервиса</span><span class="l-en">SmartCity: Landing Page for a Geo-Analytics Service</span></h1>
+    <p class="cover__desc"><span class="l-ru">Лендинг B2B-сервиса, который помогает бизнесу выбрать прибыльную локацию. Стартапу он нужен, чтобы показать инвесторам интерес аудитории и собрать первых пользователей.</span><span class="l-en">Landing page for a B2B service that helps businesses choose a profitable location. The startup needed it to show investors real audience interest and attract first users.</span></p>
+    <dl class="meta"><div class="meta__item meta__item--format"><dt><span class="l-ru">Формат</span><span class="l-en">Format</span></dt><dd><span class="l-ru">Web: desktop и mobile</span><span class="l-en">Web: desktop and mobile</span></dd></div><div class="meta__item meta__item--tags"><dt><span class="l-ru">Теги</span><span class="l-en">Tags</span></dt><dd><ul class="chips l-ru"><li>PropTech</li><li>геоаналитика</li><li>B2B</li><li>стартап</li></ul><ul class="chips l-en"><li>PropTech</li><li>Geo‑analytics</li><li>B2B</li><li>Startup</li></ul></dd></div><div class="meta__item meta__item--my-role"><dt><span class="l-ru">Моя роль</span><span class="l-en">My role</span></dt><dd><span class="l-ru">UX/UI‑дизайнер, UX‑исследователь</span><span class="l-en">UX/UI Designer, UX Researcher</span></dd></div><div class="meta__item meta__item--tools"><dt><span class="l-ru">Инструменты</span><span class="l-en">Tools</span></dt><dd><ul class="tools"><li><img src="../assets/tools/figma.svg" alt="" width="20" height="20">Figma</li><li><img src="../assets/tools/claude.svg" alt="" width="20" height="20">Claude</li><li><img src="../assets/tools/figma.svg" alt="" width="20" height="20">Figma MCP</li></ul></dd></div></dl>
+    
+    <div class="light-screens"><img class="desk" src="../assets/cases/smartcity/desktop.webp" alt="Десктоп"><img src="../assets/cases/smartcity/mobile.webp" alt="Мобайл"></div>
+  </div>
+</section>
+
+<div class="container">
+<section class="sec reveal"><div class="sec__head"><span class="sec__num">01</span><h2><span class="l-ru">Контекст</span><span class="l-en">Context</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Стартап ранней стадии из портфеля We Invest. Сервис подбирает локацию для бизнеса на основе данных и рекомендаций экспертов и AI.</span><span class="l-en">An early-stage startup from the We Invest portfolio. The service recommends business locations based on data, expert input, and AI.</span></p><p class="txt"><span class="l-ru">Задача: лендинг для инвесторов, который покажет, что сервис соберёт аудиторию и приведёт первых пользователей.</span><span class="l-en">The task: a landing page for investors that proves the service can build an audience and bring in first users.</span></p></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">02</span><h2><span class="l-ru">Исследование</span><span class="l-en">Research</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Провела кабинетное исследование: определила ключевые образы, выделила три сегмента, описала боли, сформулировала JTBD.</span><span class="l-en">Ran desk research: defined key personas, identified three segments, described their pains, and wrote JTBD statements.</span></p><div class="cards"><div class="card"><small><span class="l-ru">Сегмент 1</span><span class="l-en">Segment 1</span></small><h3><span class="l-ru">Начинающие предприниматели</span><span class="l-en">First-time entrepreneurs</span></h3><p><b><span class="l-ru">Боль</span><span class="l-en">Pain</span>:</b> <span class="l-ru">Боятся ошибиться и потерять деньги. Плохо понимают свою ЦА.</span><span class="l-en">Afraid of making a costly mistake. Unclear on their target audience.</span></p><p><b><span class="l-ru">JTBD</span><span class="l-en">JTBD</span>:</b> <span class="l-ru">Когда открываю первый бизнес, хочу подобрать подходящую локацию, чтобы бизнес сразу начал приносить доход.</span><span class="l-en">When I open my first business, I want to pick the right location so it starts making money from day one.</span></p></div><div class="card"><small><span class="l-ru">Сегмент 2</span><span class="l-en">Segment 2</span></small><h3><span class="l-ru">Опытные предприниматели</span><span class="l-en">Experienced entrepreneurs</span></h3><p><b><span class="l-ru">Боль</span><span class="l-en">Pain</span>:</b> <span class="l-ru">Не готовы тратить время на поиск локации. Готовы делегировать.</span><span class="l-en">No time to search for locations. Ready to delegate.</span></p><p><b><span class="l-ru">JTBD</span><span class="l-en">JTBD</span>:</b> <span class="l-ru">Когда расширяю бизнес, хочу быстро получить рекомендацию экспертов и AI, чтобы не ошибиться с новой точкой.</span><span class="l-en">When I expand, I want a fast recommendation from experts and AI so I don't pick the wrong new location.</span></p></div><div class="card"><small><span class="l-ru">Сегмент 3</span><span class="l-en">Segment 3</span></small><h3><span class="l-ru">Владельцы убыточной точки</span><span class="l-en">Owners of an underperforming location</span></h3><p><b><span class="l-ru">Боль</span><span class="l-en">Pain</span>:</b> <span class="l-ru">Бизнес не приносит дохода из-за места. Готовы проверить смену локации.</span><span class="l-en">The location is hurting revenue. Open to moving.</span></p><p><b><span class="l-ru">JTBD</span><span class="l-en">JTBD</span>:</b> <span class="l-ru">Когда вижу, что точка не приносит дохода, хочу понять, куда переехать, чтобы получить больше клиентов.</span><span class="l-en">When my location isn't profitable, I want to know where to move so I get more customers.</span></p></div></div><div class="result"><span class="l-ru">Итог: три сценария для блока «Для кого» и структура страницы под логику решения.</span><span class="l-en">Outcome: three scenarios for the “Who it's for” block and a page structure built around the decision logic.</span></div></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">03</span><h2><span class="l-ru">Моя роль</span><span class="l-en">My role</span></h2></div><div class="sec__body"><ul class="list l-ru"><li>Провела исследование: образы, три сегмента, боли, JTBD.</li><li>Выстроила структуру по логике решения: проблема, решение, доказательство, действие.</li><li>Определила состав страницы: hero с CTA, о сервисе, для кого, метрики, процесс, аналитика, призыв к действию.</li><li>Разработала визуальную концепцию: цвета, шрифты, иллюстрации, эффекты.</li><li>Отрисовала wireframe.</li><li>Написала UX-тексты: hero, блоки, FAQ, форма.</li></ul><ul class="list l-en"><li>Ran research: personas, three segments, pains, JTBD.</li><li>Built the structure around the decision logic: problem, solution, proof, action.</li><li>Defined the page sections: hero with CTA, about, who it's for, metrics, process, analytics, call to action.</li><li>Created the visual concept: colors, fonts, illustrations, effects.</li><li>Drew the wireframes.</li><li>Wrote the UX copy: hero, sections, FAQ, form.</li></ul><div class="result"><span class="l-ru">Итог: собрана полная информация о том, как должна выглядеть и работать страница.</span><span class="l-en">Outcome: a complete picture of how the page should look and work.</span></div></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">04</span><h2><span class="l-ru">AI в дизайне</span><span class="l-en">AI in design</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Создала дизайн, работая в Claude + Figma MCP:</span><span class="l-en">Built the design in Claude + Figma MCP:</span></p><ul class="list l-ru"><li>десктоп и мобайл по заданной ранее структуре;</li><li>UI-компоненты и токены цветов, шрифтов, размеров.</li></ul><ul class="list l-en"><li>desktop and mobile layouts based on the structure defined earlier;</li><li>UI components and tokens for colors, fonts, and sizes.</li></ul><p class="txt"><span class="l-ru">Провела UX-аудит готовых макетов по рекомендациям NN Group и WCAG.</span><span class="l-en">Ran a UX audit of the final layouts against NN Group guidelines and WCAG.</span></p><div class="result"><span class="l-ru">Итог: быстрый чистый результат с помощью грамотной работы с AI-инструментами.</span><span class="l-en">Outcome: a fast, clean result through skilled use of AI tools.</span></div></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">05</span><h2><span class="l-ru">Десктоп</span><span class="l-en">Desktop</span></h2><button type="button" class="proto-btn" data-proto="desktop"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v11l9-5.5z"/></svg><span class="l-ru">Посмотреть прототип</span><span class="l-en">View prototype</span></button></div><div class="sec__body"><div class="mac">
+  <div class="mac__screen">
+    <div class="mac__menubar" aria-hidden="true"><span class="mac__apple"></span><b>Chrome</b><span>File</span><span>Edit</span><span>View</span><span>History</span><span>Window</span><span>Help</span><div class="mac__sys"><svg viewBox="0 0 18 14" width="16" height="12" fill="currentColor" aria-hidden="true"><path d="M9 11.6a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM3.6 8.2a7.6 7.6 0 0 1 10.8 0l-1.3 1.4a5.7 5.7 0 0 0-8.2 0zM.6 5a11.8 11.8 0 0 1 16.8 0l-1.3 1.4a9.9 9.9 0 0 0-14.2 0z" transform="translate(0 -2)"/></svg><svg viewBox="0 0 27 13" width="25" height="12" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="22" height="12" rx="3.5" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="19" height="9" rx="2.2" fill="currentColor"/><path d="M24.5 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" opacity=".5"/></svg><span>Tue 9:41</span></div></div>
+    <div class="chrome" aria-hidden="true">
+      <div class="chrome__tabs"><i class="tl tl--r"></i><i class="tl tl--y"></i><i class="tl tl--g"></i><div class="chrome__tab"><span class="chrome__fav"></span>Smart City<em>×</em></div><div class="chrome__plus">+</div></div>
+      <div class="chrome__bar"><span class="chrome__nav">←</span><span class="chrome__nav">→</span><span class="chrome__nav">↻</span><div class="chrome__url"><svg viewBox="0 0 12 14" width="10" height="12" fill="currentColor" aria-hidden="true"><path d="M6 0a3.6 3.6 0 0 0-3.6 3.6V5.5H1.7C1 5.5.5 6 .5 6.7v5.6c0 .7.5 1.2 1.2 1.2h8.6c.7 0 1.2-.5 1.2-1.2V6.7c0-.7-.5-1.2-1.2-1.2h-.7V3.6A3.6 3.6 0 0 0 6 0zm0 1.6a2 2 0 0 1 2 2v1.9H4V3.6a2 2 0 0 1 2-2z"/></svg><span>smartcity.app</span></div><span class="chrome__nav">⋮</span></div>
+    </div>
+    <div class="mac__viewport" tabindex="0" role="region" aria-label="Десктопная версия SmartCity, прокручивается"><img src="../assets/cases/smartcity/desktop.webp" alt="Десктопная версия лендинга SmartCity" width="2880" height="13216" loading="lazy"></div>
+  </div>
+  <div class="mac__neck" aria-hidden="true"></div><div class="mac__base" aria-hidden="true"></div>
+</div>
+<p class="scrollhint scrollhint--c"><span class="l-ru">Листайте внутри окна, чтобы увидеть всю страницу</span><span class="l-en">Scroll inside the window to see the full page</span></p></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">06</span><h2><span class="l-ru">Мобайл</span><span class="l-en">Mobile</span></h2><button type="button" class="proto-btn" data-proto="mobile"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v11l9-5.5z"/></svg><span class="l-ru">Посмотреть прототип</span><span class="l-en">View prototype</span></button></div><div class="sec__body"><div class="phone">
+  <div class="phone__screen">
+    <div class="phone__status" aria-hidden="true"><b>9:41</b><i class="phone__island"></i><div><svg viewBox="0 0 18 12" width="17" height="11" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></svg><svg viewBox="0 0 18 14" width="16" height="12" fill="currentColor" aria-hidden="true"><path d="M9 11.6a1.6 1.6 0 1 1 0 3.2 1.6 1.6 0 0 1 0-3.2zM3.6 8.2a7.6 7.6 0 0 1 10.8 0l-1.3 1.4a5.7 5.7 0 0 0-8.2 0zM.6 5a11.8 11.8 0 0 1 16.8 0l-1.3 1.4a9.9 9.9 0 0 0-14.2 0z" transform="translate(0 -2)"/></svg><svg viewBox="0 0 27 13" width="25" height="12" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="22" height="12" rx="3.5" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="19" height="9" rx="2.2" fill="currentColor"/><path d="M24.5 4.5v4c.8-.3 1.5-1.1 1.5-2s-.7-1.7-1.5-2z" fill="currentColor" opacity=".5"/></svg></div></div>
+    <div class="phone__bar" aria-hidden="true"><span class="phone__url"><svg viewBox="0 0 12 14" width="10" height="12" fill="currentColor" aria-hidden="true"><path d="M6 0a3.6 3.6 0 0 0-3.6 3.6V5.5H1.7C1 5.5.5 6 .5 6.7v5.6c0 .7.5 1.2 1.2 1.2h8.6c.7 0 1.2-.5 1.2-1.2V6.7c0-.7-.5-1.2-1.2-1.2h-.7V3.6A3.6 3.6 0 0 0 6 0zm0 1.6a2 2 0 0 1 2 2v1.9H4V3.6a2 2 0 0 1 2-2z"/></svg><span>smartcity.app</span></span></div>
+    <div class="phone__viewport" tabindex="0" role="region" aria-label="Мобильная версия SmartCity, прокручивается"><img src="../assets/cases/smartcity/mobile.webp" alt="Мобильная версия лендинга SmartCity" width="780" height="14648" loading="lazy"></div>
+    <div class="phone__home" aria-hidden="true"><i></i></div>
+  </div>
+</div>
+<p class="scrollhint scrollhint--c"><span class="l-ru">Листайте внутри экрана, чтобы увидеть всю страницу</span><span class="l-en">Scroll inside the screen to see the full page</span></p></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">07</span><h2><span class="l-ru">Результат</span><span class="l-en">Result</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Передала команде стартапа: десктопную и мобильную версии, UI-компоненты, токены, UX-тексты.</span><span class="l-en">Handed off to the startup team: desktop and mobile versions, UI components, tokens, and UX copy.</span></p><p class="txt"><span class="l-ru">Метрики для оценки после запуска: конверсия в заявку, доля целевых заявок по сегментам, глубина скролла, CTR кнопки в hero.</span><span class="l-en">Metrics to track after launch: form conversion rate, share of qualified leads by segment, scroll depth, hero CTA click-through rate.</span></p></div></section>
+</div>
+
+</main>
+
+<nav class="casebar" aria-label="Case navigation">
+  <div class="container casebar__inner">
+    <a class="casebar__prev" aria-label="Предыдущий кейс" href="tours.html"><i>←</i><span class="l-ru">Предыдущий кейс</span><span class="l-en">Previous case</span></a>
+    <a class="casebar__all" href="../index.html#work"><span class="l-ru">Все кейсы</span><span class="l-en">All cases</span></a>
+    <a class="casebar__next" aria-label="Следующий кейс" href="pignus.html"><span class="l-ru">Следующий кейс</span><span class="l-en">Next case</span><i>→</i></a>
+  </div>
+</nav>
+<div class="proto" id="proto" role="dialog" aria-modal="true" aria-label="Прототип" hidden>
+  <div class="proto__top">
+    <button type="button" class="proto__back" data-proto-close><span aria-hidden="true">←</span><span class="l-ru">Вернуться назад</span><span class="l-en">Back</span></button>
+    <div class="proto__title" id="protoTitle"></div>
+    <a class="proto__ext" id="protoExt" href="#" target="_blank" rel="noopener"><span class="l-ru">Открыть в Figma</span><span class="l-en">Open in Figma</span><span aria-hidden="true"> ↗</span></a>
+    <button type="button" class="proto__exit" data-proto-close><span class="l-ru">Выйти из прототипа</span><span class="l-en">Exit prototype</span></button>
+  </div>
+  <div class="proto__stage"><div class="proto__load"><span class="l-ru">Загружается прототип…</span><span class="l-en">Loading prototype…</span></div><iframe id="protoFrame" title="Прототип SmartCity" allowfullscreen loading="lazy"></iframe></div>
+</div>
+<footer class="footer"><div class="container"><span>© 2026 <span class="l-ru">Юлия Матовкина</span><span class="l-en">Julia Matovkina</span></span><span>Remote</span></div></footer>
+
+<script>
+/* Типограф: неразрывный пробел после коротких слов */
+(function(){
+  const re=/(^|[\s(«])([а-яёА-ЯЁa-zA-Z]{1,3})\s(?=\S)/g;
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    acceptNode:n=>/^(SCRIPT|STYLE|CODE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n; while(n=w.nextNode()){ n.nodeValue=n.nodeValue.replace(re,'$1$2 ').replace(re,'$1$2 '); }
+})();
+
+/* Переключатель языка, общий с главной (localStorage 'lang') */
+function applyTitle(){ const l=document.documentElement.lang; document.title=document.body.dataset['title'+(l==='en'?'En':'Ru')]; }
+applyTitle();
+document.getElementById('langBtn').addEventListener('click',()=>{
+  const l=document.documentElement.lang==='en'?'ru':'en';
+  document.documentElement.lang=l;
+  try{localStorage.setItem('lang',l)}catch(e){}
+  try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
+  applyTitle();
+});
+
+/* Появление разделов при скролле */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+
+/* Прототип внутри сайта */
+(function(){
+  const KEY='7Zd2RNXmDPQv5KGVkjaiG5',NAME='Smart-City';
+  const P={desktop:{node:'1224-100',ru:'Прототип · десктоп',en:'Prototype · desktop'},mobile:{node:'1240-47',ru:'Прототип · мобайл',en:'Prototype · mobile'}};
+  const box=document.getElementById('proto'),frame=document.getElementById('protoFrame'),title=document.getElementById('protoTitle'),ext=document.getElementById('protoExt');
+  let last=null,open=false;
+  function show(kind,btn){
+    const c=P[kind];last=btn;
+    const q='node-id='+c.node;
+    frame.src='https://embed.figma.com/design/'+KEY+'/'+NAME+'?'+q+'&embed-host=share';
+    ext.href='https://www.figma.com/design/'+KEY+'/'+NAME+'?'+q;
+    title.textContent='SmartCity · '+(document.documentElement.lang==='en'?c.en:c.ru).replace(/^[^·]*· /,'');
+    box.hidden=false;document.body.style.overflow='hidden';open=true;
+    history.pushState({proto:1},'');
+    box.querySelector('.proto__back').focus();
+  }
+  function hide(fromPop){
+    if(!open)return;open=false;box.hidden=true;frame.src='about:blank';document.body.style.overflow='';
+    if(!fromPop&&history.state&&history.state.proto)history.back();
+    if(last)last.focus();
+  }
+  document.querySelectorAll('[data-proto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.proto,b)));
+  box.querySelectorAll('[data-proto-close]').forEach(b=>b.addEventListener('click',()=>hide(false)));
+  addEventListener('popstate',()=>hide(true));
+  addEventListener('keydown',e=>{if(e.key==='Escape')hide(false)});
+})();
+</script>
+</body>
+</html>

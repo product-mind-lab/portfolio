@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личный кабинет студента BeSmart – Юлия Матовкина</title>
+<meta name="description" content="Личный кабинет студента и админ-панель для сети школ английского языка: от питча до релиза за 2 месяца, 2000+ студентов за первый год.">
+<script>
+/* Язык выбирается до отрисовки, чтобы не было мигания */
+(function(){var l=new URLSearchParams(location.search).get('lang');
+if(l){try{localStorage.setItem('lang',l==='en'?'en':'ru')}catch(e){}}
+if(!l){try{l=localStorage.getItem('lang')}catch(e){}}
+document.documentElement.lang=l==='en'?'en':'ru';document.documentElement.classList.add('js');})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--case-accent:#2EC4B6;--case-accent-2:#00798a}
+/* ТОКЕНЫ: те же, что на главной */
+:root{
+  --navy-950:#ffffff;--navy-900:#f5f5f7;--navy-800:#f5f5f7;--navy-700:#e8e8ed;--navy-600:#d2d2d7;
+  --text-primary:#1d1d1f;--text-secondary:#6e6e73;--text-muted:#86868b;
+  --accent:#0071e3;--border:rgba(0,0,0,.1);--surface:#ffffff;
+  --font:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --container:1120px;--radius-m:16px;--radius-l:24px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-size:16px;line-height:1.6;color:var(--text-primary);background:var(--navy-950);-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* Языки */
+html[lang=en] .l-ru,html[lang=ru] .l-en{display:none!important}
+
+/* Шапка */
+.header{position:sticky;top:0;z-index:50;background:rgba(251,251,253,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border)}
+.header__inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{font-weight:700;font-size:18px;white-space:nowrap;line-height:1.2}
+.logo small{display:block;font-size:13px;font-weight:400;color:var(--text-secondary);margin-top:2px}
+.brand{display:flex;align-items:center;gap:12px}
+.avatar{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--navy-600),#4f7dff);border:1px solid var(--border)}
+.header__actions{display:flex;align-items:center;gap:10px}
+.back{display:inline-flex;align-items:center;height:44px;font-size:15px;color:var(--text-secondary);padding:0 16px;border-radius:999px;border:1px solid var(--border);white-space:nowrap}
+.back:hover{color:var(--text-primary);border-color:var(--text-secondary)}
+.lang{font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-width:44px;height:44px;padding:0 12px;border-radius:999px;background:transparent;color:var(--text-secondary);border:1px solid transparent;transition:.2s}
+.lang:hover{background:var(--navy-800);border-color:var(--border);color:var(--text-primary)}
+
+/* Обложка */
+.cover{position:relative;padding:clamp(44px,5.5vw,80px) 0 28px;overflow:hidden}
+.cover::before{content:"";position:absolute;top:-30%;right:-15%;width:760px;height:760px;background:radial-gradient(circle,color-mix(in srgb,var(--case-accent) 22%,transparent),transparent 65%);pointer-events:none}
+.eyebrow{display:inline-block;font-size:14px;font-weight:500;color:var(--case-accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+.cover h1{font-size:clamp(30px,3.8vw,50px);font-weight:700;max-width:860px;margin-bottom:16px;position:relative}
+.cover__desc{font-size:clamp(16px,1.25vw,18px);color:var(--text-secondary);max-width:680px;margin-bottom:32px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:28px}
+.meta dt{font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.meta dd{font-size:15px;line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:32px}
+.fact b{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:700;letter-spacing:-.02em;color:var(--case-accent)}
+.fact>span{font-size:14px;color:var(--text-muted)}
+
+/* Изображения. Положите файл по пути из подписи, заглушка исчезнет сама */
+.shot{position:relative;border-radius:var(--radius-l);overflow:hidden;background:linear-gradient(135deg,var(--navy-800),color-mix(in srgb,var(--case-accent-2) 45%,var(--navy-900)));border:1px solid var(--border);margin:8px 0 28px}
+.shot img{width:100%;height:auto}
+.shot img+.ph{display:none}
+.ph{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text-secondary);font-size:15px;text-align:center;padding:24px}
+.ph code{font-size:12px;color:var(--text-muted);font-family:ui-monospace,Menlo,monospace}
+.shot--hero .ph{aspect-ratio:24/9}
+.shot--phones .ph{aspect-ratio:16/10}
+
+/* Разделы */
+.sec{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:52px 0;border-top:1px solid var(--border)}
+.sec__head{position:sticky;top:96px;align-self:start}
+.sec__num{display:block;font-size:14px;color:var(--case-accent);margin-bottom:10px}
+.sec__head h2{font-size:clamp(22px,2vw,26px);font-weight:700}
+.sec__body{max-width:720px}
+.txt{color:var(--text-secondary);margin-bottom:18px}
+.list{list-style:none;display:grid;gap:12px;margin:4px 0 24px}
+.list li{position:relative;padding-left:28px;color:var(--text-secondary)}
+.list li::before{content:"";position:absolute;left:0;top:13px;width:14px;height:2px;background:var(--case-accent)}
+.result{margin-top:8px;padding:18px 22px;border-radius:var(--radius-m);background:color-mix(in srgb,var(--case-accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--case-accent) 35%,transparent);font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 24px}
+.card{padding:24px;border-radius:var(--radius-m);background:var(--navy-900);border:1px solid var(--border)}
+.card small{display:block;font-size:13px;color:var(--case-accent);margin-bottom:10px}
+.card h3{font-size:18px;font-weight:600;margin-bottom:14px}
+.card p{font-size:14px;color:var(--text-secondary);margin-bottom:10px}
+.card p b{color:var(--text-primary);font-weight:600}
+.flow{list-style:none;display:grid;gap:10px;margin:4px 0 24px}
+.flow li{display:flex;gap:16px;align-items:baseline;padding:14px 18px;border-radius:12px;background:var(--navy-900);border:1px solid var(--border);color:var(--text-secondary);font-size:15px}
+.flow b{color:var(--case-accent);font-size:13px;font-weight:600}
+
+/* Следующий кейс и CTA */
+.next{padding:40px 0;border-top:1px solid var(--border)}
+.next__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.step{display:inline-flex;align-items:center;gap:10px;height:48px;font-size:15px;font-weight:600;color:var(--text-secondary);transition:color .2s}
+.step i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);color:var(--text-primary);transition:border-color .2s,transform .2s}
+.step:hover{color:var(--text-primary)}.step:hover i{border-color:var(--text-secondary)}
+.step--prev:hover i{transform:translateX(-3px)}.step--next:hover i{transform:translateX(3px)}
+.step--next{justify-self:end}
+.header__cta{display:inline-flex;align-items:center;height:44px;font-size:15px;font-weight:500;padding:0 20px;border-radius:999px;background:var(--text-primary);color:var(--navy-950);white-space:nowrap;transition:transform .2s}
+.header__cta:hover{transform:translateY(-1px)}
+@media (max-width:640px){.next__inner{grid-template-columns:1fr 1fr}.next__inner .nav-btn{grid-column:1/-1;grid-row:2;justify-self:center}.step{font-size:13px;gap:8px;white-space:nowrap}.step i{width:36px;height:36px}.next__inner{gap:12px 8px}.header__cta{padding:0 16px;font-size:14px}}
+.nav-btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--border);font-size:15px;font-weight:600;color:var(--text-primary);transition:border-color .2s,background .2s,color .2s}
+.nav-btn:hover{border-color:var(--text-secondary);color:var(--text-primary)}
+.cta{padding:72px 0;text-align:center;background:var(--navy-900);border-top:1px solid var(--border)}
+.cta h2{font-size:clamp(26px,3vw,38px);font-weight:700;max-width:720px;margin:0 auto 24px}
+.btn{display:inline-flex;font-weight:500;padding:14px 26px;border-radius:999px;background:#0071e3;color:#fff}
+.btn:hover{background:#0077ed}
+.footer{padding:32px 0;border-top:1px solid var(--border);font-size:14px;color:var(--text-muted)}
+.footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.is-visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .meta{grid-template-columns:repeat(2,1fr)}
+  .sec{grid-template-columns:1fr;gap:16px;padding:44px 0}
+  .sec__head{position:static}
+  .cards{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .logo{font-size:16px}.logo small{font-size:12px}
+  .header__inner{justify-content:flex-end}
+  .header__actions{width:100%;justify-content:space-between}
+  .facts{grid-template-columns:1fr 1fr}
+  .meta{grid-template-columns:1fr}
+  .shot--hero .ph{aspect-ratio:4/3}
+}
+
+.chips,.tools{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.chips li{font-size:13px;line-height:1;padding:7px 11px;border-radius:999px;background:color-mix(in srgb,var(--case-accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--case-accent) 35%,transparent);color:var(--text-primary);white-space:nowrap}
+.tools li{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1;padding:6px 12px 6px 6px;border-radius:10px;background:rgba(0,0,0,.04);border:1px solid var(--border);white-space:nowrap}
+.tools img,.tools .mono{width:20px;height:20px;flex:none;border-radius:5px}
+.tools .mono{display:inline-flex;align-items:center;justify-content:center;background:var(--navy-600,#22305a);font-size:12px;font-weight:700}
+html[lang=en] .chips.l-ru,html[lang=ru] .chips.l-en{display:none}
+/* ФОТО ВРЕМЕННО СКРЫТО. Чтобы вернуть, удалите эту строку */
+.avatar{display:none!important}
+
+.shot--dark{background:#f5f5f7}
+.shot--narrow{max-width:420px}
+.sub{font-size:var(--fs-h3);margin:32px 0 16px}
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin:8px 0 28px}
+.phones--2{grid-template-columns:minmax(0,320px)}
+.phones figure{margin:0}
+.phones img{width:100%;height:auto;border-radius:14px;border:1px solid var(--border);background:#f5f5f7}
+.phones figcaption{font-size:13px;color:var(--text-muted);margin-top:8px}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 20px}
+.swatches i{width:56px;height:56px;border-radius:14px;border:1px solid var(--border)}
+.type b{color:var(--text-primary);margin-right:8px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 28px}
+.shots--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shots figure{margin:0}
+.shots img{width:100%;height:auto;border-radius:14px;border:1px solid var(--border);background:#f5f7fa}
+.shots figcaption,.shot-cap{font-size:13px;color:var(--text-muted);margin-top:8px}
+.shot-cap{margin:-20px 0 28px}
+.shot--light{background:#f5f7fa}
+.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;margin:4px 0 0}
+.channels li{text-align:center;padding:12px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--case-accent) 45%,transparent);font-size:15px;color:var(--text-primary)}
+.diagram{margin:8px 0 28px;padding:22px;border-radius:var(--radius-m);background:var(--navy-900);border:1px solid var(--border)}
+.diagram__title{font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+.diagram__arrow{display:block;text-align:center;font-size:24px;line-height:1;color:var(--case-accent);margin:14px 0}
+.hub{text-align:center;padding:22px;border-radius:var(--radius-m);background:color-mix(in srgb,var(--case-accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--case-accent) 45%,transparent)}
+.hub b{display:block;font-size:20px;font-weight:700;margin-bottom:6px}
+.hub span{color:var(--text-secondary);font-size:15px}
+.chips--lg{margin:4px 0 24px}
+.chips--lg li{font-size:14px;padding:9px 14px;border-radius:10px}
+.pills{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 20px}
+.pills li{font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);color:var(--text-muted)}
+.pills li.is-on{background:var(--case-accent-2);border-color:var(--case-accent-2);color:#fff;font-weight:600}
+.pills small{font-size:12px;opacity:.75;margin-left:6px}
+.result small{display:block;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--case-accent);margin-bottom:6px}
+.result{margin-bottom:28px}
+.num{list-style:none;display:grid;gap:10px;margin:4px 0 24px;counter-reset:n}
+.num li{counter-increment:n;display:flex;gap:16px;align-items:center;padding:14px 18px;border-radius:12px;background:var(--navy-900);border:1px solid var(--border);color:var(--text-secondary);font-size:15px}
+.num li::before{content:counter(n);flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--case-accent-2);color:#fff;font-weight:700;font-size:14px}
+.palette{list-style:none;display:grid;gap:16px;margin:4px 0 28px}
+.palette li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.palette i{width:44px;height:44px;border-radius:50%;border:1px solid var(--border)}
+.palette b{display:block;font-weight:600;margin-bottom:2px}
+.palette span{font-size:14px;color:var(--text-secondary)}
+.chain{list-style:none;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;margin:4px 0 24px;overflow-x:auto;scrollbar-width:none}
+.chain::-webkit-scrollbar{display:none}
+.chain li{flex:none;white-space:nowrap}
+.chain li{font-size:14px;padding:9px 16px;border-radius:999px;background:var(--navy-900);border:1px solid var(--border)}
+.chain li.is-on{font-weight:inherit}
+.chain .sep{padding:0;border:0;background:none;color:var(--case-accent)}
+.stat b{display:block;font-size:clamp(28px,2.6vw,36px);font-weight:700;letter-spacing:-.02em;color:var(--case-accent);margin-bottom:10px;line-height:1.1}
+.card p:last-child{margin-bottom:0}
+.card img.ico{width:52px;height:52px;margin-bottom:16px}
+.card h3.acc{color:var(--case-accent)}
+@media (max-width:600px){.shots,.shots--3{grid-template-columns:1fr 1fr}.channels{grid-template-columns:1fr 1fr}}
+.shots--lead>figure:first-child{grid-column:1/-1}
+.cards--stack{grid-template-columns:1fr}
+.cards--stack .card{display:grid;grid-template-columns:52px 1fr;column-gap:20px}
+.cards--stack .card>*:not(.ico){grid-column:2}
+.cards--stack .card img.ico{grid-row:1/span 4;margin:0}
+/* Карусели экранов на всю ширину окна */
+.sec>.rail-box{grid-column:1/-1;margin:4px calc(50% - 50vw) 0;min-width:0}
+.rail-ctrl{display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:0 max(24px,calc((100vw - var(--container))/2 + 24px));margin-bottom:16px}
+.rail-ctrl span{font-size:13px;color:var(--text-muted)}
+.rail-ctrl div{display:flex;gap:8px}
+.rail-btn{font:inherit;font-size:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--text-primary);cursor:pointer;transition:border-color .2s,opacity .2s}
+.rail-btn:hover{border-color:var(--text-secondary)}
+.rail-btn:disabled{opacity:.3;cursor:default}
+.rail{--pad:max(24px,calc((100vw - var(--container))/2 + 24px));display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:0 var(--pad) 4px;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::after{content:"";flex:0 0 1px}
+.rail figure{flex:none;margin:0;scroll-snap-align:start}
+.rail img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--border);background:#f5f7fa}
+.rail figcaption{font-size:14px;color:var(--text-secondary);margin-top:12px}
+.rail--desk figure{width:min(960px,calc((100vh - 240px)*1.5),calc(100vw - var(--pad) - max(80px,8vw)))}
+.rail--desk img{aspect-ratio:3/2}
+.rail--mob figure{width:max(200px,min(270px,60vw,calc((100vh - 240px)*780/1688)))}
+.rail--mob img{aspect-ratio:780/1688;border-radius:22px}
+@media (max-width:600px){.rail--desk figure{width:calc(100vw - 2*var(--pad))}.rail{gap:14px}}
+/* Заголовок раздела с каруселью не закрепляется, чтобы не наезжать на экраны */
+.sec--rail .sec__head{position:static}
+.rail::-webkit-scrollbar{display:none}
+/* Точки-индикатор карусели */
+.rail-dots{display:flex;justify-content:center;gap:4px;margin-top:20px}
+.rail-dot{width:24px;height:24px;padding:0;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.rail-dot::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--navy-600);transition:width .25s,background .25s}
+.rail-dot:hover::before{background:var(--text-muted)}
+.rail-dot.is-on::before{width:24px;background:var(--case-accent)}
+/* Блоки на всю ширину (100vw) не должны давать горизонтальную прокрутку страницы */
+html,body{overflow-x:clip}
+/* Значок Motiff: фиолетовый кружок с белой M */
+.tools .mono--motiff{border-radius:50%;background:linear-gradient(135deg,#e9d5ff 0%,#a78bfa 40%,#7c3aed 100%);color:#fff;font-size:11px;text-shadow:0 1px 1px rgba(76,29,149,.35)}
+/* Меню в шапке, как на главной */
+.nav{display:flex;gap:32px;font-size:15px;color:var(--text-secondary)}
+.nav a:hover{color:var(--text-primary)}
+@media (max-width:1000px){.nav{gap:18px;font-size:14px}}
+@media (max-width:760px){.nav{display:none}}
+/* Компактная панель навигации по кейсам под шапкой */
+html{scroll-padding-top:88px}
+.casebar{position:fixed;left:0;right:0;bottom:0;z-index:40;height:40px;background:rgba(251,251,253,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--border)}
+body{padding-bottom:40px}
+.casebar__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:100%;gap:12px}
+.casebar a{display:inline-flex;align-items:center;gap:6px;height:100%;font-size:13px;font-weight:500;color:var(--text-secondary);white-space:nowrap;transition:color .2s}
+.casebar a:hover{color:var(--text-primary)}
+.casebar a i{font-style:normal;font-size:15px;line-height:1}
+.casebar__all{justify-self:center;color:var(--text-primary)!important;font-weight:600!important}
+.casebar__next{justify-self:end}
+@media (max-width:420px){.casebar a{font-size:12px}}
+/* Кнопки панели кейсов: пилюли как «Связаться», светлая полупрозрачная заливка */
+.casebar{height:52px}body{padding-bottom:52px}
+.casebar a,.casebar__all{height:34px;padding:0 16px;border-radius:999px;border:0;background:rgba(0,0,0,.05)!important;color:var(--text-primary)!important;font-size:14px;font-weight:500;box-shadow:none;transition:background .2s,transform .2s}
+.casebar a:hover,.casebar__all:hover{background:rgba(0,0,0,.08)!important;transform:translateY(-1px)}
+.casebar a:active{transform:scale(.97)}
+.casebar__prev{justify-self:start}.casebar__all{justify-self:center}.casebar__next{justify-self:end}
+@media (max-width:640px){.casebar{height:72px;padding-bottom:env(safe-area-inset-bottom)}body{padding-bottom:72px}.casebar a,.casebar__all{height:46px;padding:0 12px;justify-content:center}}
+/* Панель кейсов липнет к низу окна и останавливается над футером */
+.casebar{position:sticky;top:auto;left:auto;right:auto;bottom:0;margin-top:40px}
+body{padding-bottom:0!important}
+@media (max-width:640px){
+.casebar__prev>span,.casebar__next>span{display:none!important}
+.casebar__prev,.casebar__next{width:56px;padding:0;justify-content:center}
+.casebar__prev i,.casebar__next i{font-size:22px}
+.casebar__inner{gap:10px}
+}
+.rail-dots[hidden]{display:none}
+
+.sec__num,.eyebrow,.fact b,.card small,.flow b,.stat b,.card h3.acc,.persona__head small,.persona__row b,.comp__row--take small,.steps__item.is-on b,.chain .sep,.diagram__arrow,.result small{color:color-mix(in srgb,var(--case-accent) 62%,#1d1d1f)}
+
+.cover::before,.cover::after,.hero2__visual::before{display:none!important}
+.light-screens{display:flex;justify-content:center;align-items:flex-end;gap:18px;margin:40px 0 20px}
+.light-screens img{width:min(180px,28%);height:360px;object-fit:cover;object-position:top center;border-radius:20px;background:#fff;box-shadow:0 18px 36px rgba(0,0,0,.12)}
+.light-screens .desk{width:min(560px,62%);height:320px;border-radius:14px}
+</style>
+</head>
+<body data-title-ru="Личный кабинет студента BeSmart – Юлия Матовкина" data-title-en="BeSmart Student Account – Julia Matovkina">
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="../index.html" class="brand"><img class="avatar" src="../assets/avatar.jpg" alt="" width="48" height="48"><span class="logo"><span class="l-ru">Юлия Матовкина</span><span class="l-en">Julia Matovkina</span><small><span class="l-ru">UX/UI‑дизайнер</span><span class="l-en">UX/UI Designer</span></small></span></a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="../index.html#work"><span class="l-ru">Кейсы</span><span class="l-en">Cases</span></a>
+      <a href="../index.html#about"><span class="l-ru">Обо мне</span><span class="l-en">About</span></a>
+      <a href="../index.html#contact"><span class="l-ru">Контакты</span><span class="l-en">Contact</span></a>
+    </nav>
+        <div class="header__actions">
+      <button class="lang" id="langBtn" type="button"><span class="l-ru">EN</span><span class="l-en">RU</span></button>
+      <a href="../index.html#contact" class="header__cta"><span class="l-ru">Связаться</span><span class="l-en">Contact me</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="cover">
+  <div class="container">
+    <h1><span class="l-ru">Личный кабинет студента BeSmart</span><span class="l-en">BeSmart Student Account</span></h1>
+    <p class="cover__desc"><span class="l-ru">Личный кабинет студента и админ-панель для сети школ английского языка.</span><span class="l-en">A student account and admin panel for a network of English language schools.</span></p>
+    <dl class="meta"><div class="meta__item meta__item--format"><dt><span class="l-ru">Формат</span><span class="l-en">Format</span></dt><dd><span class="l-ru">Веб-платформа, адаптив</span><span class="l-en">Web platform, responsive</span></dd></div><div class="meta__item meta__item--tags"><dt><span class="l-ru">Теги</span><span class="l-en">Tags</span></dt><dd><ul class="chips"><li>EdTech</li><li>B2B</li><li>B2C</li></ul></dd></div><div class="meta__item meta__item--my-role"><dt><span class="l-ru">Моя роль</span><span class="l-en">My role</span></dt><dd><span class="l-ru">UX/UI-дизайнер, бизнес-аналитик, UX-исследователь</span><span class="l-en">UX/UI Designer, Business Analyst, UX Researcher</span></dd></div><div class="meta__item meta__item--tools"><dt><span class="l-ru">Инструменты</span><span class="l-en">Tools</span></dt><dd><ul class="tools"><li><img src="../assets/tools/figma.svg" alt="" width="20" height="20">Figma</li><li><span class="mono mono--motiff" aria-hidden="true">M</span>Motiff</li><li><img src="../assets/tools/chatgpt.svg" alt="" width="20" height="20">ChatGPT</li></ul></dd></div></dl>
+    <div class="facts"><div class="fact"><b><span class="l-ru">2 мес.</span><span class="l-en">2 mo.</span></b><span><span class="l-ru">от договора до первого релиза</span><span class="l-en">from contract to first release</span></span></div><div class="fact"><b>2000+</b><span><span class="l-ru">студентов за первый год</span><span class="l-en">students in the first year</span></span></div><div class="fact"><b><span class="l-ru">1 питч</span><span class="l-en">1 pitch</span></b><span><span class="l-ru">и договор на разработку подписан</span><span class="l-en">and the development contract was signed</span></span></div></div>
+    <div class="light-screens"><img src="../assets/cases/besmart/m-home.webp" alt="Главная кабинета"><img src="../assets/cases/besmart/m-courses.webp" alt="Мои курсы"><img src="../assets/cases/besmart/m-achievements.webp" alt="Достижения"></div>
+  </div>
+</section>
+
+<div class="container">
+<section class="sec reveal"><div class="sec__head"><span class="sec__num">01</span><h2><span class="l-ru">Контекст и проблема</span><span class="l-en">Context and problem</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">BeSmart Британия: сеть школ английского языка с более чем 20-летней историей и сетью офлайн-филиалов.</span><span class="l-en">BeSmart Britannia is a network of English language schools with a 20+ year history and a network of offline branches.</span></p><p class="txt"><span class="l-ru">Первоначальный запрос был узким: привести в порядок дизайн и вёрстку учебных материалов на платформе Moodle.</span><span class="l-en">The initial request was narrow: clean up the design and layout of learning materials on the Moodle platform.</span></p><p class="txt"><span class="l-ru">В процессе работы руководитель школы несколько раз возвращалась к одной теме: у учеников и родителей нет единого места, куда прийти и увидеть расписание, домашние задания, прогресс и достижения.</span><span class="l-en">During the work, the school director kept returning to one topic: students and parents had no single place to see their schedule, homework, progress and achievements.</span></p><p class="txt"><span class="l-ru">Запрос не был оформлен как техническое задание, скорее общее пожелание без чёткого видения, во что это может вылиться, и без готовности сразу вкладывать бюджет.</span><span class="l-en">The request was not a formal brief, more of a general wish with no clear vision of what it could become and no readiness to invest a budget right away.</span></p><div class="diagram"><div class="diagram__title"><span class="l-ru">Где ученик искал информацию</span><span class="l-en">Where students looked for information</span></div><ul class="channels"><li><span class="l-ru">Moodle</span><span class="l-en">Moodle</span></li><li><span class="l-ru">Мой класс</span><span class="l-en">Moy Klass</span></li><li><span class="l-ru">Telegram</span><span class="l-en">Telegram</span></li><li><span class="l-ru">ВКонтакте</span><span class="l-en">VK</span></li><li><span class="l-ru">Viber</span><span class="l-en">Viber</span></li><li><span class="l-ru">WhatsApp</span><span class="l-en">WhatsApp</span></li></ul><span class="diagram__arrow" aria-hidden="true">↓</span><div class="hub"><b><span class="l-ru">Единого места нет</span><span class="l-en">No single place</span></b><span><span class="l-ru">расписание, домашние задания, прогресс и достижения</span><span class="l-en">schedule, homework, progress and achievements</span></span></div></div></div></section>
+<section class="sec reveal"><div class="sec__head"><span class="sec__num">02</span><h2><span class="l-ru">От презентации к заказу</span><span class="l-en">From pitch to contract</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Я проявила инициативу, собрала требования и определила, каким должно быть решение.</span><span class="l-en">I took the initiative, gathered requirements and defined what the solution should be.</span></p><p class="txt"><span class="l-ru">На одной из встреч презентовала решение заказчику через наглядный прототип с user-flow и маппингом данных.</span><span class="l-en">At one of the meetings I presented the solution to the client through a visual prototype with user flows and data mapping.</span></p><p class="txt"><span class="l-ru">Показала, как будет работать личный кабинет и какую ценность он принесёт бизнесу и пользователю.</span><span class="l-en">I showed how the student account would work and what value it would bring to the business and to users.</span></p><div class="shots shots--3"><figure><img src="../assets/cases/besmart/pitch-01.webp" alt="Слайд питч-презентации 1" loading="lazy"></figure><figure><img src="../assets/cases/besmart/pitch-02.webp" alt="Слайд питч-презентации 2" loading="lazy"></figure><figure><img src="../assets/cases/besmart/pitch-03.webp" alt="Слайд питч-презентации 3" loading="lazy"></figure><figure><img src="../assets/cases/besmart/pitch-04.webp" alt="Слайд питч-презентации 4" loading="lazy"></figure><figure><img src="../assets/cases/besmart/pitch-05.webp" alt="Слайд питч-презентации 5" loading="lazy"></figure><figure><img src="../assets/cases/besmart/pitch-06.webp" alt="Слайд питч-презентации 6" loading="lazy"></figure><figure><img src="../assets/cases/besmart/pitch-07.webp" alt="Слайд питч-презентации 7" loading="lazy"></figure><figure><img src="../assets/cases/besmart/pitch-08.webp" alt="Слайд питч-презентации 8" loading="lazy"></figure><figure><img src="../assets/cases/besmart/pitch-09.webp" alt="Слайд питч-презентации 9" loading="lazy"></figure></div><div class="result"><small><span class="l-ru">Результат</span><span class="l-en">Result</span></small><span class="l-ru">По итогам презентации заказчик принял решение о запуске проекта.</span><span class="l-en">After the presentation, the client decided to launch the project.</span></div></div></section>
+<section class="sec reveal"><div class="sec__head"><span class="sec__num">03</span><h2><span class="l-ru">Моя роль</span><span class="l-en">My role</span></h2></div><div class="sec__body"><ul class="chips chips--lg"><li><span class="l-ru">сбор требований</span><span class="l-en">requirements gathering</span></li><li><span class="l-ru">user-flow</span><span class="l-en">user flow</span></li><li><span class="l-ru">маппинг данных</span><span class="l-en">data mapping</span></li><li><span class="l-ru">питч-презентация</span><span class="l-en">pitch deck</span></li><li><span class="l-ru">план MVP</span><span class="l-en">MVP plan</span></li><li><span class="l-ru">UI-кит</span><span class="l-en">UI kit</span></li><li><span class="l-ru">дизайн-макеты</span><span class="l-en">design mockups</span></li><li><span class="l-ru">проектный менеджмент</span><span class="l-en">project management</span></li></ul><ul class="list"><li><span class="l-ru">Собрала и структурировала требования к личному кабинету по итогам общения с заказчиком.</span><span class="l-en">Gathered and structured the requirements for the student account based on conversations with the client.</span></li><li><span class="l-ru">Спроектировала user-flow продукта под четыре роли: студент, родитель, преподаватель, администратор.</span><span class="l-en">Designed the product user flow for four roles: student, parent, teacher, administrator.</span></li><li><span class="l-ru">Подготовила питч-презентацию с прототипом в фирменном стиле школы, чтобы наглядно показать концепцию.</span><span class="l-en">Prepared a pitch deck with a prototype in the school’s brand style to show the concept visually.</span></li><li><span class="l-ru">Приоритизировала функции: определила состав MVP и вынесла остальное в план развития.</span><span class="l-en">Prioritized features: defined the MVP scope and moved the rest to the roadmap.</span></li><li><span class="l-ru">Разработала UI-кит и дизайн-макеты всех экранов в фирменных цветах и стиле школы.</span><span class="l-en">Built the UI kit and designed all screens in the school’s brand colors and style.</span></li><li><span class="l-ru">Маппинг данных: откуда какая информация подтягивается (Moodle, «Мой класс»).</span><span class="l-en">Data mapping: which information comes from where (Moodle, Moy Klass).</span></li><li><span class="l-ru">Как project-менеджер: составила план работ и график (диаграмма Ганта), рассчитала смету проекта, контролировала работу команды разработки.</span><span class="l-en">As project manager: drew up the work plan and schedule (Gantt chart), estimated the project budget and oversaw the development team.</span></li></ul><div class="result"><span class="l-ru">В команде не было отдельного продакт-менеджера, бизнес-аналитика и UX-исследователя. Взяла эти задачи также на себя для экономии ресурсов.</span><span class="l-en">The team had no dedicated product manager, business analyst or UX researcher. I took on these tasks as well to save resources.</span></div></div></section>
+<section class="sec reveal"><div class="sec__head"><span class="sec__num">04</span><h2><span class="l-ru">Ключевое решение: MVP для самой простой роли</span><span class="l-en">Key decision: an MVP for the simplest role</span></h2></div><div class="sec__body"><ul class="pills" aria-label="Роли"><li class="is-on"><span class="l-ru">Студент</span><span class="l-en">Student</span></li><li><span class="l-ru">Родитель</span><span class="l-en">Parent</span></li><li><span class="l-ru">Преподаватель</span><span class="l-en">Teacher</span></li><li><span class="l-ru">Администратор</span><span class="l-en">Admin</span></li></ul><p class="txt"><span class="l-ru">Архитектура личного кабинета была спроектирована сразу под четыре роли: студент, родитель, преподаватель, администратор.</span><span class="l-en">The account architecture was designed for four roles from the start: student, parent, teacher, administrator.</span></p><p class="txt"><span class="l-ru">Одновременная разработка всех ролей увеличивала риск и сроки первого релиза.</span><span class="l-en">Building all roles at once increased the risk and the time to first release.</span></p><p class="txt"><span class="l-ru">Я предложила и обосновала запуск первой версии только для роли взрослого студента: самой простой аудитории, не требующей родительского контроля, чтобы быстро запустить личный кабинет, прежде чем усложнять.</span><span class="l-en">I proposed and justified launching the first version for adult students only: the simplest audience, with no need for parental controls, so the account could launch quickly before adding complexity.</span></p><div class="result"><small><span class="l-ru">Результат</span><span class="l-en">Result</span></small><span class="l-ru">Первый релиз (кабинет студента и админ-панель) запущен через 2 месяца после подписания договора.</span><span class="l-en">The first release (student account and admin panel) launched 2 months after the contract was signed.</span></div><figure class="shot shot--light"><img src="../assets/cases/besmart/courses.webp" alt="Кабинет студента: мои курсы" loading="lazy"></figure></div></section>
+<section class="sec reveal"><div class="sec__head"><span class="sec__num">05</span><h2><span class="l-ru">Фичи для роста дохода бизнеса</span><span class="l-en">Features to grow business revenue</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Школа зарабатывала преимущественно на офлайн-обучении и не имела инструментов для допродаж и удержания через цифровые каналы.</span><span class="l-en">The school earned mostly from offline classes and had no tools for upselling and retention through digital channels.</span></p><p class="txt"><span class="l-ru">Я предложила ряд функций внутри личного кабинета, напрямую связанных с бизнес-показателями школы:</span><span class="l-en">I proposed a set of in-account features directly tied to the school’s business metrics:</span></p><ol class="num"><li><span class="l-ru">Оплата курсов внутри личного кабинета вместо похода в офис</span><span class="l-en">Course payments inside the account instead of a trip to the office</span></li><li><span class="l-ru">Персональные рекомендации курсов на основе данных о студенте</span><span class="l-en">Personalized course recommendations based on student data</span></li><li><span class="l-ru">Единый чат, объединяющий разрозненные каналы общения (Telegram, ВКонтакте, Viber, WhatsApp)</span><span class="l-en">One chat that unifies scattered channels (Telegram, VK, Viber, WhatsApp)</span></li><li><span class="l-ru">Реферальная программа</span><span class="l-en">A referral program</span></li><li><span class="l-ru">Публичный профиль студента с достижениями и сертификатами, доступный по ссылке. Дополнительно работает на узнаваемость бренда школы</span><span class="l-en">A public student profile with achievements and certificates, shareable by link. It also builds the school’s brand awareness</span></li></ol><div class="result"><small><span class="l-ru">Результат</span><span class="l-en">Result</span></small><span class="l-ru">Заказчик высоко оценил бизнес-логику предложений: часть функций вошла в MVP, остальные в план развития продукта.</span><span class="l-en">The client valued the business logic of the proposals: some features went into the MVP, the rest into the product roadmap.</span></div></div></section>
+<section class="sec reveal"><div class="sec__head"><span class="sec__num">06</span><h2><span class="l-ru">Визуальный код</span><span class="l-en">Visual language</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Дизайн опирался на фирменный брендбук школы: бирюзовый, коралловый и оранжевый, мягкие скруглённые формы, светлая тема.</span><span class="l-en">The design was based on the school’s brand book: turquoise, coral and orange, soft rounded shapes, a light theme.</span></p><p class="txt"><span class="l-ru">Из яркой палитры бренда я выстроила иерархию из трёх уровней акцента:</span><span class="l-en">From the bright brand palette I built a three-level accent hierarchy:</span></p><ul class="palette"><li><i style="background:#00798a"></i><div><b><span class="l-ru">Бирюзовый</span><span class="l-en">Turquoise</span></b><span><span class="l-ru">базовый цвет интерфейса, самый спокойный оттенок из палитры</span><span class="l-en">the base interface color, the calmest shade in the palette</span></span></div></li><li><i style="background:#f17e01"></i><div><b><span class="l-ru">Оранжевый</span><span class="l-en">Orange</span></b><span><span class="l-ru">выделен отдельно для достижений и геймификации</span><span class="l-en">reserved for achievements and gamification</span></span></div></li><li><i style="background:#e32a55"></i><div><b><span class="l-ru">Коралловый</span><span class="l-en">Coral</span></b><span><span class="l-ru">яркий акцентный цвет, только для сильных точечных акцентов, например CTA-кнопок</span><span class="l-en">a bright accent, only for strong targeted highlights such as CTA buttons</span></span></div></li><li><i style="background:#f3f4f6"></i><div><b><span class="l-ru">Светло-серый</span><span class="l-en">Light gray</span></b><span><span class="l-ru">нейтральный вспомогательный цвет для фонов и слоёв</span><span class="l-en">a neutral supporting color for backgrounds and layers</span></span></div></li></ul><figure class="shot shot--light"><img src="../assets/cases/besmart/ui-kit.webp" alt="UI-кит BeSmart: цвета, шрифт, компоненты" loading="lazy"></figure></div></section>
+<section class="sec reveal"><div class="sec__head"><span class="sec__num">07</span><h2><span class="l-ru">AI в процессе создания дизайна</span><span class="l-en">AI in the design process</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Первый драфт дизайна я создала через AI-инструмент Motiff, на тот момент один из первых генеративных UI-инструментов (впоследствии прекратил существование). Промпт составлен в ChatGPT, сгенерированные экраны импортировала в Figma и доработала до финального состояния с полноценным UI-китом.</span><span class="l-en">I created the first design draft with Motiff, one of the first generative UI tools at the time (it has since shut down). I wrote the prompt in ChatGPT, imported the generated screens into Figma and refined them into the final design with a full UI kit.</span></p><ol class="chain"><li><span class="l-ru">Промпт · ChatGPT</span><span class="l-en">Prompt · ChatGPT</span></li><li class="sep" aria-hidden="true">→</li><li><span class="l-ru">Драфт экранов · Motiff</span><span class="l-en">Screen draft · Motiff</span></li><li class="sep" aria-hidden="true">→</li><li><span class="l-ru">Доработка · Figma</span><span class="l-en">Refinement · Figma</span></li><li class="sep" aria-hidden="true">→</li><li class="is-on"><span class="l-ru">Финал + UI-кит</span><span class="l-en">Final + UI kit</span></li></ol><div class="shots"><figure><img src="../assets/cases/besmart/ai-draft.webp" alt="До: промпт для Motiff" loading="lazy"><figcaption><span class="l-ru">До: промпт для Motiff</span><span class="l-en">Before: the Motiff prompt</span></figcaption></figure><figure><img src="../assets/cases/besmart/ai-final.webp" alt="После: финальный экран" loading="lazy"><figcaption><span class="l-ru">После: финальный экран</span><span class="l-en">After: the final screen</span></figcaption></figure></div></div></section>
+<section class="sec sec--rail reveal"><div class="sec__head"><span class="sec__num">08</span><h2><span class="l-ru">Решение: личный кабинет студента</span><span class="l-en">Solution: the student account</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Главная страница собрана как дашборд: новости школы, календарь занятий, активные курсы с прогрессом, ближайшие тесты, последние достижения. Курсы и достижения подтягиваются из Moodle, расписание и домашние задания из системы «Мой класс».</span><span class="l-en">The home page is a dashboard: school news, class calendar, active courses with progress, upcoming tests, latest achievements. Courses and achievements come from Moodle; schedule and homework come from Moy Klass.</span></p><ol class="num"><li><span class="l-ru">Новости школы и календарь занятий</span><span class="l-en">School news and class calendar</span></li><li><span class="l-ru">Активные курсы с прогрессом</span><span class="l-en">Active courses with progress</span></li><li><span class="l-ru">Ближайшие тесты</span><span class="l-en">Upcoming tests</span></li><li><span class="l-ru">Последние достижения</span><span class="l-en">Latest achievements</span></li></ol><p class="txt"><span class="l-ru">Остальные разделы кабинета: мои курсы, страница курса, достижения, тесты, результат теста и профиль студента.</span><span class="l-en">Other sections: my courses, course page, achievements, tests, test result and student profile.</span></p></div><div class="rail-box"><div class="rail-ctrl"><div><button class="rail-btn" type="button" data-dir="-1" aria-label="Назад">←</button><button class="rail-btn" type="button" data-dir="1" aria-label="Вперёд">→</button></div></div><div class="rail rail--desk" tabindex="0" aria-label="Экраны кабинета студента"><figure><img src="../assets/cases/besmart/d-home.webp" alt="Главная" loading="lazy"><figcaption><span class="l-ru">Главная</span><span class="l-en">Home</span></figcaption></figure><figure><img src="../assets/cases/besmart/d-courses.webp" alt="Мои курсы" loading="lazy"><figcaption><span class="l-ru">Мои курсы</span><span class="l-en">My courses</span></figcaption></figure><figure><img src="../assets/cases/besmart/d-course.webp" alt="Страница курса" loading="lazy"><figcaption><span class="l-ru">Страница курса</span><span class="l-en">Course page</span></figcaption></figure><figure><img src="../assets/cases/besmart/d-achievements.webp" alt="Достижения" loading="lazy"><figcaption><span class="l-ru">Достижения</span><span class="l-en">Achievements</span></figcaption></figure><figure><img src="../assets/cases/besmart/d-tests.webp" alt="Тесты" loading="lazy"><figcaption><span class="l-ru">Тесты</span><span class="l-en">Tests</span></figcaption></figure><figure><img src="../assets/cases/besmart/d-test-result.webp" alt="Результат теста" loading="lazy"><figcaption><span class="l-ru">Результат теста</span><span class="l-en">Test result</span></figcaption></figure><figure><img src="../assets/cases/besmart/d-profile.webp" alt="Профиль студента" loading="lazy"><figcaption><span class="l-ru">Профиль студента</span><span class="l-en">Student profile</span></figcaption></figure></div></div></section>
+<section class="sec sec--rail reveal"><div class="sec__head"><span class="sec__num">09</span><h2><span class="l-ru">Адаптив: мобильная версия</span><span class="l-en">Responsive: mobile version</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Все ключевые сценарии кабинета доступны со смартфона.</span><span class="l-en">All key account scenarios are available on a smartphone.</span></p></div><div class="rail-box"><div class="rail-ctrl"><div><button class="rail-btn" type="button" data-dir="-1" aria-label="Назад">←</button><button class="rail-btn" type="button" data-dir="1" aria-label="Вперёд">→</button></div></div><div class="rail rail--mob" tabindex="0" aria-label="Мобильные экраны"><figure><img src="../assets/cases/besmart/m-home.webp" alt="Главная" loading="lazy"><figcaption><span class="l-ru">Главная</span><span class="l-en">Home</span></figcaption></figure><figure><img src="../assets/cases/besmart/m-courses.webp" alt="Мои курсы" loading="lazy"><figcaption><span class="l-ru">Мои курсы</span><span class="l-en">My courses</span></figcaption></figure><figure><img src="../assets/cases/besmart/m-tests.webp" alt="Тесты" loading="lazy"><figcaption><span class="l-ru">Тесты</span><span class="l-en">Tests</span></figcaption></figure><figure><img src="../assets/cases/besmart/m-achievements.webp" alt="Достижения" loading="lazy"><figcaption><span class="l-ru">Достижения</span><span class="l-en">Achievements</span></figcaption></figure><figure><img src="../assets/cases/besmart/m-test-result.webp" alt="Результат теста" loading="lazy"><figcaption><span class="l-ru">Результат теста</span><span class="l-en">Test result</span></figcaption></figure><figure><img src="../assets/cases/besmart/m-lesson.webp" alt="Занятие" loading="lazy"><figcaption><span class="l-ru">Занятие</span><span class="l-en">Lesson</span></figcaption></figure></div></div></section>
+<section class="sec sec--rail reveal"><div class="sec__head"><span class="sec__num">10</span><h2><span class="l-ru">Решение: админ-панель</span><span class="l-en">Solution: the admin panel</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Админ-панель вошла в первый релиз с минимальным набором функций, необходимых школе для управления продуктом: список пользователей с поиском и фильтрами по статусу, роли и дате регистрации, журнал синхронизаций по API с Moodle и «Мой класс», управление баннерами на главной странице кабинета.</span><span class="l-en">The admin panel shipped in the first release with the minimal toolset the school needed to run the product: a user list with search and filters by status, role and sign-up date, an API sync log for Moodle and Moy Klass, and banner management for the account home page.</span></p></div><div class="rail-box"><div class="rail-ctrl"><div><button class="rail-btn" type="button" data-dir="-1" aria-label="Назад">←</button><button class="rail-btn" type="button" data-dir="1" aria-label="Вперёд">→</button></div></div><div class="rail rail--desk" tabindex="0" aria-label="Экраны админ-панели"><figure><img src="../assets/cases/besmart/admin-users.webp" alt="Список пользователей" loading="lazy"><figcaption><span class="l-ru">Список пользователей</span><span class="l-en">User list</span></figcaption></figure><figure><img src="../assets/cases/besmart/admin-user.webp" alt="Карточка пользователя" loading="lazy"><figcaption><span class="l-ru">Карточка пользователя</span><span class="l-en">User profile</span></figcaption></figure><figure><img src="../assets/cases/besmart/admin-sync.webp" alt="Синхронизация с Moodle" loading="lazy"><figcaption><span class="l-ru">Синхронизация с Moodle</span><span class="l-en">Moodle sync</span></figcaption></figure></div></div></section>
+<section class="sec reveal"><div class="sec__head"><span class="sec__num">11</span><h2><span class="l-ru">UX-тестирование перед запуском</span><span class="l-en">UX testing before launch</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Заказчица приняла решение отказаться от UX-исследований до разработки для экономии времени и денег. Однако я предложила протестировать личный кабинет на сотрудниках школы перед запуском. Мы смогли сделать это быстро и без дополнительных трат. Найденные недочёты дорабатывались в следующих итерациях уже после запуска.</span><span class="l-en">The client decided to skip UX research before development to save time and money. However, I proposed testing the account with school staff before launch. We did it quickly and at no extra cost. The issues we found were fixed in the following iterations after launch.</span></p><div class="cards"><div class="card stat"><b>1</b><p><span class="l-ru">Предложила тест на сотрудниках школы перед запуском</span><span class="l-en">Proposed testing with school staff before launch</span></p></div><div class="card stat"><b>2</b><p><span class="l-ru">Провели быстро и без дополнительных трат</span><span class="l-en">Ran it quickly and at no extra cost</span></p></div><div class="card stat"><b>3</b><p><span class="l-ru">Недочёты доработаны в следующих итерациях после запуска</span><span class="l-en">Issues fixed in the following iterations after launch</span></p></div></div></div></section>
+<section class="sec reveal"><div class="sec__head"><span class="sec__num">12</span><h2><span class="l-ru">Результат</span><span class="l-en">Result</span></h2></div><div class="sec__body"><p class="txt" style="color:var(--text-primary);font-weight:600"><span class="l-ru">Личный кабинет успешно работает для студентов школы.</span><span class="l-en">The student account is running successfully for the school’s students.</span></p><div class="cards"><div class="card stat"><b>1</b><p><span class="l-ru">Заказчица подписала договор на разработку по итогам одной презентации-питча</span><span class="l-en">The client signed the development contract after a single pitch</span></p></div><div class="card stat"><b><span class="l-ru">2 мес.</span><span class="l-en">2 mo.</span></b><p><span class="l-ru">Первый релиз, кабинет студента и админ-панель, запущен через 2 месяца после подписания договора</span><span class="l-en">The first release, student account and admin panel, launched 2 months after the contract was signed</span></p></div><div class="card stat"><b>2000+</b><p><span class="l-ru">За первый год работы (с конца августа 2025) личным кабинетом воспользовались более 2000 студентов</span><span class="l-en">In the first year (since late August 2025), more than 2,000 students used the account</span></p></div></div><p class="txt"><span class="l-ru">Продукт остаётся в активной разработке: новый функционал добавляется уже после завершения моего участия в проекте.</span><span class="l-en">The product remains in active development: new features are being added after my part in the project ended.</span></p></div></section>
+<section class="sec reveal"><div class="sec__head"><span class="sec__num">13</span><h2><span class="l-ru">Рефлексия</span><span class="l-en">Reflection</span></h2></div><div class="sec__body"><div class="result"><span class="l-ru">Заказчику нужно не объяснение, а наглядность.</span><span class="l-en">Clients need to see, not to be told.</span></div><div class="cards cards--stack"><div class="card"><img class="ico" src="../assets/cases/besmart/icon-clarity.svg" alt="" width="52" height="52"><h3 class="acc"><span class="l-ru">Наглядность</span><span class="l-en">Show, don’t tell</span></h3><p><span class="l-ru">Работа над этим проектом закрепила подход, который я с тех пор сознательно применяю: заказчику нужно не объяснение, а наглядность.</span><span class="l-en">This project cemented an approach I have used deliberately ever since: clients need to see, not to be told.</span></p><p><span class="l-ru">Абстрактный разговор о том, что «было бы неплохо», не двигает проект с места, а готовый прототип, который можно увидеть и потрогать, закрывает сделку за одну встречу.</span><span class="l-en">Abstract talk about what “would be nice” does not move a project forward, while a working prototype you can see and touch closes the deal in one meeting.</span></p></div><div class="card"><img class="ico" src="../assets/cases/besmart/icon-business.svg" alt="" width="52" height="52"><h3 class="acc"><span class="l-ru">Язык бизнеса</span><span class="l-en">The language of business</span></h3><p><span class="l-ru">Ещё один вывод: с заказчиком нужно говорить на языке бизнеса.</span><span class="l-en">Another takeaway: speak to the client in the language of business.</span></p><p><span class="l-ru">Технические встречи, которые вела команда разработки, часто не давали результата: заказчик терялся в терминах.</span><span class="l-en">Technical meetings run by the development team often led nowhere: the client got lost in the jargon.</span></p><p><span class="l-ru">Когда я перевела те же решения на язык бизнес-выгод (экономия времени, дополнительный доход, лояльность, узнаваемость бренда), заказчик сразу увидел ценность и принял решение.</span><span class="l-en">When I translated the same solutions into business benefits (time saved, extra revenue, loyalty, brand awareness), the client immediately saw the value and made a decision.</span></p></div><div class="card"><img class="ico" src="../assets/cases/besmart/icon-product.svg" alt="" width="52" height="52"><h3 class="acc"><span class="l-ru">Продукт целиком</span><span class="l-en">The whole product</span></h3><p><span class="l-ru">В команде без отдельного продакт-менеджера, бизнес-аналитика и UX-исследователя эти роли пришлось закрывать самой.</span><span class="l-en">With no dedicated product manager, business analyst or UX researcher on the team, I had to cover these roles myself.</span></p><p><span class="l-ru">Это оказалось не ограничением, а тем, что сформировало мой сегодняшний подход: вести продукт целиком, от сбора требований и сметы до финального релиза, а не только отвечать за дизайн-макеты.</span><span class="l-en">It turned out to be not a limitation but what shaped my approach today: owning the whole product, from requirements and estimates to the final release, not just the design mockups.</span></p></div></div></div></section>
+</div>
+
+</main>
+
+<nav class="casebar" aria-label="Case navigation">
+  <div class="container casebar__inner">
+    <a class="casebar__prev" aria-label="Предыдущий кейс" href="mentorium.html"><i>←</i><span class="l-ru">Предыдущий кейс</span><span class="l-en">Previous case</span></a>
+    <a class="casebar__all" href="../index.html#work"><span class="l-ru">Все кейсы</span><span class="l-en">All cases</span></a>
+    <a class="casebar__next" aria-label="Следующий кейс" href="tours.html"><span class="l-ru">Следующий кейс</span><span class="l-en">Next case</span><i>→</i></a>
+  </div>
+</nav>
+<footer class="footer"><div class="container"><span>© 2026 <span class="l-ru">Юлия Матовкина</span><span class="l-en">Julia Matovkina</span></span><span>Remote</span></div></footer>
+
+<script>
+/* Типограф: неразрывный пробел после коротких слов */
+(function(){
+  const re=/(^|[\s(«])([а-яёА-ЯЁa-zA-Z]{1,3})\s(?=\S)/g;
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    acceptNode:n=>/^(SCRIPT|STYLE|CODE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n; while(n=w.nextNode()){ n.nodeValue=n.nodeValue.replace(re,'$1$2 ').replace(re,'$1$2 '); }
+})();
+
+/* Переключатель языка, общий с главной (localStorage 'lang') */
+function applyTitle(){ const l=document.documentElement.lang; document.title=document.body.dataset['title'+(l==='en'?'En':'Ru')]; }
+applyTitle();
+document.getElementById('langBtn').addEventListener('click',()=>{
+  const l=document.documentElement.lang==='en'?'ru':'en';
+  document.documentElement.lang=l;
+  try{localStorage.setItem('lang',l)}catch(e){}
+  try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
+  applyTitle();
+});
+
+/* Появление разделов при скролле */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+
+/* Карусели экранов: точки = страницы прокрутки, кнопки листают на страницу */
+document.querySelectorAll('.rail-box').forEach(box=>{
+  const r=box.querySelector('.rail'),[prev,next]=box.querySelectorAll('.rail-btn');
+  const figs=[...r.querySelectorAll('figure')],dots=document.createElement('div');
+  dots.className='rail-dots';box.appendChild(dots);
+  let pos=[0];
+  const gap=()=>parseFloat(getComputedStyle(r).columnGap||20)||20;
+  const slide=()=>figs.length>1?figs[1].offsetLeft-figs[0].offsetLeft:r.clientWidth;
+  /* Позиции страниц: на странице помещается столько экранов, сколько видно целиком */
+  function layout(){
+    const s=slide(),max=Math.max(0,r.scrollWidth-r.clientWidth);
+    const pad=parseFloat(getComputedStyle(r).paddingLeft)||0;
+    const vis=Math.max(1,Math.floor((r.clientWidth-pad+gap())/s));
+    pos=[];for(let x=0;x<max-4;x+=vis*s)pos.push(Math.round(x));
+    if(pos.length&&max-pos[pos.length-1]<s*0.3)pos.pop();pos.push(max);
+    dots.hidden=pos.length<2;
+    const lang=document.documentElement.lang==='en'?'Page ':'Страница ';
+    dots.innerHTML='';
+    pos.forEach((p,i)=>{const d=document.createElement('button');d.type='button';d.className='rail-dot';d.setAttribute('aria-label',lang+(i+1));
+      d.addEventListener('click',()=>r.scrollTo({left:pos[i],behavior:'smooth'}));dots.appendChild(d)});
+    upd();
+  }
+  const cur=()=>{let k=0,best=1e9;pos.forEach((p,i)=>{const d=Math.abs(p-r.scrollLeft);if(d<best){best=d;k=i}});return k};
+  function upd(){
+    const k=cur();
+    prev.disabled=k===0;next.disabled=k===pos.length-1;
+    [...dots.children].forEach((d,i)=>{d.classList.toggle('is-on',i===k);d.setAttribute('aria-current',i===k?'true':'false')});
+  }
+  const go=n=>{const k=Math.min(pos.length-1,Math.max(0,cur()+n));r.scrollTo({left:pos[k],behavior:'smooth'})};
+  box.querySelectorAll('.rail-btn').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.dir)));
+  r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}});
+  r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',layout);
+  document.getElementById('langBtn').addEventListener('click',()=>setTimeout(layout,0));
+  addEventListener('load',layout);layout();
+});
+</script>
+</body>
+</html>

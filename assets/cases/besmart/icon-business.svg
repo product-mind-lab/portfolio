@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="business growth icon" clip-path="url(#clip0_0_11)">
+<path id="Vector" d="M50 100C77.6142 100 100 77.6142 100 50C100 22.3858 77.6142 0 50 0C22.3858 0 0 22.3858 0 50C0 77.6142 22.3858 100 50 100Z" fill="#E1F7FF"/>
+<g id="business growth icon details">
+<path id="Vector_2" d="M31.25 31.25H68.75C69.6824 31.25 70.5766 31.6204 71.2359 32.2797C71.8952 32.939 72.2656 33.8332 72.2656 34.7656V57.0312C72.2656 57.9637 71.8952 58.8579 71.2359 59.5172C70.5766 60.1765 69.6824 60.5469 68.75 60.5469H47.6562L38.2812 69.9219V60.5469H31.25C30.3176 60.5469 29.4234 60.1765 28.7641 59.5172C28.1048 58.8579 27.7344 57.9637 27.7344 57.0312V34.7656C27.7344 33.8332 28.1048 32.939 28.7641 32.2797C29.4234 31.6204 30.3176 31.25 31.25 31.25Z" fill="white" stroke-width="3.75" stroke-linecap="round" stroke-linejoin="round" stroke="#00798A"/>
+<path id="Vector_3" d="M37.1094 51.1722L45.3125 42.9691L51.875 49.2972L62.1875 38.9847" stroke-width="3.75" stroke-linecap="round" stroke-linejoin="round" stroke="#F17E01"/>
+<path id="Vector_4" d="M55.1562 38.9847H62.1875V46.0159" stroke-width="3.75" stroke-linecap="round" stroke-linejoin="round" stroke="#F17E01"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_11">
+<rect width="100" height="100" fill="white"/>
+</clipPath>
+</defs>
+</svg>

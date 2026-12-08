@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Юлия Матовкина – UX/UI-дизайнер</title>
+<script>
+(function(){var l=new URLSearchParams(location.search).get('lang');
+if(l){try{localStorage.setItem('lang',l==='en'?'en':'ru')}catch(e){}}
+if(!l){try{l=localStorage.getItem('lang')}catch(e){}}
+document.documentElement.lang=l==='en'?'en':'ru';})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --text:#1d1d1f;
+    --muted:#6e6e73;
+    --blue:#0071e3;
+    --blue-text:#0066cc;
+    --canvas:#f5f5f7;
+    --white:#fff;
+    --font:"Manrope",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#fff;color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  html[lang=en] .l-ru,html[lang=ru] .l-en{display:none!important}
+  .lang{font-weight:600;min-width:28px}
+
+  .nav{
+    position:sticky;top:0;z-index:20;
+    height:48px;display:flex;align-items:center;justify-content:space-between;
+    padding:0 22px;
+    background:rgba(251,251,253,.86);
+    backdrop-filter:saturate(180%) blur(20px);
+    border-bottom:1px solid rgba(0,0,0,.08);
+    font-size:12px;
+  }
+  .nav a,.nav button{color:rgba(0,0,0,.8)}
+  .nav__links{display:flex;gap:28px}
+  .nav a:hover,.nav button:hover{color:var(--blue-text)}
+
+  .stage{display:grid;gap:12px;padding:12px;background:#fff}
+
+  .tile{
+    background:var(--canvas);
+    border-radius:18px;
+    overflow:hidden;
+    text-align:center;
+    padding:64px 24px 0;
+  }
+  .tile h2,.hero h1{
+    margin:0;
+    font-weight:600;
+    letter-spacing:-.02em;
+    line-height:1.05;
+  }
+  .hero h1{font-size:clamp(48px,6vw,80px)}
+  .tile h2{font-size:clamp(40px,4.6vw,56px)}
+  .sub{
+    margin:12px auto 0;
+    max-width:none;
+    font-size:21px;
+    line-height:1.3;
+    font-weight:500;
+    letter-spacing:-.02em;
+    white-space:nowrap;
+  }
+  .actions{display:flex;justify-content:center;gap:14px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:28px;height:36px;padding:0 16px;
+    border-radius:980px;font-size:17px;
+  }
+  .btn--fill{background:var(--blue);color:#fff}
+  .btn--fill:hover{background:#0077ed}
+  .btn--line{color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+  .btn--line:hover{background:rgba(0,113,227,.06)}
+  .hero{padding:78px 24px 72px}
+
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
+  a.tile{
+    display:flex;flex-direction:column;align-items:center;
+    min-width:0;padding:48px 24px 0;
+  }
+  a.tile.feature{padding-top:72px}
+  a.tile .btn{margin-top:28px}
+  a.tile:hover .btn--line{background:rgba(0,113,227,.06)}
+  .case{
+    padding:32px 16px 0;
+    min-height:0;
+  }
+  .case h2{font-size:32px;font-weight:700}
+  .case .sub{font-size:16px;font-weight:500;margin-top:4px}
+  .case .btn{height:32px;margin-top:18px;padding:0 14px;font-size:14px;font-weight:600}
+  .devices{
+    display:flex;justify-content:center;align-items:flex-end;gap:18px;
+    margin-top:40px;
+  }
+  .devices img{width:168px;height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.12))}
+  .pair .devices{gap:12px}
+  .pair .devices img{width:112px;height:230px;object-fit:cover;object-position:top center;border-radius:18px;background:#fff}
+  .devices--mix{align-items:flex-end}
+  .devices--mix .desk{width:min(58%,280px);height:200px;border-radius:12px}
+  .tile .sub{white-space:normal;max-width:28em}
+  .hero .sub{white-space:nowrap;max-width:none}
+  .quiet .sub{white-space:normal;max-width:36em}
+  .more{margin-top:14px;color:var(--blue);font-size:17px;font-weight:400}
+  a.tile:hover .more{text-decoration:underline}
+  .shot{width:100%;margin-top:32px}
+  .shot img{width:100%;height:auto}
+  .phone{
+    width:128px;padding:7px;border-radius:28px;background:#1d1d1f;
+    box-shadow:0 18px 40px rgba(0,0,0,.16);
+    flex:none;
+  }
+  .phone img{
+    width:100%;height:240px;object-fit:cover;object-position:top center;
+    border-radius:21px;background:#fff;
+  }
+  .window{
+    width:min(520px,86%);
+    margin:40px auto 0;
+    border-radius:14px;overflow:hidden;background:#fff;
+    box-shadow:0 18px 40px rgba(0,0,0,.14);
+    border:1px solid rgba(0,0,0,.08);
+  }
+  .window img{width:100%;height:230px;object-fit:cover;object-position:top center}
+  .tile[hidden],.case[hidden]{display:none}
+
+  .filters{display:flex;justify-content:center;gap:22px;padding:8px 0 4px;font-size:14px}
+  .filters button{color:var(--muted)}
+  .filters button[aria-pressed="true"]{color:var(--text);font-weight:600}
+  .filters button:hover{color:var(--blue-text)}
+
+  .quiet{background:#fff;border-radius:18px;padding:80px 24px 72px;text-align:center}
+  .quiet h2{font-size:clamp(40px,5vw,64px);letter-spacing:-.025em;margin:0;font-weight:600}
+  .quiet .sub{color:var(--muted);max-width:34em;line-height:1.4}
+  .list{
+    width:min(860px,100%);
+    margin:40px auto 0;
+    text-align:left;
+  }
+  .list > div{
+    display:grid;grid-template-columns:140px 1fr;
+    gap:16px;align-items:baseline;
+    padding:22px 0;
+    border-top:1px solid #d2d2d7;
+    font-size:21px;letter-spacing:-.015em;
+  }
+  .list small{color:var(--muted);font-size:14px}
+  .list > div > div > span{display:block;margin-top:6px;color:var(--muted);font-size:17px;line-height:1.35}
+
+  .split{
+    display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;
+    width:min(860px,calc(100% - 48px));
+    margin:0 auto;padding:100px 0;
+    text-align:left;
+  }
+  .portrait{
+    width:64px;height:64px;margin-top:6px;border-radius:50%;overflow:hidden;background:var(--canvas);
+  }
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+  .split h2{margin:0;font-size:clamp(40px,4vw,56px);letter-spacing:-.025em;font-weight:600;line-height:1.05}
+  .split p{font-size:21px;line-height:1.4;letter-spacing:-.015em;margin:18px 0 0}
+  .jobs{margin-top:32px}
+  .jobs div{padding:18px 0;border-top:1px solid #d2d2d7}
+  .jobs strong,.jobs .job{display:block;font-size:19px;font-weight:600;color:var(--text);line-height:1.35}
+  .jobs strong span,.jobs .job span{font:inherit;color:inherit}
+  .jobs .job{margin-top:6px}
+
+  .closer{padding:72px 24px 64px}
+  .closer h2{font-size:clamp(26px,2.6vw,34px);margin:0;letter-spacing:-.02em;font-weight:600;line-height:1.15}
+  .fine{margin-top:28px;color:var(--muted);font-size:14px}
+  .fine a{color:var(--blue-text)}
+  .fine a:hover{text-decoration:underline}
+
+  footer{
+    padding:18px 22px 28px;color:var(--muted);font-size:12px;
+    display:flex;justify-content:space-between;
+    border-top:1px solid #d2d2d7;margin:0 22px;
+  }
+  .note{margin:0;padding:18px 22px 0;color:var(--muted);font-size:12px;text-align:center}
+
+  @media (max-width:800px){
+    .pair,.list > div{grid-template-columns:1fr}
+    .split{grid-template-columns:auto 1fr;width:min(100% - 32px,860px)}
+    .nav{padding:0 12px}
+    .nav__links{gap:12px}
+    .hero .sub{white-space:normal}
+    .devices{gap:10px}
+    .devices img{width:28vw}
+    .pair .devices img{width:26vw;height:46vw}
+    .split{padding:64px 0}
+    .portrait{width:56px;height:56px}
+  }
+</style>
+</head>
+<body data-title-ru="Юлия Матовкина – UX/UI-дизайнер" data-title-en="Julia Matovkina – UX/UI Designer">
+<nav class="nav">
+  <a href="#top"><span class="l-ru">Юлия Матовкина</span><span class="l-en">Julia Matovkina</span></a>
+  <div class="nav__links">
+    <a href="#work"><span class="l-ru">Кейсы</span><span class="l-en">Cases</span></a>
+    <a href="#about"><span class="l-ru">Обо мне</span><span class="l-en">About</span></a>
+    <a href="#contact"><span class="l-ru">Контакты</span><span class="l-en">Contact</span></a>
+    <button class="lang" id="langBtn" type="button"><span class="l-ru">EN</span><span class="l-en">RU</span></button>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="stage">
+    <section class="tile hero">
+      <h1><span class="l-ru">Юлия Матовкина</span><span class="l-en">Julia Matovkina</span></h1>
+      <p class="sub"><span class="l-ru">Продуктовый дизайнер. Сложные продукты — понятные интерфейсы.</span><span class="l-en">Product designer. Complex products, clear interfaces.</span></p>
+      <div class="actions">
+        <a class="btn btn--fill" href="#work"><span class="l-ru">Смотреть кейсы</span><span class="l-en">See the work</span></a>
+        <a class="btn btn--line" href="#contact"><span class="l-ru">Связаться</span><span class="l-en">Get in touch</span></a>
+      </div>
+    </section>
+
+    <section class="quiet">
+      <h2><span class="l-ru">Ипотека. США.</span><span class="l-en">Mortgage. USA.</span></h2>
+      <p class="sub"><span class="l-ru">Семь продуктов под NDA. Детально о своем вкладе смогу рассказать на собеседовании.</span><span class="l-en">Seven products under NDA. I can talk through my contribution in detail in an interview.</span></p>
+      <div class="list">
+        <div><small>B2C</small><div><b>Borrower Platform</b><span><span class="l-ru">Приложение для заемщиков</span><span class="l-en">An app for borrowers</span></span><span><span class="l-ru">Упрощённый сценарий оплаты</span><span class="l-en">A simpler payment flow</span></span></div></div>
+        <div><small>B2E</small><div><b>EDMS</b><span><span class="l-ru">Веду продукт, 4 UX-исследования</span><span class="l-en">Leading the product, 4 UX studies</span></span></div></div>
+        <div><small>B2E</small><div><b>Docs and Forms</b><span><span class="l-ru">Автозаполнение и eSign, с нуля</span><span class="l-en">Autofill and eSign, from scratch</span></span></div></div>
+        <div><small>B2B</small><div><b>AI Mortgage Chat</b><span><span class="l-ru">Редизайн и новый UI-кит</span><span class="l-en">Redesign and a new UI kit</span></span></div></div>
+        <div><small>B2E</small><div><b>Servicing Platform</b><span><span class="l-ru">Анализ и дизайн с нуля</span><span class="l-en">Analysis and design from scratch</span></span></div></div>
+        <div><small>B2B</small><div><b>AI Loan Platform</b><span><span class="l-ru">Новые функции и редизайн главной</span><span class="l-en">New features and a home-screen redesign</span></span></div></div>
+      </div>
+    </section>
+
+    <a class="tile feature" id="work" href="cases/pignus.html" data-cat="fintech">
+      <h2>Pignus</h2>
+      <p class="sub"><span class="l-ru">470+ отделений, оценка за секунды.</span><span class="l-en">470+ branches, appraisal in seconds.</span></p>
+      <span class="btn btn--line"><span class="l-ru">Смотреть кейс</span><span class="l-en">View case</span></span>
+      <div class="devices">
+        <img src="assets/cases/pignus/ui/price.png" alt="Оценка нейросетью" data-alt-en="Neural-network appraisal">
+        <img src="assets/cases/pignus/ui/list.png" alt="Список заявок" data-alt-en="Request list">
+        <img src="assets/cases/pignus/ui/accepted.png" alt="Залог принят" data-alt-en="Pledge accepted">
+      </div>
+    </a>
+
+    <div class="pair">
+      <a class="tile" href="cases/mentorium.html" data-cat="edtech">
+        <h2>Mentorium</h2>
+        <p class="sub"><span class="l-ru">MVP запущен в Telegram.</span><span class="l-en">MVP launched in Telegram.</span></p>
+        <span class="btn btn--line"><span class="l-ru">Смотреть кейс</span><span class="l-en">View case</span></span>
+        <div class="devices">
+          <img src="assets/cases/mentorium/s-mentor.webp" alt="Профиль ментора" data-alt-en="Mentor profile">
+          <img src="assets/cases/mentorium/s-mentors.webp" alt="Выбор ментора" data-alt-en="Choose a mentor">
+          <img src="assets/cases/mentorium/s-results.webp" alt="Результаты теста" data-alt-en="Test results">
+        </div>
+      </a>
+      <a class="tile" href="cases/besmart.html" data-cat="edtech">
+        <h2>BeSmart</h2>
+        <p class="sub"><span class="l-ru">Релиз за 2 месяца. 2000+ студентов за год.</span><span class="l-en">Shipped in 2 months. 2,000+ students in a year.</span></p>
+        <span class="btn btn--line"><span class="l-ru">Смотреть кейс</span><span class="l-en">View case</span></span>
+        <div class="devices">
+          <img src="assets/cases/besmart/m-home.webp" alt="Главная кабинета" data-alt-en="Account home">
+          <img src="assets/cases/besmart/m-courses.webp" alt="Мои курсы" data-alt-en="My courses">
+          <img src="assets/cases/besmart/m-achievements.webp" alt="Достижения" data-alt-en="Achievements">
+        </div>
+      </a>
+    </div>
+
+    <div class="pair">
+      <a class="tile" href="cases/tours.html" data-cat="landing">
+        <h2><span class="l-ru">Огонёк</span><span class="l-en">Ogonyok</span></h2>
+        <p class="sub"><span class="l-ru">Сайт авторских туров. Десктоп и мобайл.</span><span class="l-en">A site for signature tours. Desktop and mobile.</span></p>
+        <span class="btn btn--line"><span class="l-ru">Смотреть кейс</span><span class="l-en">View case</span></span>
+        <div class="devices">
+          <img src="assets/cases/tours/m-home.webp" alt="Главная" data-alt-en="Home">
+          <img src="assets/cases/tours/m-catalog.webp" alt="Каталог" data-alt-en="Catalog">
+          <img src="assets/cases/tours/m-tour.webp" alt="Страница тура" data-alt-en="Tour page">
+        </div>
+      </a>
+      <a class="tile" href="cases/smartcity.html" data-cat="landing">
+        <h2>SmartCity</h2>
+        <p class="sub"><span class="l-ru">Лендинг для инвесторов.</span><span class="l-en">A landing page for investors.</span></p>
+        <span class="btn btn--line"><span class="l-ru">Смотреть кейс</span><span class="l-en">View case</span></span>
+        <div class="devices devices--mix">
+          <img class="desk" src="assets/cases/smartcity/desktop.webp" alt="Десктоп" data-alt-en="Desktop">
+          <img src="assets/cases/smartcity/mobile.webp" alt="Мобайл" data-alt-en="Mobile">
+        </div>
+      </a>
+    </div>
+
+    <a class="tile" href="cases/vivi.html" data-cat="landing" hidden>
+      <h2>Vivi</h2>
+      <p class="sub"><span class="l-ru">Сервис доставки в Нью-Йорке. Лендинг и UI-кит.</span><span class="l-en">A delivery service in New York. Landing page and UI kit.</span></p>
+      <span class="btn btn--line"><span class="l-ru">Смотреть кейс</span><span class="l-en">View case</span></span>
+      <div class="shot"><img src="assets/cases/vivi/cover-card.webp" alt="Vivi"></div>
+    </a>
+
+  </div>
+
+  <section class="split" id="about">
+    <div class="portrait"><img src="assets/avatar.jpg" alt="Юлия Матовкина" data-alt-en="Julia Matovkina"></div>
+    <div>
+      <h2><span class="l-ru">Сложные B2B-системы и финтех.</span><span class="l-en">Complex B2B systems and fintech.</span></h2>
+      <p><span class="l-ru">Проектирую продукты для брокеров, сотрудников и заёмщиков. Исследование, анализ и запуск беру на себя, когда команде это нужно.</span><span class="l-en">I design products for brokers, employees, and borrowers. I take on research, analysis, and launch when the team needs it.</span></p>
+      <div class="jobs">
+        <div><strong><span class="l-ru">2025 — сейчас · Ипотечный финтех, США</span><span class="l-en">2025 — now · Mortgage fintech, USA</span></strong><span class="job"><span class="l-ru">Продуктовый дизайнер. 7 продуктов под NDA.</span><span class="l-en">Product designer. 7 products under NDA.</span></span></div>
+        <div><strong><span class="l-ru">2023 — 2025 · GeekChain, РФ</span><span class="l-en">2023 — 2025 · GeekChain, Russia</span></strong><span class="job"><span class="l-ru">Дизайн, анализ и PM. 10+ продуктов.</span><span class="l-en">Design, analysis, and PM. 10+ products.</span></span></div>
+        <div><strong><span class="l-ru">2023 · We Invest, США</span><span class="l-en">2023 · We Invest, USA</span></strong><span class="job"><span class="l-ru">5 лендингов для pre-seed стартапов.</span><span class="l-en">5 landing pages for pre-seed startups.</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tile closer" id="contact">
+    <h2><span class="l-ru">Ищу remote-команду для сотрудничества.</span><span class="l-en">Looking for a remote team to work with.</span></h2>
+    <div class="actions">
+      <a class="btn btn--fill" id="mailLink" href="mailto:matovkina@yandex.ru"><span class="l-ru">Написать</span><span class="l-en">Email me</span></a>
+      <a class="btn btn--line" href="https://t.me/julia_teleg" target="_blank" rel="noopener">Telegram</a>
+    </div>
+    <p class="fine"><a href="assets/cv.pdf" download><span class="l-ru">Резюме, PDF</span><span class="l-en">CV, PDF</span></a> · <a href="https://www.linkedin.com/in/matovkina/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.behance.net/productmind" target="_blank" rel="noopener">Behance</a></p>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 <span class="l-ru">Юлия Матовкина</span><span class="l-en">Julia Matovkina</span></span>
+  <span>Remote</span>
+</footer>
+
+<script>
+  function applyLang(){
+    const l=document.documentElement.lang;
+    document.title=document.body.dataset[l==="en"?"titleEn":"titleRu"];
+    document.querySelectorAll("[data-alt-en]").forEach(img=>{
+      if(!img.dataset.altRu) img.dataset.altRu=img.getAttribute("alt")||"";
+      img.alt=l==="en"?img.dataset.altEn:img.dataset.altRu;
+    });
+    const langBtn=document.getElementById("langBtn");
+    if(langBtn) langBtn.setAttribute("aria-label", l==="en"?"Переключить на русский":"Switch to English");
+    const mail=document.getElementById("mailLink");
+    if(mail) mail.href=l==="en"?"mailto:matovkina@gmail.com":"mailto:matovkina@yandex.ru";
+  }
+  applyLang();
+  document.getElementById("langBtn").addEventListener("click",()=>{
+    const l=document.documentElement.lang==="en"?"ru":"en";
+    document.documentElement.lang=l;
+    try{localStorage.setItem("lang",l)}catch(e){}
+    try{const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}
+    applyLang();
+  });
+
+</script>
+</body>
+</html>
