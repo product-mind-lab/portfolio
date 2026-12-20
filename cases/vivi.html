@@ -1,273 +1,1439 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vivi: лендинг сервиса доставки в Нью-Йорке – Юлия Матовкина</title>
-<meta name="description" content="Лендинг сервиса курьерской доставки в Нью-Йорке: привлечь первых пользователей и рассказать клиентам и инвесторам, как работает сервис.">
-<script>
-/* Язык выбирается до отрисовки, чтобы не было мигания */
-(function(){var l=new URLSearchParams(location.search).get('lang');
-if(l){try{localStorage.setItem('lang',l==='en'?'en':'ru')}catch(e){}}
-if(!l){try{l=localStorage.getItem('lang')}catch(e){}}
-document.documentElement.lang=l==='en'?'en':'ru';document.documentElement.classList.add('js');})();
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--case-accent:#F472B6;--case-accent-2:#BE185D}
-/* ТОКЕНЫ: те же, что на главной */
-:root{
-  --navy-950:#ffffff;--navy-900:#f5f5f7;--navy-800:#f5f5f7;--navy-700:#e8e8ed;--navy-600:#d2d2d7;
-  --text-primary:#1d1d1f;--text-secondary:#6e6e73;--text-muted:#86868b;
-  --accent:#0071e3;--border:rgba(0,0,0,.1);--surface:#ffffff;
-  --font:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  --container:1120px;--radius-m:16px;--radius-l:24px;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--font);font-size:16px;line-height:1.6;color:var(--text-primary);background:var(--navy-950);-webkit-font-smoothing:antialiased}
-h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
-p,li,dd{text-wrap:pretty}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vivi: лендинг сервиса доставки в Нью-Йорке – Юлия Матовкина</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <meta
+      name="description"
+      content="Лендинг сервиса курьерской доставки в Нью-Йорке: привлечь первых пользователей и рассказать клиентам и инвесторам, как работает сервис."
+    />
+    <script>
+      /* Язык выбирается до отрисовки, чтобы не было мигания */
+      (function () {
+        var l = new URLSearchParams(location.search).get("lang");
+        if (l) {
+          try {
+            localStorage.setItem("lang", l === "en" ? "en" : "ru");
+          } catch (e) {}
+        }
+        if (!l) {
+          try {
+            l = localStorage.getItem("lang");
+          } catch (e) {}
+        }
+        document.documentElement.lang = l === "en" ? "en" : "ru";
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --case-accent: #f472b6;
+        --case-accent-2: #be185d;
+      }
+      /* ТОКЕНЫ: те же, что на главной */
+      :root {
+        --navy-950: #ffffff;
+        --navy-900: #f5f5f7;
+        --navy-800: #f5f5f7;
+        --navy-700: #e8e8ed;
+        --navy-600: #d2d2d7;
+        --text-primary: #1d1d1f;
+        --text-secondary: #6e6e73;
+        --text-muted: #86868b;
+        --accent: #0071e3;
+        --border: rgba(0, 0, 0, 0.1);
+        --surface: #ffffff;
+        --font: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        --container: 1120px;
+        --radius-m: 16px;
+        --radius-l: 24px;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-primary);
+        background: var(--navy-950);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      p,
+      li,
+      dd {
+        text-wrap: pretty;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      .container {
+        width: 100%;
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
 
-/* Языки */
-html[lang=en] .l-ru,html[lang=ru] .l-en{display:none!important}
+      /* Языки */
+      html[lang="en"] .l-ru,
+      html[lang="ru"] .l-en {
+        display: none !important;
+      }
 
-/* Шапка */
-.header{position:sticky;top:0;z-index:50;background:rgba(251,251,253,.86);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border)}
-.header__inner{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-.logo{font-weight:700;font-size:18px;white-space:nowrap;line-height:1.2}
-.logo small{display:block;font-size:13px;font-weight:400;color:var(--text-secondary);margin-top:2px}
-.brand{display:flex;align-items:center;gap:12px}
-.avatar{flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--navy-600),#4f7dff);border:1px solid var(--border)}
-.header__actions{display:flex;align-items:center;gap:10px}
-.back{display:inline-flex;align-items:center;height:44px;font-size:15px;color:var(--text-secondary);padding:0 16px;border-radius:999px;border:1px solid var(--border);white-space:nowrap}
-.back:hover{color:var(--text-primary);border-color:var(--text-secondary)}
-.lang{font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-width:44px;height:44px;padding:0 12px;border-radius:999px;background:transparent;color:var(--text-secondary);border:1px solid transparent;transition:.2s}
-.lang:hover{background:var(--navy-800);border-color:var(--border);color:var(--text-primary)}
+      /* Шапка */
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(251, 251, 253, 0.86);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border-bottom: 1px solid var(--border);
+      }
+      .header__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 72px;
+        gap: 16px;
+      }
+      .logo {
+        font-weight: 700;
+        font-size: 18px;
+        white-space: nowrap;
+        line-height: 1.2;
+      }
+      .logo small {
+        display: block;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--text-secondary);
+        margin-top: 2px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .avatar {
+        flex: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: linear-gradient(135deg, var(--navy-600), #4f7dff);
+        border: 1px solid var(--border);
+      }
+      .header__actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        height: 44px;
+        font-size: 15px;
+        color: var(--text-secondary);
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      .back:hover {
+        color: var(--text-primary);
+        border-color: var(--text-secondary);
+      }
+      .lang {
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        min-width: 44px;
+        height: 44px;
+        padding: 0 12px;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text-secondary);
+        border: 1px solid transparent;
+        transition: 0.2s;
+      }
+      .lang:hover {
+        background: var(--navy-800);
+        border-color: var(--border);
+        color: var(--text-primary);
+      }
 
-/* Обложка */
-.cover{position:relative;padding:clamp(44px,5.5vw,80px) 0 28px;overflow:hidden}
-.cover::before{content:"";position:absolute;top:-30%;right:-15%;width:760px;height:760px;background:radial-gradient(circle,color-mix(in srgb,var(--case-accent) 22%,transparent),transparent 65%);pointer-events:none}
-.eyebrow{display:inline-block;font-size:14px;font-weight:500;color:var(--case-accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
-.cover h1{font-size:clamp(30px,3.8vw,50px);font-weight:700;max-width:860px;margin-bottom:16px;position:relative}
-.cover__desc{font-size:clamp(16px,1.25vw,18px);color:var(--text-secondary);max-width:680px;margin-bottom:32px}
-.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:28px}
-.meta dt{font-size:13px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
-.meta dd{font-size:15px;line-height:1.5}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:32px}
-.fact b{display:block;font-size:clamp(24px,2.2vw,32px);font-weight:700;letter-spacing:-.02em;color:var(--case-accent)}
-.fact>span{font-size:14px;color:var(--text-muted)}
+      /* Обложка */
+      .cover {
+        position: relative;
+        padding: clamp(44px, 5.5vw, 80px) 0 28px;
+        overflow: hidden;
+      }
+      .cover::before {
+        content: "";
+        position: absolute;
+        top: -30%;
+        right: -15%;
+        width: 760px;
+        height: 760px;
+        background: radial-gradient(
+          circle,
+          color-mix(in srgb, var(--case-accent) 22%, transparent),
+          transparent 65%
+        );
+        pointer-events: none;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--case-accent);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      .cover h1 {
+        font-size: clamp(30px, 3.8vw, 50px);
+        font-weight: 700;
+        max-width: 860px;
+        margin-bottom: 16px;
+        position: relative;
+      }
+      .cover__desc {
+        font-size: clamp(16px, 1.25vw, 18px);
+        color: var(--text-secondary);
+        max-width: 680px;
+        margin-bottom: 32px;
+      }
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        padding: 22px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 28px;
+      }
+      .meta dt {
+        font-size: 13px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+      }
+      .meta dd {
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+      .fact b {
+        display: block;
+        font-size: clamp(24px, 2.2vw, 32px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--case-accent);
+      }
+      .fact > span {
+        font-size: 14px;
+        color: var(--text-muted);
+      }
 
-/* Изображения. Положите файл по пути из подписи, заглушка исчезнет сама */
-.shot{position:relative;border-radius:var(--radius-l);overflow:hidden;background:linear-gradient(135deg,var(--navy-800),color-mix(in srgb,var(--case-accent-2) 45%,var(--navy-900)));border:1px solid var(--border);margin:8px 0 28px}
-.shot img{width:100%;height:auto}
-.shot img+.ph{display:none}
-.ph{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--text-secondary);font-size:15px;text-align:center;padding:24px}
-.ph code{font-size:12px;color:var(--text-muted);font-family:ui-monospace,Menlo,monospace}
-.shot--hero .ph{aspect-ratio:24/9}
-.shot--phones .ph{aspect-ratio:16/10}
+      /* Изображения. Положите файл по пути из подписи, заглушка исчезнет сама */
+      .shot {
+        position: relative;
+        border-radius: var(--radius-l);
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          var(--navy-800),
+          color-mix(in srgb, var(--case-accent-2) 45%, var(--navy-900))
+        );
+        border: 1px solid var(--border);
+        margin: 8px 0 28px;
+      }
+      .shot img {
+        width: 100%;
+        height: auto;
+      }
+      .shot img + .ph {
+        display: none;
+      }
+      .ph {
+        aspect-ratio: 16/9;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: var(--text-secondary);
+        font-size: 15px;
+        text-align: center;
+        padding: 24px;
+      }
+      .ph code {
+        font-size: 12px;
+        color: var(--text-muted);
+        font-family: ui-monospace, Menlo, monospace;
+      }
+      .shot--hero .ph {
+        aspect-ratio: 24/9;
+      }
+      .shot--phones .ph {
+        aspect-ratio: 16/10;
+      }
 
-/* Разделы */
-.sec{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:52px 0;border-top:1px solid var(--border)}
-.sec__head{position:sticky;top:96px;align-self:start}
-.sec__num{display:block;font-size:14px;color:var(--case-accent);margin-bottom:10px}
-.sec__head h2{font-size:clamp(22px,2vw,26px);font-weight:700}
-.sec__body{max-width:720px}
-.txt{color:var(--text-secondary);margin-bottom:18px}
-.list{list-style:none;display:grid;gap:12px;margin:4px 0 24px}
-.list li{position:relative;padding-left:28px;color:var(--text-secondary)}
-.list li::before{content:"";position:absolute;left:0;top:13px;width:14px;height:2px;background:var(--case-accent)}
-.result{margin-top:8px;padding:18px 22px;border-radius:var(--radius-m);background:color-mix(in srgb,var(--case-accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--case-accent) 35%,transparent);font-weight:500}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 24px}
-.card{padding:24px;border-radius:var(--radius-m);background:var(--navy-900);border:1px solid var(--border)}
-.card small{display:block;font-size:13px;color:var(--case-accent);margin-bottom:10px}
-.card h3{font-size:18px;font-weight:600;margin-bottom:14px}
-.card p{font-size:14px;color:var(--text-secondary);margin-bottom:10px}
-.card p b{color:var(--text-primary);font-weight:600}
-.flow{list-style:none;display:grid;gap:10px;margin:4px 0 24px}
-.flow li{display:flex;gap:16px;align-items:baseline;padding:14px 18px;border-radius:12px;background:var(--navy-900);border:1px solid var(--border);color:var(--text-secondary);font-size:15px}
-.flow b{color:var(--case-accent);font-size:13px;font-weight:600}
+      /* Разделы */
+      .sec {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 40px;
+        padding: 52px 0;
+        border-top: 1px solid var(--border);
+      }
+      .sec__head {
+        position: sticky;
+        top: 96px;
+        align-self: start;
+      }
+      .sec__num {
+        display: block;
+        font-size: 14px;
+        color: var(--case-accent);
+        margin-bottom: 10px;
+      }
+      .sec__head h2 {
+        font-size: clamp(22px, 2vw, 26px);
+        font-weight: 700;
+      }
+      .sec__body {
+        max-width: 720px;
+      }
+      .txt {
+        color: var(--text-secondary);
+        margin-bottom: 18px;
+      }
+      .list {
+        list-style: none;
+        display: grid;
+        gap: 12px;
+        margin: 4px 0 24px;
+      }
+      .list li {
+        position: relative;
+        padding-left: 28px;
+        color: var(--text-secondary);
+      }
+      .list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 13px;
+        width: 14px;
+        height: 2px;
+        background: var(--case-accent);
+      }
+      .result {
+        margin-top: 8px;
+        padding: 18px 22px;
+        border-radius: var(--radius-m);
+        background: color-mix(in srgb, var(--case-accent) 12%, transparent);
+        border: 1px solid color-mix(in srgb, var(--case-accent) 35%, transparent);
+        font-weight: 500;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin: 8px 0 24px;
+      }
+      .card {
+        padding: 24px;
+        border-radius: var(--radius-m);
+        background: var(--navy-900);
+        border: 1px solid var(--border);
+      }
+      .card small {
+        display: block;
+        font-size: 13px;
+        color: var(--case-accent);
+        margin-bottom: 10px;
+      }
+      .card h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+      .card p {
+        font-size: 14px;
+        color: var(--text-secondary);
+        margin-bottom: 10px;
+      }
+      .card p b {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+      .flow {
+        list-style: none;
+        display: grid;
+        gap: 10px;
+        margin: 4px 0 24px;
+      }
+      .flow li {
+        display: flex;
+        gap: 16px;
+        align-items: baseline;
+        padding: 14px 18px;
+        border-radius: 12px;
+        background: var(--navy-900);
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+        font-size: 15px;
+      }
+      .flow b {
+        color: var(--case-accent);
+        font-size: 13px;
+        font-weight: 600;
+      }
 
-/* Следующий кейс и CTA */
-.next{padding:40px 0;border-top:1px solid var(--border)}
-.next__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
-.step{display:inline-flex;align-items:center;gap:10px;height:48px;font-size:15px;font-weight:600;color:var(--text-secondary);transition:color .2s}
-.step i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);color:var(--text-primary);transition:border-color .2s,transform .2s}
-.step:hover{color:var(--text-primary)}.step:hover i{border-color:var(--text-secondary)}
-.step--prev:hover i{transform:translateX(-3px)}.step--next:hover i{transform:translateX(3px)}
-.step--next{justify-self:end}
-.header__cta{display:inline-flex;align-items:center;height:44px;font-size:15px;font-weight:500;padding:0 20px;border-radius:999px;background:var(--text-primary);color:var(--navy-950);white-space:nowrap;transition:transform .2s}
-.header__cta:hover{transform:translateY(-1px)}
-@media (max-width:640px){.next__inner{grid-template-columns:1fr 1fr}.next__inner .nav-btn{grid-column:1/-1;grid-row:2;justify-self:center}.step{font-size:13px;gap:8px;white-space:nowrap}.step i{width:36px;height:36px}.next__inner{gap:12px 8px}.header__cta{padding:0 16px;font-size:14px}}
-.nav-btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--border);font-size:15px;font-weight:600;color:var(--text-primary);transition:border-color .2s,background .2s,color .2s}
-.nav-btn:hover{border-color:var(--text-secondary);color:var(--text-primary)}
-.cta{padding:72px 0;text-align:center;background:var(--navy-900);border-top:1px solid var(--border)}
-.cta h2{font-size:clamp(26px,3vw,38px);font-weight:700;max-width:720px;margin:0 auto 24px}
-.btn{display:inline-flex;font-weight:500;padding:14px 26px;border-radius:999px;background:#0071e3;color:#fff}
-.btn:hover{background:#0077ed}
-.footer{padding:32px 0;border-top:1px solid var(--border);font-size:14px;color:var(--text-muted)}
-.footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+      /* Следующий кейс и CTA */
+      .next {
+        padding: 40px 0;
+        border-top: 1px solid var(--border);
+      }
+      .next__inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 16px;
+      }
+      .step {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        height: 48px;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        transition: color 0.2s;
+      }
+      .step i {
+        font-style: normal;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        color: var(--text-primary);
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .step:hover {
+        color: var(--text-primary);
+      }
+      .step:hover i {
+        border-color: var(--text-secondary);
+      }
+      .step--prev:hover i {
+        transform: translateX(-3px);
+      }
+      .step--next:hover i {
+        transform: translateX(3px);
+      }
+      .step--next {
+        justify-self: end;
+      }
+      .header__cta {
+        display: inline-flex;
+        align-items: center;
+        height: 44px;
+        font-size: 15px;
+        font-weight: 500;
+        padding: 0 20px;
+        border-radius: 999px;
+        background: var(--text-primary);
+        color: var(--navy-950);
+        white-space: nowrap;
+        transition: transform 0.2s;
+      }
+      .header__cta:hover {
+        transform: translateY(-1px);
+      }
+      @media (max-width: 640px) {
+        .next__inner {
+          grid-template-columns: 1fr 1fr;
+        }
+        .next__inner .nav-btn {
+          grid-column: 1/-1;
+          grid-row: 2;
+          justify-self: center;
+        }
+        .step {
+          font-size: 13px;
+          gap: 8px;
+          white-space: nowrap;
+        }
+        .step i {
+          width: 36px;
+          height: 36px;
+        }
+        .next__inner {
+          gap: 12px 8px;
+        }
+        .header__cta {
+          padding: 0 16px;
+          font-size: 14px;
+        }
+      }
+      .nav-btn {
+        display: inline-flex;
+        align-items: center;
+        height: 48px;
+        padding: 0 22px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-primary);
+        transition:
+          border-color 0.2s,
+          background 0.2s,
+          color 0.2s;
+      }
+      .nav-btn:hover {
+        border-color: var(--text-secondary);
+        color: var(--text-primary);
+      }
+      .cta {
+        padding: 72px 0;
+        text-align: center;
+        background: var(--navy-900);
+        border-top: 1px solid var(--border);
+      }
+      .cta h2 {
+        font-size: clamp(26px, 3vw, 38px);
+        font-weight: 700;
+        max-width: 720px;
+        margin: 0 auto 24px;
+      }
+      .btn {
+        display: inline-flex;
+        font-weight: 500;
+        padding: 14px 26px;
+        border-radius: 999px;
+        background: #0071e3;
+        color: #fff;
+      }
+      .btn:hover {
+        background: #0077ed;
+      }
+      .footer {
+        padding: 32px 0;
+        border-top: 1px solid var(--border);
+        font-size: 14px;
+        color: var(--text-muted);
+      }
+      .footer .container {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
 
-.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.js .reveal.is-visible{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .js .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .js .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
 
-@media (max-width:900px){
-  .meta{grid-template-columns:repeat(2,1fr)}
-  .sec{grid-template-columns:1fr;gap:16px;padding:44px 0}
-  .sec__head{position:static}
-  .cards{grid-template-columns:1fr}
-}
-@media (max-width:600px){
-  body{font-size:16px}
-  .logo{font-size:16px}.logo small{font-size:12px}
-  .header__inner{justify-content:flex-end}
-  .header__actions{width:100%;justify-content:space-between}
-  .facts{grid-template-columns:1fr 1fr}
-  .meta{grid-template-columns:1fr}
-  .shot--hero .ph{aspect-ratio:4/3}
-}
+      @media (max-width: 900px) {
+        .meta {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .sec {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          padding: 44px 0;
+        }
+        .sec__head {
+          position: static;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        body {
+          font-size: 16px;
+        }
+        .logo {
+          font-size: 16px;
+        }
+        .logo small {
+          font-size: 12px;
+        }
+        .header__inner {
+          justify-content: flex-end;
+        }
+        .header__actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .facts {
+          grid-template-columns: 1fr 1fr;
+        }
+        .meta {
+          grid-template-columns: 1fr;
+        }
+        .shot--hero .ph {
+          aspect-ratio: 4/3;
+        }
+      }
 
-.chips,.tools{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
-.chips li{font-size:13px;line-height:1;padding:7px 11px;border-radius:999px;background:color-mix(in srgb,var(--case-accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--case-accent) 35%,transparent);color:var(--text-primary);white-space:nowrap}
-.tools li{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1;padding:6px 12px 6px 6px;border-radius:10px;background:rgba(0,0,0,.04);border:1px solid var(--border);white-space:nowrap}
-.tools img,.tools .mono{width:20px;height:20px;flex:none;border-radius:5px}
-.tools .mono{display:inline-flex;align-items:center;justify-content:center;background:var(--navy-600,#22305a);font-size:12px;font-weight:700}
-html[lang=en] .chips.l-ru,html[lang=ru] .chips.l-en{display:none}
-/* ФОТО ВРЕМЕННО СКРЫТО. Чтобы вернуть, удалите эту строку */
-.avatar{display:none!important}
+      .chips,
+      .tools {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+      }
+      .chips li {
+        font-size: 13px;
+        line-height: 1;
+        padding: 7px 11px;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--case-accent) 14%, transparent);
+        border: 1px solid color-mix(in srgb, var(--case-accent) 35%, transparent);
+        color: var(--text-primary);
+        white-space: nowrap;
+      }
+      .tools li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        line-height: 1;
+        padding: 6px 12px 6px 6px;
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.04);
+        border: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      .tools img,
+      .tools .mono {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        border-radius: 5px;
+      }
+      .tools .mono {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--navy-600, #22305a);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      html[lang="en"] .chips.l-ru,
+      html[lang="ru"] .chips.l-en {
+        display: none;
+      }
+      /* ФОТО ВРЕМЕННО СКРЫТО. Чтобы вернуть, удалите эту строку */
+      .avatar {
+        display: none !important;
+      }
 
-/* Меню в шапке, как на главной */
-.nav{display:flex;gap:32px;font-size:15px;color:var(--text-secondary)}
-.nav a:hover{color:var(--text-primary)}
-@media (max-width:1000px){.nav{gap:18px;font-size:14px}}
-@media (max-width:760px){.nav{display:none}}
-/* Компактная панель навигации по кейсам под шапкой */
-html{scroll-padding-top:88px}
-.casebar{position:fixed;left:0;right:0;bottom:0;z-index:40;height:40px;background:rgba(251,251,253,.92);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--border)}
-body{padding-bottom:40px}
-.casebar__inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:100%;gap:12px}
-.casebar a{display:inline-flex;align-items:center;gap:6px;height:100%;font-size:13px;font-weight:500;color:var(--text-secondary);white-space:nowrap;transition:color .2s}
-.casebar a:hover{color:var(--text-primary)}
-.casebar a i{font-style:normal;font-size:15px;line-height:1}
-.casebar__all{justify-self:center;color:var(--text-primary)!important;font-weight:600!important}
-.casebar__next{justify-self:end}
-@media (max-width:420px){.casebar a{font-size:12px}}
-/* Кнопки панели кейсов: пилюли как «Связаться», светлая полупрозрачная заливка */
-.casebar{height:52px}body{padding-bottom:52px}
-.casebar a,.casebar__all{height:34px;padding:0 16px;border-radius:999px;border:0;background:rgba(0,0,0,.05)!important;color:var(--text-primary)!important;font-size:14px;font-weight:500;box-shadow:none;transition:background .2s,transform .2s}
-.casebar a:hover,.casebar__all:hover{background:rgba(0,0,0,.08)!important;transform:translateY(-1px)}
-.casebar a:active{transform:scale(.97)}
-.casebar__prev{justify-self:start}.casebar__all{justify-self:center}.casebar__next{justify-self:end}
-@media (max-width:640px){.casebar{height:72px;padding-bottom:env(safe-area-inset-bottom)}body{padding-bottom:72px}.casebar a,.casebar__all{height:46px;padding:0 12px;justify-content:center}}
-/* Панель кейсов липнет к низу окна и останавливается над футером */
-.casebar{position:sticky;top:auto;left:auto;right:auto;bottom:0;margin-top:40px}
-body{padding-bottom:0!important}
-@media (max-width:640px){
-.casebar__prev>span,.casebar__next>span{display:none!important}
-.casebar__prev,.casebar__next{width:56px;padding:0;justify-content:center}
-.casebar__prev i,.casebar__next i{font-size:22px}
-.casebar__inner{gap:10px}
-}
+      /* Меню в шапке, как на главной */
+      .nav {
+        display: flex;
+        gap: 32px;
+        font-size: 15px;
+        color: var(--text-secondary);
+      }
+      .nav a:hover {
+        color: var(--text-primary);
+      }
+      @media (max-width: 1000px) {
+        .nav {
+          gap: 18px;
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 760px) {
+        .nav {
+          display: none;
+        }
+      }
+      /* Компактная панель навигации по кейсам под шапкой */
+      html {
+        scroll-padding-top: 88px;
+      }
+      .casebar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        height: 40px;
+        background: rgba(251, 251, 253, 0.92);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border-top: 1px solid var(--border);
+      }
+      body {
+        padding-bottom: 40px;
+      }
+      .casebar__inner {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        height: 100%;
+        gap: 12px;
+      }
+      .casebar a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 100%;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        transition: color 0.2s;
+      }
+      .casebar a:hover {
+        color: var(--text-primary);
+      }
+      .casebar a i {
+        font-style: normal;
+        font-size: 15px;
+        line-height: 1;
+      }
+      .casebar__all {
+        justify-self: center;
+        color: var(--text-primary) !important;
+        font-weight: 600 !important;
+      }
+      .casebar__next {
+        justify-self: end;
+      }
+      @media (max-width: 420px) {
+        .casebar a {
+          font-size: 12px;
+        }
+      }
+      /* Кнопки панели кейсов: пилюли как «Связаться», светлая полупрозрачная заливка */
+      .casebar {
+        height: 52px;
+      }
+      body {
+        padding-bottom: 52px;
+      }
+      .casebar a,
+      .casebar__all {
+        height: 34px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 0;
+        background: rgba(0, 0, 0, 0.05) !important;
+        color: var(--text-primary) !important;
+        font-size: 14px;
+        font-weight: 500;
+        box-shadow: none;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .casebar a:hover,
+      .casebar__all:hover {
+        background: rgba(0, 0, 0, 0.08) !important;
+        transform: translateY(-1px);
+      }
+      .casebar a:active {
+        transform: scale(0.97);
+      }
+      .casebar__prev {
+        justify-self: start;
+      }
+      .casebar__all {
+        justify-self: center;
+      }
+      .casebar__next {
+        justify-self: end;
+      }
+      @media (max-width: 640px) {
+        .casebar {
+          height: 72px;
+          padding-bottom: env(safe-area-inset-bottom);
+        }
+        body {
+          padding-bottom: 72px;
+        }
+        .casebar a,
+        .casebar__all {
+          height: 46px;
+          padding: 0 12px;
+          justify-content: center;
+        }
+      }
+      /* Панель кейсов липнет к низу окна и останавливается над футером */
+      .casebar {
+        position: sticky;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: 0;
+        margin-top: 40px;
+      }
+      body {
+        padding-bottom: 0 !important;
+      }
+      @media (max-width: 640px) {
+        .casebar__prev > span,
+        .casebar__next > span {
+          display: none !important;
+        }
+        .casebar__prev,
+        .casebar__next {
+          width: 56px;
+          padding: 0;
+          justify-content: center;
+        }
+        .casebar__prev i,
+        .casebar__next i {
+          font-size: 22px;
+        }
+        .casebar__inner {
+          gap: 10px;
+        }
+      }
 
-.sec__num,.eyebrow,.fact b,.card small,.flow b,.stat b,.card h3.acc,.persona__head small,.persona__row b,.comp__row--take small,.steps__item.is-on b,.chain .sep,.diagram__arrow,.result small{color:color-mix(in srgb,var(--case-accent) 62%,#1d1d1f)}
-</style>
+      .sec__num,
+      .eyebrow,
+      .fact b,
+      .card small,
+      .flow b,
+      .stat b,
+      .card h3.acc,
+      .persona__head small,
+      .persona__row b,
+      .comp__row--take small,
+      .steps__item.is-on b,
+      .chain .sep,
+      .diagram__arrow,
+      .result small {
+        color: color-mix(in srgb, var(--case-accent) 62%, #1d1d1f);
+      }
+    </style>
 
-<style id="site-header-css">
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
-.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #d9d9e0;font-family:Inter,system-ui,sans-serif;color:#1c1c1f}
-.site-header__bar{width:min(1200px,calc(100% - 48px));margin:0 auto;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.site-brand{display:flex;flex-direction:column;line-height:1.2;color:#1c1c1f;text-decoration:none;flex:none}
-.site-brand strong{font-size:18px;font-weight:400;letter-spacing:-.18px;line-height:21.6px}
-.site-role{font-size:13px;line-height:15.6px;font-weight:400;color:#1c1c1f;margin-top:2px}
-.site-nav{display:flex;gap:32px;font-size:16px;line-height:24px;color:#1c1c1f}
-.site-nav a{color:#1c1c1f;text-decoration:none}
-.site-nav a:hover{opacity:.72}
-.site-actions{display:flex;align-items:center;gap:10px;flex:none}
-.site-lang,.site-cta{height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
-.site-lang{min-width:44px;padding:0 12px;border:1px solid #d9d9e0;background:#fff;color:#1c1c1f;font-size:14px;line-height:22px}
-.site-cta{padding:0 20px;border:0;background:#f3f5fb;color:#0c0d12;font-size:16px;line-height:24px}
-@media (max-width:980px){.site-nav{display:none}.site-header__bar{width:min(1200px,calc(100% - 32px))}}
-</style>
-</head>
-<body data-title-ru="Vivi: лендинг сервиса доставки в Нью-Йорке – Юлия Матовкина" data-title-en="Vivi: Landing Page for a Delivery Service in New York – Julia Matovkina">
+    <style id="site-header-css">
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap");
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid #d9d9e0;
+        font-family: Inter, system-ui, sans-serif;
+        color: #1c1c1f;
+      }
+      .site-header__bar {
+        width: min(1200px, calc(100% - 48px));
+        margin: 0 auto;
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .site-brand {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+        color: #1c1c1f;
+        text-decoration: none;
+        flex: none;
+      }
+      .site-brand strong {
+        font-size: 18px;
+        font-weight: 400;
+        letter-spacing: -0.18px;
+        line-height: 21.6px;
+      }
+      .site-role {
+        font-size: 13px;
+        line-height: 15.6px;
+        font-weight: 400;
+        color: #1c1c1f;
+        margin-top: 2px;
+      }
+      .site-nav {
+        display: flex;
+        gap: 32px;
+        font-size: 16px;
+        line-height: 24px;
+        color: #1c1c1f;
+      }
+      .site-nav a {
+        color: #1c1c1f;
+        text-decoration: none;
+      }
+      .site-nav a:hover {
+        opacity: 0.72;
+      }
+      .site-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: none;
+      }
+      .site-lang,
+      .site-cta {
+        height: 44px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .site-lang {
+        min-width: 44px;
+        padding: 0 12px;
+        border: 1px solid #d9d9e0;
+        background: #fff;
+        color: #1c1c1f;
+        font-size: 14px;
+        line-height: 22px;
+      }
+      .site-cta {
+        padding: 0 20px;
+        border: 0;
+        background: #f3f5fb;
+        color: #0c0d12;
+        font-size: 16px;
+        line-height: 24px;
+      }
+      @media (max-width: 980px) {
+        .site-nav {
+          display: none;
+        }
+        .site-header__bar {
+          width: min(1200px, calc(100% - 32px));
+        }
+      }
+    </style>
+  </head>
+  <body
+    data-title-ru="Vivi: лендинг сервиса доставки в Нью-Йорке – Юлия Матовкина"
+    data-title-en="Vivi: Landing Page for a Delivery Service in New York – Julia Matovkina"
+  >
+    <header class="site-header">
+      <div class="site-header__bar">
+        <a class="site-brand" href="../index.html">
+          <strong
+            ><span class="l-ru">Юлия Матовкина</span
+            ><span class="l-en">Julia Matovkina</span></strong
+          >
+          <span class="site-role">Product Builder</span>
+        </a>
+        <nav class="site-nav" aria-label="Основная навигация">
+          <a href="../index.html#cases"
+            ><span class="l-ru">Кейсы</span><span class="l-en">Cases</span></a
+          >
+          <a href="../index.html#about"
+            ><span class="l-ru">Обо мне</span><span class="l-en">About</span></a
+          >
+          <a href="../index.html#experience"
+            ><span class="l-ru">Опыт работы</span><span class="l-en">Experience</span></a
+          >
+          <a href="../index.html#skills"
+            ><span class="l-ru">Навыки</span><span class="l-en">Skills</span></a
+          >
+          <a href="../index.html#education"
+            ><span class="l-ru">Образование</span><span class="l-en">Education</span></a
+          >
+        </nav>
+        <div class="site-actions">
+          <button class="site-lang" type="button" id="langBtn" aria-label="Switch language">
+            <span class="l-ru">EN</span><span class="l-en">RU</span>
+          </button>
+          <a class="site-cta" href="../index.html#contact"
+            ><span class="l-ru">Связаться</span><span class="l-en">Contact</span></a
+          >
+        </div>
+      </div>
+    </header>
 
-<header class="site-header">
-  <div class="site-header__bar">
-    <a class="site-brand" href="../index.html">
-      <strong><span class="l-ru">Юлия Матовкина</span><span class="l-en">Julia Matovkina</span></strong>
-      <span class="site-role">Product Builder</span>
-    </a>
-    <nav class="site-nav" aria-label="Основная навигация">
-      <a href="../index.html#cases"><span class="l-ru">Кейсы</span><span class="l-en">Cases</span></a>
-      <a href="../index.html#about"><span class="l-ru">Обо мне</span><span class="l-en">About</span></a>
-      <a href="../index.html#experience"><span class="l-ru">Опыт работы</span><span class="l-en">Experience</span></a>
-      <a href="../index.html#skills"><span class="l-ru">Навыки</span><span class="l-en">Skills</span></a>
-      <a href="../index.html#education"><span class="l-ru">Образование</span><span class="l-en">Education</span></a>
+    <main>
+      <section class="cover">
+        <div class="container">
+          <h1>
+            <span class="l-ru">Vivi: лендинг сервиса доставки в Нью-Йорке</span
+            ><span class="l-en">Vivi: Landing Page for a Delivery Service in New York</span>
+          </h1>
+          <p class="cover__desc">
+            <span class="l-ru"
+              >Лендинг сервиса курьерской доставки в Нью-Йорке. Объясняет скорость, типы курьеров и
+              условия, ведёт к заказу.</span
+            ><span class="l-en"
+              >Landing page for a courier delivery service in New York. It explains speed, courier
+              types, and terms, and leads to an order.</span
+            >
+          </p>
+          <dl class="meta">
+            <div class="meta__item meta__item--format">
+              <dt><span class="l-ru">Формат</span><span class="l-en">Format</span></dt>
+              <dd>
+                <span class="l-ru">Web: desktop и mobile</span
+                ><span class="l-en">Web: desktop and mobile</span>
+              </dd>
+            </div>
+            <div class="meta__item meta__item--tags">
+              <dt><span class="l-ru">Теги</span><span class="l-en">Tags</span></dt>
+              <dd>
+                <ul class="chips l-ru">
+                  <li>Logistics</li>
+                  <li>B2B</li>
+                  <li>UX Research</li>
+                  <li>UI Kit</li>
+                  <li>AI-дизайн</li>
+                </ul>
+                <ul class="chips l-en">
+                  <li>Logistics</li>
+                  <li>B2B</li>
+                  <li>UX Research</li>
+                  <li>UI Kit</li>
+                  <li>AI design</li>
+                </ul>
+              </dd>
+            </div>
+            <div class="meta__item meta__item--my-role">
+              <dt><span class="l-ru">Моя роль</span><span class="l-en">My role</span></dt>
+              <dd>
+                <span class="l-ru">UX/UI‑дизайнер, UX‑исследователь</span
+                ><span class="l-en">UX/UI Designer, UX Researcher</span>
+              </dd>
+            </div>
+            <div class="meta__item meta__item--tools">
+              <dt><span class="l-ru">Инструменты</span><span class="l-en">Tools</span></dt>
+              <dd>
+                <ul class="tools">
+                  <li>
+                    <img src="../assets/tools/figma.svg" alt="" width="20" height="20" />Figma
+                  </li>
+                  <li>
+                    <img src="../assets/tools/claude.svg" alt="" width="20" height="20" />Claude
+                  </li>
+                  <li>
+                    <img src="../assets/tools/figma.svg" alt="" width="20" height="20" />Figma MCP
+                  </li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+
+          <figure class="shot shot--hero">
+            <img
+              src="../assets/cases/vivi/cover.webp"
+              alt="Обложка проекта"
+              loading="lazy"
+              onerror="this.remove()"
+            />
+            <div class="ph">
+              <span class="l-ru">Обложка проекта</span><span class="l-en">Project cover</span
+              ><code>assets/cases/vivi/cover.webp</code>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="sec reveal">
+          <div class="sec__head">
+            <span class="sec__num">01</span>
+            <h2>
+              <span class="l-ru">Контекст и задача</span><span class="l-en">Context and task</span>
+            </h2>
+          </div>
+          <div class="sec__body">
+            <p class="txt">
+              <span class="l-ru"
+                >Vivi: сервис курьерской доставки в Нью-Йорке. Курьеры работают пешком, на
+                велосипеде и на машине: от документов до груза в 400 lbs.</span
+              ><span class="l-en"
+                >Vivi is a courier delivery service in New York. Couriers work on foot, by bike, and
+                by car: from documents to 400 lbs cargo.</span
+              >
+            </p>
+            <p class="txt">
+              <span class="l-ru">Стартап ранней стадии.</span
+              ><span class="l-en">An early-stage startup.</span>
+            </p>
+            <p class="txt">
+              <span class="l-ru"
+                >Цель лендинга: привлечь первых пользователей, а также информировать потенциальных
+                клиентов и инвесторов об особенностях работы сервиса.</span
+              ><span class="l-en"
+                >Landing goal: attract first users and inform potential clients and investors about
+                how the service works.</span
+              >
+            </p>
+          </div>
+        </section>
+        <section class="sec reveal">
+          <div class="sec__head">
+            <span class="sec__num">02</span>
+            <h2><span class="l-ru">Моя роль</span><span class="l-en">My role</span></h2>
+          </div>
+          <div class="sec__body">
+            <ul class="list l-ru">
+              <li>
+                Выстроила логическую структуру лендинга: скорость – выбор курьера – доверие – заказ.
+              </li>
+              <li>
+                Определила состав страницы: hero с CTA, типы курьеров, отрасли, шаги заказа, форма
+                заказа, отзывы, приложение, FAQ.
+              </li>
+              <li>Разработала визуальную концепцию: цвета, шрифты, иллюстрации, эффекты.</li>
+              <li>Отрисовала wireframe.</li>
+              <li>Написала UX-тексты для hero, блоков, FAQ и формы.</li>
+            </ul>
+            <ul class="list l-en">
+              <li>Built the landing structure: speed – courier choice – trust – order.</li>
+              <li>
+                Defined the page sections: hero with CTA, courier types, industries, order steps,
+                order form, reviews, app, FAQ.
+              </li>
+              <li>Created the visual concept: colors, fonts, illustrations, effects.</li>
+              <li>Drew the wireframes.</li>
+              <li>Wrote the UX copy for the hero, sections, FAQ, and form.</li>
+            </ul>
+            <div class="result">
+              <span class="l-ru"
+                >Итог: собрана полная информация о том, как должна выглядеть и работать
+                страница.</span
+              ><span class="l-en"
+                >Outcome: a complete picture of how the page should look and work.</span
+              >
+            </div>
+          </div>
+        </section>
+        <section class="sec reveal">
+          <div class="sec__head">
+            <span class="sec__num">03</span>
+            <h2><span class="l-ru">AI в дизайне</span><span class="l-en">AI in design</span></h2>
+          </div>
+          <div class="sec__body">
+            <p class="txt">
+              <span class="l-ru">Создала дизайн, работая в Claude + Figma MCP:</span
+              ><span class="l-en">Built the design in Claude + Figma MCP:</span>
+            </p>
+            <ul class="list l-ru">
+              <li>десктопную и мобильную версии;</li>
+              <li>UI-кит: компоненты, токены цветов, отступов и радиусов, текстовые стили;</li>
+              <li>
+                провела UX-аудит готовых макетов на соответствие рекомендациям NN Group и WCAG.
+              </li>
+            </ul>
+            <ul class="list l-en">
+              <li>desktop and mobile versions;</li>
+              <li>UI kit: components, tokens for colors, spacing and radii, text styles;</li>
+              <li>ran a UX audit of the final layouts against NN Group guidelines and WCAG.</li>
+            </ul>
+            <div class="result">
+              <span class="l-ru"
+                >Итог: быстрый чистый результат с помощью грамотной работы с AI-инструментами.</span
+              ><span class="l-en"
+                >Outcome: a fast, clean result through skilled use of AI tools.</span
+              >
+            </div>
+          </div>
+        </section>
+        <section class="sec reveal">
+          <div class="sec__head">
+            <span class="sec__num">04</span>
+            <h2><span class="l-ru">Десктоп</span><span class="l-en">Desktop</span></h2>
+          </div>
+          <div class="sec__body">
+            <figure class="shot shot--wide">
+              <img
+                src="../assets/cases/vivi/desktop.webp"
+                alt="Десктопная версия"
+                loading="lazy"
+                onerror="this.remove()"
+              />
+              <div class="ph">
+                <span class="l-ru">Десктопная версия</span><span class="l-en">Desktop version</span
+                ><code>assets/cases/vivi/desktop.webp</code>
+              </div>
+            </figure>
+          </div>
+        </section>
+        <section class="sec reveal">
+          <div class="sec__head">
+            <span class="sec__num">05</span>
+            <h2><span class="l-ru">Мобайл</span><span class="l-en">Mobile</span></h2>
+          </div>
+          <div class="sec__body">
+            <figure class="shot shot--phones">
+              <img
+                src="../assets/cases/vivi/mobile.webp"
+                alt="Мобильная версия"
+                loading="lazy"
+                onerror="this.remove()"
+              />
+              <div class="ph">
+                <span class="l-ru">Мобильная версия</span><span class="l-en">Mobile version</span
+                ><code>assets/cases/vivi/mobile.webp</code>
+              </div>
+            </figure>
+          </div>
+        </section>
+        <section class="sec reveal">
+          <div class="sec__head">
+            <span class="sec__num">06</span>
+            <h2>
+              <span class="l-ru">Ключевые решения</span><span class="l-en">Key decisions</span>
+            </h2>
+          </div>
+          <div class="sec__body">
+            <div class="cards">
+              <div class="card">
+                <h3><span class="l-ru">Скорость</span><span class="l-en">Speed</span></h3>
+                <p>
+                  <span class="l-ru"
+                    >Один час в заголовке и на секундомере. Обещание сервиса видно с первого
+                    экрана.</span
+                  ><span class="l-en"
+                    >One hour in the headline and on the stopwatch. The service promise is visible
+                    from the first screen.</span
+                  >
+                </p>
+              </div>
+              <div class="card">
+                <h3>
+                  <span class="l-ru">Выбор курьера</span><span class="l-en">Courier choice</span>
+                </h3>
+                <p>
+                  <span class="l-ru"
+                    >Три одинаковые карточки: пешком до 20 lbs, велосипед до 40 lbs, машина до 400
+                    lbs. Вес подсказывает тип.</span
+                  ><span class="l-en"
+                    >Three identical cards: on foot up to 20 lbs, bicycle up to 40 lbs, car up to
+                    400 lbs. The weight hints at the type.</span
+                  >
+                </p>
+              </div>
+              <div class="card">
+                <h3><span class="l-ru">Форма</span><span class="l-en">Form</span></h3>
+                <p>
+                  <span class="l-ru"
+                    >Форма заказа из четырёх полей: откуда, куда, тип курьера, телефон.</span
+                  ><span class="l-en">A four-field order form: from, to, courier type, phone.</span>
+                </p>
+              </div>
+              <div class="card">
+                <h3><span class="l-ru">Доверие</span><span class="l-en">Trust</span></h3>
+                <p>
+                  <span class="l-ru">Логотипы клиентов, отзывы с листанием, шаги заказа, FAQ.</span
+                  ><span class="l-en">Client logos, a review carousel, order steps, FAQ.</span>
+                </p>
+              </div>
+              <div class="card">
+                <h3>
+                  <span class="l-ru">Два сценария</span><span class="l-en">Two scenarios</span>
+                </h3>
+                <p>
+                  <span class="l-ru"
+                    >В hero две кнопки: заказать доставку и стать курьером. В финале призыв стать
+                    клиентом.</span
+                  ><span class="l-en"
+                    >Two buttons in the hero: order delivery and become a courier. A final call to
+                    become a client.</span
+                  >
+                </p>
+              </div>
+              <div class="card">
+                <h3><span class="l-ru">Мобайл</span><span class="l-en">Mobile</span></h3>
+                <p>
+                  <span class="l-ru"
+                    >Hero собран в одну колонку: заголовок, фото курьера, кнопки. Карточка трекера
+                    идёт следом.</span
+                  ><span class="l-en"
+                    >The hero is a single column: headline, courier photo, buttons. The tracker card
+                    follows.</span
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="sec reveal">
+          <div class="sec__head">
+            <span class="sec__num">07</span>
+            <h2><span class="l-ru">Результат</span><span class="l-en">Result</span></h2>
+          </div>
+          <div class="sec__body">
+            <p class="txt">
+              <span class="l-ru"
+                >Передала команде готовый макет. Запуск и аналитика остались на стороне команды.
+                Данных о результатах реализации нет.</span
+              ><span class="l-en"
+                >Handed the finished layout to the team. Launch and analytics stayed with the team.
+                There is no data on the outcome.</span
+              >
+            </p>
+            <ul class="list l-ru">
+              <li>Макет лендинга: десктоп 1440 px и мобайл 390 px.</li>
+              <li>Структура страницы: блоки выстроены под логику решения.</li>
+              <li>UX-тексты: заголовки, блоки, FAQ и форма.</li>
+              <li>UI-компоненты, токены и текстовые стили.</li>
+            </ul>
+            <ul class="list l-en">
+              <li>Landing layout: desktop 1440 px and mobile 390 px.</li>
+              <li>Page structure: blocks follow the decision logic.</li>
+              <li>UX copy: headlines, blocks, FAQ, and form.</li>
+              <li>UI components, tokens, and text styles.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <nav class="casebar" aria-label="Case navigation">
+      <div class="container casebar__inner">
+        <a class="casebar__prev" aria-label="Предыдущий кейс" href="smartcity.html"
+          ><i>←</i><span class="l-ru">Предыдущий кейс</span
+          ><span class="l-en">Previous case</span></a
+        >
+        <a class="casebar__all" href="../index.html#work"
+          ><span class="l-ru">Все кейсы</span><span class="l-en">All cases</span></a
+        >
+        <a class="casebar__next" aria-label="Следующий кейс" href="pignus.html"
+          ><span class="l-ru">Следующий кейс</span><span class="l-en">Next case</span><i>→</i></a
+        >
+      </div>
     </nav>
-    <div class="site-actions">
-      <button class="site-lang" type="button" id="langBtn" aria-label="Switch language"><span class="l-ru">EN</span><span class="l-en">RU</span></button>
-      <a class="site-cta" href="../index.html#contact"><span class="l-ru">Связаться</span><span class="l-en">Contact</span></a>
-    </div>
-  </div>
-</header>
+    <footer class="footer">
+      <div class="container">
+        <span
+          >© 2026 <span class="l-ru">Юлия Матовкина</span
+          ><span class="l-en">Julia Matovkina</span></span
+        ><span>Remote</span>
+      </div>
+    </footer>
 
-<main>
-<section class="cover">
-  <div class="container">
-    <h1><span class="l-ru">Vivi: лендинг сервиса доставки в Нью-Йорке</span><span class="l-en">Vivi: Landing Page for a Delivery Service in New York</span></h1>
-    <p class="cover__desc"><span class="l-ru">Лендинг сервиса курьерской доставки в Нью-Йорке. Объясняет скорость, типы курьеров и условия, ведёт к заказу.</span><span class="l-en">Landing page for a courier delivery service in New York. It explains speed, courier types, and terms, and leads to an order.</span></p>
-    <dl class="meta"><div class="meta__item meta__item--format"><dt><span class="l-ru">Формат</span><span class="l-en">Format</span></dt><dd><span class="l-ru">Web: desktop и mobile</span><span class="l-en">Web: desktop and mobile</span></dd></div><div class="meta__item meta__item--tags"><dt><span class="l-ru">Теги</span><span class="l-en">Tags</span></dt><dd><ul class="chips l-ru"><li>Logistics</li><li>B2B</li><li>UX Research</li><li>UI Kit</li><li>AI-дизайн</li></ul><ul class="chips l-en"><li>Logistics</li><li>B2B</li><li>UX Research</li><li>UI Kit</li><li>AI design</li></ul></dd></div><div class="meta__item meta__item--my-role"><dt><span class="l-ru">Моя роль</span><span class="l-en">My role</span></dt><dd><span class="l-ru">UX/UI‑дизайнер, UX‑исследователь</span><span class="l-en">UX/UI Designer, UX Researcher</span></dd></div><div class="meta__item meta__item--tools"><dt><span class="l-ru">Инструменты</span><span class="l-en">Tools</span></dt><dd><ul class="tools"><li><img src="../assets/tools/figma.svg" alt="" width="20" height="20">Figma</li><li><img src="../assets/tools/claude.svg" alt="" width="20" height="20">Claude</li><li><img src="../assets/tools/figma.svg" alt="" width="20" height="20">Figma MCP</li></ul></dd></div></dl>
-    
-    <figure class="shot shot--hero"><img src="../assets/cases/vivi/cover.webp" alt="Обложка проекта" loading="lazy" onerror="this.remove()"><div class="ph"><span class="l-ru">Обложка проекта</span><span class="l-en">Project cover</span><code>assets/cases/vivi/cover.webp</code></div></figure>
-  </div>
-</section>
+    <script>
+      /* Типограф: неразрывный пробел после коротких слов */
+      (function () {
+        const re = /(^|[\s(«])([а-яёА-ЯЁa-zA-Z]{1,3})\s(?=\S)/g;
+        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode: (n) =>
+            /^(SCRIPT|STYLE|CODE)$/.test(n.parentNode.nodeName)
+              ? NodeFilter.FILTER_REJECT
+              : NodeFilter.FILTER_ACCEPT,
+        });
+        let n;
+        while ((n = w.nextNode())) {
+          n.nodeValue = n.nodeValue.replace(re, "$1$2 ").replace(re, "$1$2 ");
+        }
+      })();
 
-<div class="container">
-<section class="sec reveal"><div class="sec__head"><span class="sec__num">01</span><h2><span class="l-ru">Контекст и задача</span><span class="l-en">Context and task</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Vivi: сервис курьерской доставки в Нью-Йорке. Курьеры работают пешком, на велосипеде и на машине: от документов до груза в 400 lbs.</span><span class="l-en">Vivi is a courier delivery service in New York. Couriers work on foot, by bike, and by car: from documents to 400 lbs cargo.</span></p><p class="txt"><span class="l-ru">Стартап ранней стадии.</span><span class="l-en">An early-stage startup.</span></p><p class="txt"><span class="l-ru">Цель лендинга: привлечь первых пользователей, а также информировать потенциальных клиентов и инвесторов об особенностях работы сервиса.</span><span class="l-en">Landing goal: attract first users and inform potential clients and investors about how the service works.</span></p></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">02</span><h2><span class="l-ru">Моя роль</span><span class="l-en">My role</span></h2></div><div class="sec__body"><ul class="list l-ru"><li>Выстроила логическую структуру лендинга: скорость – выбор курьера – доверие – заказ.</li><li>Определила состав страницы: hero с CTA, типы курьеров, отрасли, шаги заказа, форма заказа, отзывы, приложение, FAQ.</li><li>Разработала визуальную концепцию: цвета, шрифты, иллюстрации, эффекты.</li><li>Отрисовала wireframe.</li><li>Написала UX-тексты для hero, блоков, FAQ и формы.</li></ul><ul class="list l-en"><li>Built the landing structure: speed – courier choice – trust – order.</li><li>Defined the page sections: hero with CTA, courier types, industries, order steps, order form, reviews, app, FAQ.</li><li>Created the visual concept: colors, fonts, illustrations, effects.</li><li>Drew the wireframes.</li><li>Wrote the UX copy for the hero, sections, FAQ, and form.</li></ul><div class="result"><span class="l-ru">Итог: собрана полная информация о том, как должна выглядеть и работать страница.</span><span class="l-en">Outcome: a complete picture of how the page should look and work.</span></div></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">03</span><h2><span class="l-ru">AI в дизайне</span><span class="l-en">AI in design</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Создала дизайн, работая в Claude + Figma MCP:</span><span class="l-en">Built the design in Claude + Figma MCP:</span></p><ul class="list l-ru"><li>десктопную и мобильную версии;</li><li>UI-кит: компоненты, токены цветов, отступов и радиусов, текстовые стили;</li><li>провела UX-аудит готовых макетов на соответствие рекомендациям NN Group и WCAG.</li></ul><ul class="list l-en"><li>desktop and mobile versions;</li><li>UI kit: components, tokens for colors, spacing and radii, text styles;</li><li>ran a UX audit of the final layouts against NN Group guidelines and WCAG.</li></ul><div class="result"><span class="l-ru">Итог: быстрый чистый результат с помощью грамотной работы с AI-инструментами.</span><span class="l-en">Outcome: a fast, clean result through skilled use of AI tools.</span></div></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">04</span><h2><span class="l-ru">Десктоп</span><span class="l-en">Desktop</span></h2></div><div class="sec__body"><figure class="shot shot--wide"><img src="../assets/cases/vivi/desktop.webp" alt="Десктопная версия" loading="lazy" onerror="this.remove()"><div class="ph"><span class="l-ru">Десктопная версия</span><span class="l-en">Desktop version</span><code>assets/cases/vivi/desktop.webp</code></div></figure></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">05</span><h2><span class="l-ru">Мобайл</span><span class="l-en">Mobile</span></h2></div><div class="sec__body"><figure class="shot shot--phones"><img src="../assets/cases/vivi/mobile.webp" alt="Мобильная версия" loading="lazy" onerror="this.remove()"><div class="ph"><span class="l-ru">Мобильная версия</span><span class="l-en">Mobile version</span><code>assets/cases/vivi/mobile.webp</code></div></figure></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">06</span><h2><span class="l-ru">Ключевые решения</span><span class="l-en">Key decisions</span></h2></div><div class="sec__body"><div class="cards"><div class="card"><h3><span class="l-ru">Скорость</span><span class="l-en">Speed</span></h3><p><span class="l-ru">Один час в заголовке и на секундомере. Обещание сервиса видно с первого экрана.</span><span class="l-en">One hour in the headline and on the stopwatch. The service promise is visible from the first screen.</span></p></div><div class="card"><h3><span class="l-ru">Выбор курьера</span><span class="l-en">Courier choice</span></h3><p><span class="l-ru">Три одинаковые карточки: пешком до 20 lbs, велосипед до 40 lbs, машина до 400 lbs. Вес подсказывает тип.</span><span class="l-en">Three identical cards: on foot up to 20 lbs, bicycle up to 40 lbs, car up to 400 lbs. The weight hints at the type.</span></p></div><div class="card"><h3><span class="l-ru">Форма</span><span class="l-en">Form</span></h3><p><span class="l-ru">Форма заказа из четырёх полей: откуда, куда, тип курьера, телефон.</span><span class="l-en">A four-field order form: from, to, courier type, phone.</span></p></div><div class="card"><h3><span class="l-ru">Доверие</span><span class="l-en">Trust</span></h3><p><span class="l-ru">Логотипы клиентов, отзывы с листанием, шаги заказа, FAQ.</span><span class="l-en">Client logos, a review carousel, order steps, FAQ.</span></p></div><div class="card"><h3><span class="l-ru">Два сценария</span><span class="l-en">Two scenarios</span></h3><p><span class="l-ru">В hero две кнопки: заказать доставку и стать курьером. В финале призыв стать клиентом.</span><span class="l-en">Two buttons in the hero: order delivery and become a courier. A final call to become a client.</span></p></div><div class="card"><h3><span class="l-ru">Мобайл</span><span class="l-en">Mobile</span></h3><p><span class="l-ru">Hero собран в одну колонку: заголовок, фото курьера, кнопки. Карточка трекера идёт следом.</span><span class="l-en">The hero is a single column: headline, courier photo, buttons. The tracker card follows.</span></p></div></div></div></section><section class="sec reveal"><div class="sec__head"><span class="sec__num">07</span><h2><span class="l-ru">Результат</span><span class="l-en">Result</span></h2></div><div class="sec__body"><p class="txt"><span class="l-ru">Передала команде готовый макет. Запуск и аналитика остались на стороне команды. Данных о результатах реализации нет.</span><span class="l-en">Handed the finished layout to the team. Launch and analytics stayed with the team. There is no data on the outcome.</span></p><ul class="list l-ru"><li>Макет лендинга: десктоп 1440 px и мобайл 390 px.</li><li>Структура страницы: блоки выстроены под логику решения.</li><li>UX-тексты: заголовки, блоки, FAQ и форма.</li><li>UI-компоненты, токены и текстовые стили.</li></ul><ul class="list l-en"><li>Landing layout: desktop 1440 px and mobile 390 px.</li><li>Page structure: blocks follow the decision logic.</li><li>UX copy: headlines, blocks, FAQ, and form.</li><li>UI components, tokens, and text styles.</li></ul></div></section>
-</div>
+      /* Переключатель языка, общий с главной (localStorage 'lang') */
+      function applyTitle() {
+        const l = document.documentElement.lang;
+        document.title = document.body.dataset["title" + (l === "en" ? "En" : "Ru")];
+      }
+      applyTitle();
+      document.getElementById("langBtn").addEventListener("click", () => {
+        const l = document.documentElement.lang === "en" ? "ru" : "en";
+        document.documentElement.lang = l;
+        try {
+          localStorage.setItem("lang", l);
+        } catch (e) {}
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set("lang", l);
+          history.replaceState(null, "", u);
+        } catch (e) {}
+        applyTitle();
+      });
 
-</main>
-
-<nav class="casebar" aria-label="Case navigation">
-  <div class="container casebar__inner">
-    <a class="casebar__prev" aria-label="Предыдущий кейс" href="smartcity.html"><i>←</i><span class="l-ru">Предыдущий кейс</span><span class="l-en">Previous case</span></a>
-    <a class="casebar__all" href="../index.html#work"><span class="l-ru">Все кейсы</span><span class="l-en">All cases</span></a>
-    <a class="casebar__next" aria-label="Следующий кейс" href="pignus.html"><span class="l-ru">Следующий кейс</span><span class="l-en">Next case</span><i>→</i></a>
-  </div>
-</nav>
-<footer class="footer"><div class="container"><span>© 2026 <span class="l-ru">Юлия Матовкина</span><span class="l-en">Julia Matovkina</span></span><span>Remote</span></div></footer>
-
-<script>
-/* Типограф: неразрывный пробел после коротких слов */
-(function(){
-  const re=/(^|[\s(«])([а-яёА-ЯЁa-zA-Z]{1,3})\s(?=\S)/g;
-  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
-    acceptNode:n=>/^(SCRIPT|STYLE|CODE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
-  let n; while(n=w.nextNode()){ n.nodeValue=n.nodeValue.replace(re,'$1$2 ').replace(re,'$1$2 '); }
-})();
-
-/* Переключатель языка, общий с главной (localStorage 'lang') */
-function applyTitle(){ const l=document.documentElement.lang; document.title=document.body.dataset['title'+(l==='en'?'En':'Ru')]; }
-applyTitle();
-document.getElementById('langBtn').addEventListener('click',()=>{
-  const l=document.documentElement.lang==='en'?'ru':'en';
-  document.documentElement.lang=l;
-  try{localStorage.setItem('lang',l)}catch(e){}
-  try{const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch(e){}
-  applyTitle();
-});
-
-/* Появление разделов при скролле */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target)}}),{threshold:.08});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-</script>
-</body>
+      /* Появление разделов при скролле */
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.08 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
+  </body>
 </html>
