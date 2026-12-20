@@ -1,0 +1,10 @@
+repos:
+  - repo: local
+    hooks:
+      - id: prettier
+        name: prettier
+        entry: prettier
+        language: node
+        types_or: [html, css, javascript, markdown, json, yaml]
+        args: [--write, --ignore-unknown]
+        additional_dependencies: ["prettier@3.6.2"]
