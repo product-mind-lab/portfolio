@@ -178,20 +178,42 @@ body{padding-bottom:0!important}
 
 .sec__num,.eyebrow,.fact b,.card small,.flow b,.stat b,.card h3.acc,.persona__head small,.persona__row b,.comp__row--take small,.steps__item.is-on b,.chain .sep,.diagram__arrow,.result small{color:color-mix(in srgb,var(--case-accent) 62%,#1d1d1f)}
 </style>
+
+<style id="site-header-css">
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #d9d9e0;font-family:Inter,system-ui,sans-serif;color:#1c1c1f}
+.site-header__bar{width:min(1200px,calc(100% - 48px));margin:0 auto;height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.site-brand{display:flex;flex-direction:column;line-height:1.2;color:#1c1c1f;text-decoration:none;flex:none}
+.site-brand strong{font-size:18px;font-weight:400;letter-spacing:-.18px;line-height:21.6px}
+.site-role{font-size:13px;line-height:15.6px;font-weight:400;color:#1c1c1f;margin-top:2px}
+.site-nav{display:flex;gap:32px;font-size:16px;line-height:24px;color:#1c1c1f}
+.site-nav a{color:#1c1c1f;text-decoration:none}
+.site-nav a:hover{opacity:.72}
+.site-actions{display:flex;align-items:center;gap:10px;flex:none}
+.site-lang,.site-cta{height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+.site-lang{min-width:44px;padding:0 12px;border:1px solid #d9d9e0;background:#fff;color:#1c1c1f;font-size:14px;line-height:22px}
+.site-cta{padding:0 20px;border:0;background:#f3f5fb;color:#0c0d12;font-size:16px;line-height:24px}
+@media (max-width:980px){.site-nav{display:none}.site-header__bar{width:min(1200px,calc(100% - 32px))}}
+</style>
 </head>
 <body data-title-ru="Vivi: лендинг сервиса доставки в Нью-Йорке – Юлия Матовкина" data-title-en="Vivi: Landing Page for a Delivery Service in New York – Julia Matovkina">
 
-<header class="header">
-  <div class="container header__inner">
-    <a href="../index.html" class="brand"><img class="avatar" src="../assets/avatar.jpg" alt="" width="48" height="48"><span class="logo"><span class="l-ru">Юлия Матовкина</span><span class="l-en">Julia Matovkina</span><small><span class="l-ru">UX/UI‑дизайнер</span><span class="l-en">UX/UI Designer</span></small></span></a>
-    <nav class="nav" aria-label="Основная навигация">
-      <a href="../index.html#work"><span class="l-ru">Кейсы</span><span class="l-en">Cases</span></a>
+<header class="site-header">
+  <div class="site-header__bar">
+    <a class="site-brand" href="../index.html">
+      <strong><span class="l-ru">Юлия Матовкина</span><span class="l-en">Julia Matovkina</span></strong>
+      <span class="site-role">Product Builder</span>
+    </a>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a href="../index.html#cases"><span class="l-ru">Кейсы</span><span class="l-en">Cases</span></a>
       <a href="../index.html#about"><span class="l-ru">Обо мне</span><span class="l-en">About</span></a>
-      <a href="../index.html#contact"><span class="l-ru">Контакты</span><span class="l-en">Contact</span></a>
+      <a href="../index.html#experience"><span class="l-ru">Опыт работы</span><span class="l-en">Experience</span></a>
+      <a href="../index.html#skills"><span class="l-ru">Навыки</span><span class="l-en">Skills</span></a>
+      <a href="../index.html#education"><span class="l-ru">Образование</span><span class="l-en">Education</span></a>
     </nav>
-        <div class="header__actions">
-      <button class="lang" id="langBtn" type="button"><span class="l-ru">EN</span><span class="l-en">RU</span></button>
-      <a href="../index.html#contact" class="header__cta"><span class="l-ru">Связаться</span><span class="l-en">Contact me</span></a>
+    <div class="site-actions">
+      <button class="site-lang" type="button" id="langBtn" aria-label="Switch language"><span class="l-ru">EN</span><span class="l-en">RU</span></button>
+      <a class="site-cta" href="../index.html#contact"><span class="l-ru">Связаться</span><span class="l-en">Contact</span></a>
     </div>
   </div>
 </header>
