@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Юлия Матовкина — UX/UI-дизайнер</title>
+<title>Юлия Матовкина — Product Builder</title>
 <script>
 (function(){
   var q=new URLSearchParams(location.search).get("lang");
@@ -51,16 +51,16 @@ header{
 }
 .brand{display:flex;flex-direction:column;line-height:1.2}
 .brand strong{font-size:18px;font-weight:400;letter-spacing:-.18px}
-.brand span{font-size:13px;line-height:16px}
+.brand span{font-size:13px;line-height:15.6px;margin-top:2px}
 .nav-links{display:flex;gap:32px;font-size:16px}
 .nav-actions{display:flex;align-items:center;gap:10px}
 .lang,.cta{
-  height:44px;border-radius:22px;border:1px solid var(--line);background:#fff;
-  padding:0 16px;color:var(--text);cursor:pointer;
+  height:44px;border-radius:999px;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;line-height:1;
+  font-family:inherit;
 }
-.cta{background:#f3f4f8;padding:0 20px}
-.lang{width:45px;padding:0}
+.cta{background:#f3f5fb;border:0;padding:0 20px;color:#0c0d12;font-size:16px}
+.lang{min-width:44px;padding:0 12px;background:#fff;border:1px solid var(--line);color:#1c1c1f;font-size:14px}
 
 .hero{position:relative;padding:48px 0 40px;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:minmax(0,650px) minmax(280px,1fr);gap:32px;align-items:center;min-height:420px}
@@ -683,7 +683,7 @@ footer{border-top:1px solid var(--line)}
     var url=new URL(location.href);
     url.searchParams.set("lang",l);
     history.replaceState(null,"",url);
-    document.title=l==="en"?"Julia Matovkina — UX/UI designer":"Юлия Матовкина — UX/UI-дизайнер";
+    document.title=l==="en"?"Julia Matovkina — Product Builder":"Юлия Матовкина — Product Builder";
     langBtn.textContent=l==="en"?"RU":"EN";
     langBtn.setAttribute("aria-label",l==="en"?"Переключить на русский":"Switch to English");
     document.querySelectorAll('a[href^="cases/"]').forEach(function(a){
